@@ -1311,6 +1311,67 @@ graphBox.append(
 );
 
 payload.strategicPotential = potential;
+       /* SAVE COMPLETED QUIZ ATTEMPT */
+
+const historyKey = 'strategyLab.quizHistory.v1';
+
+let history = [];
+
+try {
+
+  const stored = JSON.parse(
+    localStorage.getItem(historyKey) || '[]'
+  );
+
+  history = Array.isArray(stored) ? stored : [];
+
+} catch {
+
+  history = [];
+
+}
+
+const attempt = {
+
+  id: typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : Date.now().toString(36) +
+      Math.random().toString(36).slice(2),
+
+  attemptNumber: history.length + 1,
+
+  title: payload.title,
+
+  completedAt: new Date().toISOString(),
+
+  scores: payload.scores,
+
+  percentages: payload.percentages,
+
+  strategicPotential: potential
+
+};
+
+history.push(attempt);
+
+payload.attemptId = attempt.id;
+
+payload.attemptNumber = attempt.attemptNumber;
+
+try {
+
+  localStorage.setItem(
+    historyKey,
+    JSON.stringify(history)
+  );
+
+} catch {
+
+  console.warn('Attempt history could not be saved.');
+
+}
+
+/* END SAVE COMPLETED QUIZ ATTEMPT */
 
 p.append(graphBox);
 
