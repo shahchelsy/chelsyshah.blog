@@ -1478,6 +1478,463 @@ body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--cream);co
   }
 
 }
+  /* ==========================================
+   STRATEGY LAB — EDITORIAL DESIGN
+   ========================================== */
+
+#p-games {
+  --lab-olive: #46563E;
+  --lab-sage: #DCE4D4;
+  --lab-ivory: #F7F4EE;
+  --lab-wine: #50343D;
+  --lab-ink: #1C2B3A;
+}
+
+/* LANDING PAGE */
+
+#p-games .strategy-game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 36px auto;
+}
+
+#p-games #open-strategist-quiz,
+#p-games #open-brand-game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+  padding: 30px;
+  border: 1px solid #D8D0C4;
+  border-radius: 8px;
+  overflow: hidden;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+#p-games #open-strategist-quiz {
+  background: #E5EADD;
+  color: #34452E;
+}
+
+#p-games #open-brand-game {
+  background: #EFE5E3;
+  color: #50343D;
+}
+
+#p-games #open-strategist-quiz:hover,
+#p-games #open-brand-game:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(28,43,58,.1);
+}
+
+/* ABSTRACT GAME ARTWORK */
+
+#p-games #open-strategist-quiz::before,
+#p-games #open-brand-game::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 230px;
+  margin: 0 0 28px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+#p-games #open-strategist-quiz::before {
+  background:
+    repeating-radial-gradient(
+      ellipse at center,
+      transparent 0px,
+      transparent 15px,
+      #85967A 16px,
+      transparent 17px,
+      transparent 26px
+    ),
+    #D4DFCB;
+}
+
+#p-games #open-brand-game::before {
+  background:
+    linear-gradient(
+      135deg,
+      transparent 40%,
+      rgba(255,255,255,.15) 40%,
+      rgba(255,255,255,.15) 60%,
+      transparent 60%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #50343D 0px,
+      #50343D 26px,
+      #765762 26px,
+      #765762 48px
+    );
+}
+
+/* LANDING PAGE TYPOGRAPHY */
+
+#p-games .strategy-game-grid h2,
+#p-games .strategy-game-grid h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.18;
+  letter-spacing: -.035em;
+  margin-bottom: 16px;
+}
+
+#p-games .strategy-game-grid p {
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* QUIZ CONTAINER */
+
+#p-games .sq-panel {
+  max-width: 1000px;
+  margin: 30px auto 60px;
+  padding: clamp(24px, 5vw, 64px);
+  background: #FCFBF7;
+  border: 1px solid #DDD9CE;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(28,43,58,.05);
+}
+
+#p-games .sq-kicker {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .24em;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #DDD9CE;
+  margin-bottom: 26px;
+}
+
+#p-games .sq-title {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+
+#p-games .sq-intro {
+  font-size: 16px;
+  line-height: 1.85;
+  max-width: 680px;
+}
+
+#p-games .sq-progress {
+  height: 5px;
+  background: #E3E5DC;
+}
+
+#p-games .sq-progress-fill {
+  background: #657A58;
+}
+
+/* INTERACTIVE ANSWER CARDS */
+
+#p-games .sq-options {
+  gap: 16px;
+  margin: 36px 0;
+}
+
+#p-games .sq-option {
+  background: #F1EEE6;
+  border: 1px solid #DDD9CE;
+  border-radius: 8px;
+  padding: 26px;
+  min-height: 170px;
+  font-size: 15px;
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+#p-games .sq-option::before {
+  background: transparent;
+  color: #657A58;
+  border-color: #B7BFB0;
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+#p-games .sq-option:hover {
+  background: #E9ECE2;
+  border-color: #8D9C83;
+}
+
+#p-games .sq-option.selected,
+#p-games .sq-option[aria-pressed="true"] {
+  background: #DCE4D4;
+  border-color: #46563E;
+  box-shadow: inset 0 0 0 1px #46563E;
+}
+
+/* BUTTONS */
+
+#p-games .sq-button {
+  background: #34452E;
+  border-color: #34452E;
+  border-radius: 5px;
+  padding: 15px 25px;
+  min-height: 46px;
+}
+
+#p-games .sq-button.secondary {
+  background: transparent;
+  color: #34452E;
+  border-color: #AAB5A2;
+}
+
+#p-games .sq-button:hover:not(:disabled) {
+  background: #53664A;
+  color: #FFFFFF;
+}
+
+/* RESULT PAGE */
+
+#p-games .sq-result {
+  background: #F7F4EE;
+}
+
+#p-games .sq-result-title {
+  font-size: clamp(36px, 6vw, 76px);
+  line-height: 1.05;
+}
+
+#p-games .sq-result-subtitle {
+  font-size: 20px;
+  color: #657A58;
+  max-width: 700px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+  #p-games .strategy-game-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  #p-games #open-strategist-quiz,
+  #p-games #open-brand-game {
+    padding: 22px;
+  }
+
+  #p-games #open-strategist-quiz::before,
+  #p-games #open-brand-game::before {
+    height: 190px;
+  }
+
+  #p-games .sq-panel {
+    padding: 24px 20px;
+  }
+
+  #p-games .sq-options {
+    grid-template-columns: 1fr;
+  }
+
+  #p-games .sq-option {
+    min-height: 110px;
+    padding: 20px;
+    font-size: 14px;
+  }
+
+  #p-games .sq-result-title {
+    font-size: 40px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #p-games #open-strategist-quiz,
+  #p-games #open-brand-game,
+  #p-games .sq-option {
+    transition: none;
+  }
+
+  #p-games #open-strategist-quiz:hover,
+  #p-games #open-brand-game:hover,
+  #p-games .sq-option:hover {
+    transform: none;
+  }
+
+}
+
+/* END STRATEGY LAB EDITORIAL DESIGN */
+  /* ==========================================
+   STRATEGY LAB — PERSONALITY REPORT
+   ========================================== */
+
+#p-games .sq-result {
+  counter-reset: report-section;
+}
+
+#p-games .sq-result-detail {
+  background: #FFFFFF;
+  border: 1px solid #DDD9CE;
+  border-radius: 6px;
+  padding: 26px;
+  margin-bottom: 14px;
+  box-shadow: none;
+}
+
+#p-games .sq-result-detail h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  line-height: 1.35;
+  color: #1C2B3A;
+  margin-bottom: 12px;
+}
+
+#p-games .sq-result-detail p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #565650;
+}
+
+#p-games .sq-result-detail h4 {
+  font-size: 15px;
+  color: #46563E;
+  margin: 22px 0 8px;
+}
+
+#p-games .sq-result-detail ol {
+  padding-left: 22px;
+  margin-top: 16px;
+}
+
+#p-games .sq-result-detail li {
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #565650;
+}
+
+/* EXPANDABLE REPORT SECTIONS */
+
+#p-games .sq-accordion {
+  padding: 0;
+  overflow: hidden;
+  counter-increment: report-section;
+}
+
+#p-games .sq-accordion summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 23px;
+  cursor: pointer;
+  list-style: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  line-height: 1.4;
+  color: #1C2B3A;
+}
+
+#p-games .sq-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+#p-games .sq-accordion summary::before {
+  content: counter(report-section, decimal-leading-zero);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: #657A58;
+}
+
+#p-games .sq-accordion summary::after {
+  content: '+';
+  margin-left: auto;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 24px;
+  color: #46563E;
+  flex-shrink: 0;
+}
+
+#p-games .sq-accordion[open] summary::after {
+  content: '−';
+}
+
+#p-games .sq-accordion[open] summary {
+  background: #E9EDE3;
+  border-bottom: 1px solid #DDD9CE;
+}
+
+#p-games .sq-accordion summary:hover {
+  background: #F1F3ED;
+}
+
+#p-games .sq-accordion summary:focus-visible {
+  outline: 2px solid #46563E;
+  outline-offset: -3px;
+}
+
+#p-games .sq-accordion-content {
+  padding: 24px;
+}
+
+#p-games .sq-result-detail .sq-progress {
+  height: 9px;
+  margin: 8px 0 22px;
+}
+
+#p-games .sq-result-detail .sq-progress-fill {
+  background: #657A58;
+}
+
+/* FOUR PERSONALITY COLORS */
+
+#p-games .sq-result-detail
+  .sq-progress:nth-of-type(1)
+  .sq-progress-fill {
+  background: #B7A487;
+}
+
+#p-games .sq-result-detail
+  .sq-progress:nth-of-type(2)
+  .sq-progress-fill {
+  background: #738C9E;
+}
+
+#p-games .sq-result-detail
+  .sq-progress:nth-of-type(3)
+  .sq-progress-fill {
+  background: #80545D;
+}
+
+#p-games .sq-result-detail
+  .sq-progress:nth-of-type(4)
+  .sq-progress-fill {
+  background: #46563E;
+}
+
+@media (max-width: 600px) {
+
+  #p-games .sq-accordion summary {
+    padding: 18px;
+    font-size: 18px;
+    gap: 10px;
+  }
+
+  #p-games .sq-accordion-content {
+    padding: 18px;
+  }
+
+  #p-games .sq-result-detail p {
+    font-size: 14px;
+  }
+
+}
+
+/* END PERSONALITY REPORT */
+  
 </style>
 </head>
 <body>
