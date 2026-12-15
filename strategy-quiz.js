@@ -589,7 +589,131 @@ const profiles = {
       area.hidden = false;
 
       const p = panel();
+/* RETURNING PLAYER DASHBOARD */
 
+let previousAttempts = [];
+
+try {
+
+  const saved = JSON.parse(
+    localStorage.getItem(
+      'strategyLab.quizHistory.v1'
+    ) || '[]'
+  );
+
+  previousAttempts = Array.isArray(saved)
+    ? saved
+    : [];
+
+} catch {
+
+  previousAttempts = [];
+
+}
+
+if (previousAttempts.length > 0) {
+
+  const latest =
+    previousAttempts[previousAttempts.length - 1];
+
+  const welcome = el(
+    'div',
+    'sq-result-detail'
+  );
+
+  welcome.style.background = '#DCE4D4';
+  welcome.style.borderColor = '#AAB89F';
+
+  welcome.append(
+
+    el(
+      'div',
+      'sq-kicker',
+      'YOUR STRATEGIC JOURNEY'
+    ),
+
+    el(
+      'h3',
+      '',
+      'Welcome back, strategist.'
+    ),
+
+    el(
+      'p',
+      '',
+      'Completed attempts: ' +
+      previousAttempts.length
+    ),
+
+    el(
+      'p',
+      '',
+      'Your latest profile: ' +
+      latest.title
+    ),
+
+    el(
+      'h4',
+      '',
+      'Your Previous Attempts'
+    )
+
+  );
+
+  previousAttempts
+    .slice()
+    .reverse()
+    .slice(0, 10)
+    .forEach(item => {
+
+      const entry = el('div', '');
+
+      entry.style.padding = '16px 0';
+      entry.style.borderTop =
+        '1px solid #AAB89F';
+
+      const date = new Date(
+        item.completedAt
+      ).toLocaleString();
+
+      entry.append(
+
+        el(
+          'strong',
+          '',
+          'Attempt ' +
+          item.attemptNumber +
+          ' — ' +
+          item.title
+        ),
+
+        el(
+          'p',
+          '',
+          date
+        )
+
+      );
+
+      welcome.append(entry);
+
+    });
+
+  welcome.append(
+
+    el(
+      'p',
+      'sq-disclaimer',
+      'Your attempt history is saved locally on this browser.'
+    )
+
+  );
+
+  p.append(welcome);
+
+}
+
+/* END RETURNING PLAYER DASHBOARD */
       p.append(
 
         el(
