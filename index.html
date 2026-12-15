@@ -1934,7 +1934,70 @@ body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--cream);co
 }
 
 /* END PERSONALITY REPORT */
-  
+  /* STRATEGY LAB — ANSWER CARD COLORS */
+
+#p-games .sq-option {
+  background: #DCE4D4;
+  color: #34452E;
+  border: 1px solid #AAB89F;
+}
+
+#p-games .sq-option:hover {
+  background: #CBD8C1;
+  border-color: #657A58;
+}
+
+#p-games .sq-option::before {
+  background: transparent;
+  color: #34452E;
+  border-color: #657A58;
+}
+
+#p-games .sq-option.selected,
+#p-games .sq-option[aria-pressed="true"] {
+  background: #46563E;
+  color: #FFFFFF;
+  border-color: #46563E;
+  box-shadow: none;
+}
+
+#p-games .sq-option.selected::before,
+#p-games .sq-option[aria-pressed="true"]::before {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+/* END ANSWER CARD COLORS */
+/* UPDATED RESULT BACKGROUNDS */
+
+#p-games .sq-result {
+  background: #EAE7DC;
+}
+
+#p-games .sq-result-detail {
+  background: #DCE4D4;
+  border-color: #BFCAB6;
+}
+
+#p-games .sq-result-detail:has(h4) {
+  background: #DDD2BF;
+  border-color: #C9BBA5;
+}
+
+#p-games .sq-accordion-content {
+  background: #E5EADD;
+}
+
+#p-games .sq-accordion[open] summary {
+  background: #46563E;
+  color: #FFFFFF;
+}
+
+#p-games .sq-accordion[open] summary::before,
+#p-games .sq-accordion[open] summary::after {
+  color: #FFFFFF;
+}
 </style>
 </head>
 <body>
