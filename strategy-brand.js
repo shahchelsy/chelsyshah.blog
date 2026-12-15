@@ -173,15 +173,17 @@ const markets = [
     }
   ];
 
-  const state = {
-    step: 0,
-    name: "",
-    industry: null,
-    market: null,
-    strategy: null,
-    budget: null,
-    response: null
-  };
+ const state = {
+  step: 0,
+  name: "",
+  industry: null,
+  audience: null,
+  businessModel: null,
+  market: null,
+  strategy: null,
+  budget: null,
+  response: null
+};
 
   const money = amount =>
     new Intl.NumberFormat("en-US", {
@@ -208,15 +210,17 @@ const markets = [
     return item;
   }
 
-  function reset() {
-    state.step = 0;
-    state.name = "";
-    state.industry = null;
-    state.market = null;
-    state.strategy = null;
-    state.budget = null;
-    state.response = null;
-  }
+ function reset() {
+  state.step = 0;
+  state.name = "";
+  state.industry = null;
+  state.audience = null;
+  state.businessModel = null;
+  state.market = null;
+  state.strategy = null;
+  state.budget = null;
+  state.response = null;
+}
 
   function openGame() {
     reset();
@@ -311,49 +315,282 @@ const markets = [
     };
   }
 
-  function renderBrand(panel) {
-    const label = element("label", "bb-field-label", "YOUR BRAND NAME");
-    label.setAttribute("for", "bb-brand-name");
-    panel.appendChild(label);
+function renderBrand(panel) {
 
-    const input = element("input", "bb-input");
-    input.id = "bb-brand-name";
-    input.type = "text";
-    input.maxLength = 40;
-    input.placeholder = "e.g. The Everyday Edit";
-    input.value = state.name;
-    panel.appendChild(input);
+  /* BRAND NAME */
 
-   panel.appendChild(
-  element("h3", "bb-section-heading", "Choose your business sector")
+  const label = element(
+    "label",
+    "bb-field-label",
+    "YOUR BRAND NAME"
+  );
+
+  label.setAttribute("for", "bb-brand-name");
+  panel.appendChild(label);
+
+  const input = element("input", "bb-input");
+
+  input.id = "bb-brand-name";
+  input.type = "text";
+  input.maxLength = 40;
+  input.placeholder = "e.g. Maison Edit";
+  input.value = state.name;
+
+  panel.appendChild(input);
+
+  /* INDUSTRY SELECTION */
+
+  panel.appendChild(
+    element(
+      "h3",
+      "bb-section-heading",
+      "01. Choose your industry"
+    )
+  );
+
+  const industryDescriptions = {
+    fashion:
+      "Clothing, accessories and luxury products.",
+
+    finance:
+      "Financial products and investment services.",
+
+    consulting:
+      "Business advisory and strategic solutions.",
+
+    supplychain:
+      "Distribution, sourcing and logistics.",
+
+    technology:
+      "Digital products, software and AI solutions.",
+
+    beauty:
+      "Beauty, wellness and consumer products.",
+
+    healthcare:
+      "Healthcare products and medical services.",
+
+    media:
+      "Media, advertising and creative services.",
+
+    realestate:
+      "Property-related products and services.",
+
+    hospitality:
+      "Food, travel and hospitality experiences."
+  };
+
+  const industryGrid = choiceGrid();
+
+  for (const [id, title] of industries) {
+
+    industryGrid.appendChild(
+
+      selectedCard(
+        title,
+        industryDescriptions[id],
+        state.industry === id,
+        () => {
+          state.industry = id;
+          render();
+        }
+      )
+
     );
 
-    const grid = choiceGrid();
-    const refresh = controls(panel, () =>
-      state.name.trim().length > 0 && !!state.industry
-    );
+  }
 
-    for (const [id, title] of industries) {
-      grid.appendChild(
-        selectedCard(
-          title,
-          "Launch a new brand in this industry.",
-          state.industry === id,
-          () => {
-            state.industry = id;
-            render();
-          }
-        )
-      );
+  panel.appendChild(industryGrid);
+
+  /* TARGET AUDIENCE */
+
+  panel.appendChild(
+
+    element(
+      "h3",
+      "bb-section-heading",
+      "02. Who is your customer?"
+    )
+
+  );
+
+  const audiences = [
+
+    {
+      id: "genz",
+      title: "Gen Z Consumers",
+      description:
+        "Digitally connected, trend-aware and community-driven customers."
+    },
+
+    {
+      id: "millennials",
+      title: "Millennial Consumers",
+      description:
+        "Customers balancing quality, convenience and lifestyle preferences."
+    },
+
+    {
+      id: "affluent",
+      title: "Affluent Consumers",
+      description:
+        "Customers willing to pay for exclusivity, quality and expertise."
+    },
+
+    {
+      id: "everyday",
+      title: "Everyday Consumers",
+      description:
+        "Customers prioritizing affordability, accessibility and reliability."
+    },
+
+    {
+      id: "smallbusiness",
+      title: "Small Businesses",
+      description:
+        "Businesses seeking affordable growth and efficiency solutions."
+    },
+
+    {
+      id: "enterprise",
+      title: "Large Enterprises",
+      description:
+        "Organizations requiring reliability, measurable value and long-term support."
     }
 
-    panel.insertBefore(grid, panel.lastChild);
+  ];
 
-    input.addEventListener("input", () => {
-      state.name = input.value;
-      refresh();
-    });
-  }
+  const audienceGrid = choiceGrid();
+
+  audiences.forEach(audience => {
+
+    audienceGrid.appendChild(
+
+      selectedCard(
+        audience.title,
+        audience.description,
+        state.audience === audience.id,
+        () => {
+          state.audience = audience.id;
+          render();
+        }
+      )
+
+    );
+
+  });
+
+  panel.appendChild(audienceGrid);
+
+  /* BUSINESS MODEL */
+
+  panel.appendChild(
+
+    element(
+      "h3",
+      "bb-section-heading",
+      "03. How will you make money?"
+    )
+
+  );
+
+  const models = [
+
+    {
+      id: "dtc",
+      title: "Direct-to-Consumer",
+      description:
+        "Sell directly through your own digital channels."
+    },
+
+    {
+      id: "retail",
+      title: "Physical Retail",
+      description:
+        "Sell through physical locations with associated operating costs."
+    },
+
+    {
+      id: "subscription",
+      title: "Subscription",
+      description:
+        "Generate recurring revenue through memberships or services."
+    },
+
+    {
+      id: "b2b",
+      title: "Business-to-Business",
+      description:
+        "Sell products or services directly to other businesses."
+    },
+
+    {
+      id: "marketplace",
+      title: "Marketplace",
+      description:
+        "Connect buyers and sellers and earn transaction fees."
+    },
+
+    {
+      id: "hybrid",
+      title: "Hybrid Business",
+      description:
+        "Combine multiple revenue channels with greater operational complexity."
+    }
+
+  ];
+
+  const modelGrid = choiceGrid();
+
+  models.forEach(model => {
+
+    modelGrid.appendChild(
+
+      selectedCard(
+        model.title,
+        model.description,
+        state.businessModel === model.id,
+        () => {
+          state.businessModel = model.id;
+          render();
+        }
+      )
+
+    );
+
+  });
+
+  panel.appendChild(modelGrid);
+
+  /* STARTING CAPITAL */
+
+  const capital = element(
+    "div",
+    "bb-budget-total",
+    "YOUR STARTING CAPITAL: " + money(100000)
+  );
+
+  panel.appendChild(capital);
+
+  /* CONTINUE BUTTON */
+
+  const refresh = controls(
+    panel,
+    () =>
+      state.name.trim().length > 0 &&
+      !!state.industry &&
+      !!state.audience &&
+      !!state.businessModel
+  );
+
+  input.addEventListener("input", () => {
+
+    state.name = input.value;
+    refresh();
+
+  });
+
+}
 
   function renderMarket(panel) {
     panel.appendChild(
