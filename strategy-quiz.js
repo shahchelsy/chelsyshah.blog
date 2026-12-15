@@ -1071,6 +1071,250 @@ const profiles = {
       });
 
       p.append(breakdown);
+       /* STRATEGIC POTENTIAL RADAR CHART */
+
+const dimensions = [
+  { label: 'Entrepreneurship', weights: [4, 1, 4, 1] },
+  { label: 'Business growth', weights: [2, 3, 2, 3] },
+  { label: 'Operations', weights: [1, 3, 1, 5] },
+  { label: 'Long-term planning', weights: [3, 2, 1, 4] },
+  { label: 'Crisis management', weights: [1, 2, 4, 3] },
+  { label: 'Financial strategy', weights: [1, 5, 1, 3] },
+  { label: 'Innovation & creativity', weights: [5, 1, 3, 1] }
+];
+
+const potential = dimensions.map(d => {
+
+  const weighted = types.reduce(
+    (sum, t, i) =>
+      sum + s.totals[t] * d.weights[i],
+    0
+  );
+
+  const maximum = answers.length * (
+    3 * Math.max(...d.weights) +
+    [...d.weights].sort((a, b) => b - a)[1]
+  );
+
+  return {
+    label: d.label,
+    value: Math.round(100 * weighted / maximum)
+  };
+
+});
+
+const graphBox = el(
+  'div',
+  'sq-result-detail'
+);
+
+graphBox.style.background = '#DCE4D4';
+
+graphBox.append(
+  el('h3', '', 'Your Strategic Blueprint'),
+  el(
+    'p',
+    '',
+    'Explore how your decision-making preferences align with seven strategic areas.'
+  )
+);
+
+const ns = 'http://www.w3.org/2000/svg';
+
+const svg = document.createElementNS(ns, 'svg');
+
+svg.setAttribute('viewBox', '0 0 440 380');
+svg.setAttribute('role', 'img');
+svg.setAttribute('aria-label', 'Strategic alignment radar chart');
+
+svg.style.width = '100%';
+svg.style.maxWidth = '650px';
+svg.style.display = 'block';
+svg.style.margin = '24px auto';
+
+const cx = 220;
+const cy = 185;
+const radius = 110;
+const count = potential.length;
+
+function point(i, value) {
+
+  const angle = i * 2 * Math.PI / count;
+
+  return [
+    cx + radius * value * Math.sin(angle),
+    cy - radius * value * Math.cos(angle)
+  ];
+
+}
+
+function shape(tag, attrs) {
+
+  const node = document.createElementNS(ns, tag);
+
+  Object.entries(attrs).forEach(([k, v]) => {
+
+    node.setAttribute(k, v);
+
+  });
+
+  svg.append(node);
+
+  return node;
+
+}
+
+/* GRAPH GRID */
+
+for (let level = 1; level <= 5; level++) {
+
+  shape('polygon', {
+
+    points: potential.map(
+      (_, i) => point(i, level / 5).join(',')
+    ).join(' '),
+
+    fill: 'none',
+    stroke: '#A8B39E',
+    'stroke-width': 1
+
+  });
+
+}
+
+/* GRAPH AXES AND LABELS */
+
+potential.forEach((d, i) => {
+
+  const [x, y] = point(i, 1);
+
+  shape('line', {
+
+    x1: cx,
+    y1: cy,
+    x2: x,
+    y2: y,
+    stroke: '#A8B39E',
+    'stroke-width': 1
+
+  });
+
+  const [lx, ly] = point(i, 1.48);
+
+  const label = shape('text', {
+
+    x: lx,
+    y: ly,
+    'text-anchor': 'middle',
+    'font-size': 10,
+    fill: '#344537'
+
+  });
+
+  label.textContent = d.label;
+
+  const number = shape('text', {
+
+    x: lx,
+    y: ly + 15,
+    'text-anchor': 'middle',
+    'font-size': 12,
+    'font-weight': 600,
+    fill: '#344537'
+
+  });
+
+  number.textContent = d.value + '/100';
+
+});
+
+/* PERSONALIZED GRAPH AREA */
+
+shape('polygon', {
+
+  points: potential.map(
+    (d, i) => point(i, d.value / 100).join(',')
+  ).join(' '),
+
+  fill: '#718969',
+  'fill-opacity': 0.35,
+  stroke: '#344537',
+  'stroke-width': 2.5
+
+});
+
+potential.forEach((d, i) => {
+
+  const [x, y] = point(i, d.value / 100);
+
+  const dot = shape('circle', {
+
+    cx: x,
+    cy: y,
+    r: 4,
+    fill: '#344537'
+
+  });
+
+  const tooltip = document.createElementNS(ns, 'title');
+
+  tooltip.textContent = d.label + ': ' + d.value + '/100';
+
+  dot.append(tooltip);
+
+});
+
+graphBox.append(svg);
+
+const sortedPotential = [...potential].sort(
+  (a, b) => b.value - a.value
+);
+
+graphBox.append(
+
+  el(
+    'h4',
+    '',
+    'Strongest Strategic Alignment'
+  ),
+
+  el(
+    'p',
+    '',
+    sortedPotential[0].label +
+    ' — ' +
+    sortedPotential[0].value +
+    '/100'
+  ),
+
+  el(
+    'h4',
+    '',
+    'Potential Development Area'
+  ),
+
+  el(
+    'p',
+    '',
+    sortedPotential[sortedPotential.length - 1].label +
+    ' — ' +
+    sortedPotential[sortedPotential.length - 1].value +
+    '/100'
+  ),
+
+  el(
+    'p',
+    'sq-disclaimer',
+    'These scores reflect strategic preference alignment under a custom weighting model. They do not predict future success or measure professional competence.'
+  )
+
+);
+
+payload.strategicPotential = potential;
+
+p.append(graphBox);
+
+/* END STRATEGIC POTENTIAL RADAR CHART */
 
       /* Result analysis helper */
 
