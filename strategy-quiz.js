@@ -1964,7 +1964,7 @@ if (!blend) {
 
         'Play again ↻',
 
-        start
+        intro
 
       );
 
