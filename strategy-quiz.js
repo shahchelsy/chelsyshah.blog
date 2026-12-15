@@ -145,97 +145,197 @@
      02. PERSONALITY PROFILES
      ================================================ */
 
-  const profiles = {
+const profiles = {
 
-    visionary: {
-      title: 'The Visionary',
+  visionary: {
 
-      subtitle:
-        'You explore what could be.',
+    title: 'The Visionary',
 
-      meaning:
-        'Your choices tend toward reframing problems, discovering new opportunities and imagining alternatives.',
+    subtitle:
+      'You see possibilities where others see limitations.',
 
-      strength:
-        'Finding new directions when existing approaches lose momentum.',
+    meaning:
+      'Your responses suggest that you naturally approach situations through possibility, imagination and long-term potential. Rather than accepting a problem exactly as it is presented, you tend to question whether it could be approached differently. You may be particularly drawn to emerging opportunities, unexplored markets and ideas that challenge conventional thinking. Your strategic instinct is less about optimizing what already exists and more about imagining what could exist instead.',
 
-      blindSpot:
-        'New possibilities can compete with finishing the work already underway.',
+    decisionMaking:
+      'You tend to evaluate decisions according to their future potential rather than their immediate convenience. When presented with several alternatives, you may gravitate toward the option that creates new possibilities or differentiates an idea from existing solutions. This can help you recognize opportunities early, although enthusiasm for future potential may occasionally outweigh practical constraints.',
 
-      advice:
-        'Choose one promising idea, define a small test and set a date to review it.',
+    strength:
+      'Your core strategic strengths include creative problem-solving, identifying unmet needs, recognizing emerging opportunities and reframing challenges. You may be particularly effective when an existing approach has stopped producing results or when differentiation is essential. Your ability to connect seemingly unrelated ideas can also support innovation and distinctive positioning.',
 
-      underPressure:
-        'You may look for a different direction when the original plan stops working.'
-    },
+    blindSpot:
+      'Your attraction to new possibilities may make it difficult to maintain focus on a single direction. You may underestimate the time, financial resources or operational discipline required to execute an idea. There is also a risk of abandoning a promising project too early when another opportunity appears more exciting.',
 
-    analyst: {
-      title: 'The Analyst',
+    underPressure:
+      'When circumstances become unpredictable, you may respond by searching for an alternative direction rather than defending the original plan. This flexibility can create valuable opportunities during periods of disruption. However, changing direction repeatedly without evaluating the underlying problem may create uncertainty for yourself and others.',
 
-      subtitle:
-        'You explore what the evidence suggests.',
+    leadership:
+      'Your leadership approach may center on communicating a compelling vision, encouraging independent thinking and helping others understand the bigger picture. You may motivate teams through inspiration rather than strict processes. To become more effective, translate your vision into specific responsibilities, timelines and measurable outcomes.',
 
-      meaning:
-        'Your choices tend toward investigating assumptions, comparing alternatives and reducing uncertainty.',
+    business:
+      'As a founder, you may naturally prioritize innovation, brand identity, differentiation and emerging consumer needs. You might be drawn toward introducing a distinctive product or creating a new category rather than competing primarily through price. Your challenge would be converting creative differentiation into consistent customer demand, sustainable margins and reliable execution.',
 
-      strength:
-        'Recognizing patterns and making decisions with explicit evidence.',
+    riskManagement:
+      'You may be comfortable pursuing opportunities whose outcomes are not fully predictable, especially when the potential upside is compelling. Strengthen this approach by establishing financial limits, testing assumptions and identifying the conditions under which an idea should be revised or discontinued.',
 
-      blindSpot:
-        'Additional research can consume the time available to act.',
+    collaborator:
+      'An Analyst may complement your ability to imagine opportunities by evaluating evidence and commercial feasibility. An Architect may help translate your ideas into timelines, resource allocations and repeatable systems. These are complementary working styles rather than fixed compatibility rules.',
 
-      advice:
-        'Define what evidence is sufficient before researching, then set a decision deadline.',
+    advice:
+      'Select one promising idea and define a measurable objective. Validate demand before committing substantial resources. Establish a clear budget, identify the most important assumptions and set a deadline for reviewing progress. Practice completing existing initiatives before pursuing additional opportunities.',
 
-      underPressure:
-        'You may seek the most relevant information before choosing a response.'
-    },
+    actions: [
+      'Create a one-page execution plan for your next idea.',
+      'Test customer interest before investing heavily.',
+      'Define three measurable milestones.',
+      'Review financial feasibility alongside creative potential.',
+      'Maintain a list of future ideas without pursuing all of them immediately.'
+    ]
 
-    risk: {
-      title: 'The Pioneer',
+  },
 
-      subtitle:
-        'You explore what happens when you try.',
+  analyst: {
 
-      meaning:
-        'Your choices tend toward small experiments, practical learning and adapting to new information.',
+    title: 'The Analyst',
 
-      strength:
-        'Creating momentum and learning from real-world feedback.',
+    subtitle:
+      'You find clarity in complexity.',
 
-      blindSpot:
-        'Repeated experiments can consume resources without a clear learning goal.',
+    meaning:
+      'Your responses suggest that you naturally approach decisions through evidence, comparison and structured reasoning. You tend to seek an understanding of why something is happening before deciding how to respond. Rather than relying entirely on intuition, you may feel more comfortable when assumptions can be examined and alternatives can be compared. Your strategic instinct is to reduce uncertainty through meaningful information.',
 
-      advice:
-        'Set a spending limit and a success criterion before each experiment.',
+    decisionMaking:
+      'You may prefer to identify relevant variables, evaluate trade-offs and understand the potential consequences of each alternative. Your decisions are likely to emphasize consistency and justification. This approach can reduce avoidable mistakes, although situations with incomplete information may require you to act before every question has been answered.',
 
-      underPressure:
-        'You may prefer a reversible action that generates immediate feedback.'
-    },
+    strength:
+      'Your core strategic strengths include recognizing patterns, evaluating performance, identifying inconsistencies and separating assumptions from evidence. You may be particularly effective when decisions involve financial implications, competing priorities or complex information. Your approach can help organizations understand what is working, what is not working and why.',
 
-    mastermind: {
-      title: 'The Architect',
+    blindSpot:
+      'Your desire for additional information may occasionally delay decisions beyond the point at which further research is useful. You may also give measurable factors more attention than qualitative considerations such as consumer emotion, brand perception or creative potential. Not every meaningful opportunity can be evaluated through historical data alone.',
 
-      subtitle:
-        'You explore how the pieces fit together.',
+    underPressure:
+      'When faced with uncertainty, you may focus on identifying the underlying cause of a problem before taking action. This can prevent impulsive decisions and help establish clear priorities. However, rapidly changing situations may require a provisional response before complete information becomes available.',
 
-      meaning:
-        'Your choices tend toward coordinating resources, sequencing work and building reliable systems.',
+    leadership:
+      'Your leadership approach may emphasize clarity, accountability and informed discussion. You may encourage team members to explain their reasoning and support proposals with relevant evidence. To strengthen this style, make room for experimentation and recognize that different teammates may contribute valuable insights that are not immediately quantifiable.',
 
-      strength:
-        'Making complex projects manageable through structure and coordination.',
+    business:
+      'As a founder, you may naturally prioritize market research, pricing analysis, customer acquisition costs, profitability and performance measurement. You might be effective at identifying inefficient spending or evaluating whether an initiative generates sufficient returns. Your challenge would be maintaining enough flexibility to pursue innovative opportunities when historical evidence is limited.',
 
-      blindSpot:
-        'A well-organized plan can become too rigid when conditions change.',
+    riskManagement:
+      'You may prefer risks that can be estimated, compared and monitored. This can support responsible capital allocation, but excessive caution may cause you to overlook opportunities that cannot be fully quantified. Consider separating reversible decisions from irreversible commitments and applying different evidence requirements to each.',
 
-      advice:
-        'Build review points into your plan so you can change course without rebuilding everything.',
+    collaborator:
+      'A Pioneer may complement your analytical strengths by encouraging timely experimentation. A Visionary may introduce possibilities that historical data alone would not reveal. Working with these perspectives can help balance evidence-based reasoning with innovation and action.',
 
-      underPressure:
-        'You may focus on priorities, dependencies and responsibilities.'
-    }
+    advice:
+      'Before beginning research, define the exact decision you need to make and the information required to make it. Establish a decision deadline and an acceptable level of uncertainty. When evidence is incomplete, consider a small experiment rather than continuing research indefinitely.',
 
-  };
+    actions: [
+      'Set a specific deadline for important decisions.',
+      'Identify which information would genuinely change your choice.',
+      'Use small experiments to investigate unknowns.',
+      'Include qualitative customer feedback in your analysis.',
+      'Evaluate the opportunity cost of delaying action.'
+    ]
+
+  },
+
+  risk: {
+
+    title: 'The Pioneer',
+
+    subtitle:
+      'You discover opportunities through action.',
+
+    meaning:
+      'Your responses suggest that you naturally approach uncertainty through experimentation, adaptability and practical experience. Rather than waiting for every variable to become predictable, you may prefer to take a manageable action and learn from its consequences. Your strategic instinct is to generate momentum and use real-world feedback to determine what happens next.',
+
+    decisionMaking:
+      'You may favor decisions that allow you to test an assumption without requiring a permanent commitment. When opportunities arise, you may be comfortable moving forward with incomplete information if the downside appears manageable. You often learn through interaction with the environment rather than relying exclusively on preparation.',
+
+    strength:
+      'Your core strategic strengths include adaptability, initiative, experimentation and responsiveness to changing circumstances. You may be particularly effective in unfamiliar environments where existing plans or historical information provide limited guidance. Your willingness to test alternatives can help uncover opportunities that more cautious approaches might overlook.',
+
+    blindSpot:
+      'Your preference for action may occasionally lead to experiments without clearly defined objectives. Multiple small commitments can accumulate into significant expenses, and enthusiasm for immediate momentum may distract from long-term priorities. Without a structured review process, valuable lessons from previous experiments may also be lost.',
+
+    underPressure:
+      'When circumstances change unexpectedly, you may prefer to take an immediate, reversible action rather than remain inactive while evaluating every possibility. This can be valuable in fast-moving environments. However, decisions made primarily to maintain momentum may create additional problems if their consequences are not considered.',
+
+    leadership:
+      'Your leadership approach may emphasize initiative, autonomy and learning through experience. You may encourage teammates to experiment and adapt rather than follow rigid procedures. To strengthen this approach, communicate clear boundaries, establish shared objectives and make sure successful experiments can be converted into repeatable processes.',
+
+    business:
+      'As a founder, you may naturally prioritize rapid product testing, market entry, customer feedback and emerging trends. You might be comfortable launching a limited product before developing a complete offering. Your challenge would be ensuring that customer growth and experimentation translate into sustainable unit economics, cash flow and long-term business stability.',
+
+    riskManagement:
+      'You may tolerate uncertainty when the potential learning or reward justifies it. This can support entrepreneurial decision-making, particularly when commitments are reversible. Strengthen your approach by defining maximum acceptable losses, maintaining emergency reserves and distinguishing calculated experimentation from unnecessary exposure.',
+
+    collaborator:
+      'An Architect may complement your adaptability by creating the systems necessary to sustain growth. An Analyst may help measure whether your experiments are producing meaningful results. These perspectives can support your momentum without requiring you to abandon your willingness to explore.',
+
+    advice:
+      'Treat every experiment as an investment with a defined objective, spending limit and review date. Record what worked, what failed and what should change before starting the next experiment. Build a financial reserve so that unsuccessful initiatives do not threaten your ability to pursue future opportunities.',
+
+    actions: [
+      'Define a measurable hypothesis before each experiment.',
+      'Set a maximum spending limit.',
+      'Document lessons from unsuccessful decisions.',
+      'Maintain a financial or operational contingency reserve.',
+      'Scale initiatives only after reviewing their results.'
+    ]
+
+  },
+
+  mastermind: {
+
+    title: 'The Architect',
+
+    subtitle:
+      'You turn complexity into coordinated action.',
+
+    meaning:
+      'Your responses suggest that you naturally approach decisions through structure, coordination and an understanding of how different elements influence one another. Rather than considering an opportunity in isolation, you may think about the resources, responsibilities and systems required to make it successful. Your strategic instinct is to turn individual ideas and activities into a coherent direction.',
+
+    decisionMaking:
+      'You may evaluate alternatives according to their practical implications, dependencies and alignment with broader objectives. When several priorities compete for attention, you may prefer to establish a sequence that makes effective use of available resources. Your approach emphasizes making decisions work together rather than optimizing each decision independently.',
+
+    strength:
+      'Your core strategic strengths include resource coordination, prioritization, operational planning and identifying dependencies. You may be particularly effective when a project involves multiple stakeholders or competing objectives. Your ability to establish structure can help transform promising ideas into consistent and sustainable outcomes.',
+
+    blindSpot:
+      'Your preference for coordination and planning may occasionally result in unnecessary complexity. You may spend too much time developing systems for situations that require a simpler response. There is also a risk of becoming attached to an existing plan when changing circumstances call for experimentation or a different direction.',
+
+    underPressure:
+      'When faced with disruption, you may focus on identifying immediate priorities, reallocating responsibilities and protecting essential resources. This can create stability during uncertain periods. However, some situations require abandoning an existing structure rather than reorganizing it.',
+
+    leadership:
+      'Your leadership approach may emphasize clear responsibilities, coordination and accountability. You may help teams understand how their individual contributions support a shared objective. To strengthen this style, create enough flexibility for independent judgment and avoid introducing processes that restrict useful creativity or initiative.',
+
+    business:
+      'As a founder, you may naturally prioritize resource allocation, operational efficiency, supply chain reliability and sustainable growth. You might be particularly attentive to whether the different functions of a business support one another. Your challenge would be ensuring that organizational discipline does not come at the expense of innovation, responsiveness or customer excitement.',
+
+    riskManagement:
+      'You may prefer to anticipate dependencies, establish contingency plans and protect the resources required for long-term execution. This approach can improve resilience, although attempting to prepare for every possible outcome can consume unnecessary time and resources. Focus contingency planning on the risks that would have the greatest consequences.',
+
+    collaborator:
+      'A Visionary may complement your organizational strengths by introducing unconventional opportunities and creative directions. A Pioneer may encourage experimentation when existing processes are no longer effective. Together, these approaches can help balance structure with adaptability.',
+
+    advice:
+      'Develop systems that support progress rather than creating structure for its own sake. Review priorities regularly, remove unnecessary processes and distinguish decisions that require detailed planning from those that can be handled through a simple experiment.',
+
+    actions: [
+      'Identify the three most important strategic priorities.',
+      'Remove one unnecessary process from your workflow.',
+      'Schedule regular reviews of existing assumptions.',
+      'Delegate decisions with clear objectives and boundaries.',
+      'Reserve resources for experimentation and unexpected opportunities.'
+    ]
+
+  }
+
+};
 
   /* ================================================
      03. RANDOMIZATION ENGINE
@@ -996,83 +1096,378 @@
 
       }
 
-      /* Individual personality result */
+      /* ============================================
+   DETAILED PERSONALITY ANALYSIS
+   ============================================ */
 
-      if (!blend) {
+function showProfile(t) {
 
-        detail(
+  const x = profiles[t];
 
-          'Your strategic instinct',
+  detail(
+    'Strategic Identity',
+    x.meaning
+  );
 
-          profiles[main].meaning
+  detail(
+    'Your Decision-Making Style',
+    x.decisionMaking
+  );
+
+  detail(
+    'Your Core Strategic Strengths',
+    x.strength
+  );
+
+  detail(
+    'Your Strategic Blind Spots',
+    x.blindSpot
+  );
+
+  detail(
+    'How You Respond Under Pressure',
+    x.underPressure
+  );
+
+  detail(
+    'Your Leadership Style',
+    x.leadership
+  );
+
+  detail(
+    'Your Mindset as a Founder',
+    x.business
+  );
+
+  detail(
+    'Your Approach to Risk Management',
+    x.riskManagement
+  );
+
+  detail(
+    'Complementary Working Styles',
+    x.collaborator
+  );
+
+  detail(
+    'Your Personal Growth Strategy',
+    x.advice
+  );
+
+  const actionBox = el(
+    'div',
+    'sq-result-detail'
+  );
+
+  actionBox.append(
+    el(
+      'h3',
+      '',
+      'Your 5-Step Action Plan'
+    )
+  );
+
+  const list = el('ol', '');
+
+  x.actions.forEach(action => {
+
+    list.append(
+      el('li', '', action)
+    );
+
+  });
+
+  actionBox.append(list);
+
+  p.append(actionBox);
+
+}
+
+/* ============================================
+   BLENDED PERSONALITY COMBINATIONS
+   ============================================ */
+
+const combinations = {
+
+  'analyst-visionary':
+    'Your responses combine imaginative thinking with an interest in evidence and feasibility. You may enjoy discovering unconventional opportunities while also questioning whether they are commercially practical. Your challenge is balancing creative exploration with timely decisions.',
+
+  'risk-visionary':
+    'Your responses combine creative exploration with a willingness to experiment. You may enjoy discovering emerging opportunities and testing them quickly. Your challenge is maintaining enough focus and financial discipline to turn experimentation into sustainable progress.',
+
+  'mastermind-visionary':
+    'Your responses combine long-term imagination with structured execution. You may enjoy developing distinctive ideas while considering the systems needed to bring them to life. Your challenge is allowing sufficient flexibility when a carefully developed plan needs to change.',
+
+  'analyst-risk':
+    'Your responses combine evidence-based reasoning with practical experimentation. You may prefer to learn through measurable tests rather than relying exclusively on research or intuition. Your challenge is recognizing when additional experimentation has stopped generating meaningful information.',
+
+  'analyst-mastermind':
+    'Your responses combine analytical reasoning with structured coordination. You may naturally consider both the evidence behind a decision and the resources required to implement it. Your challenge is avoiding excessive preparation when a situation calls for creative exploration or immediate action.',
+
+  'mastermind-risk':
+    'Your responses combine structured planning with adaptability. You may appreciate systems that create stability while allowing opportunities for experimentation. Your challenge is determining when to follow an established process and when to depart from it.'
+
+};
+
+/* ============================================
+   PERSONALIZED RESPONSE EVIDENCE
+   ============================================ */
+
+const evidenceBox = el(
+  'div',
+  'sq-result-detail'
+);
+
+evidenceBox.append(
+  el(
+    'h3',
+    '',
+    'What Your Decisions Reveal'
+  ),
+
+  el(
+    'p',
+    '',
+    'Your profile is based on the strategic preferences reflected in your selected responses, including the following decisions.'
+  )
+);
+
+const relevantStyles = blend
+  ? s.near
+  : [main];
+
+const examples = answers
+  .map((answer, index) => ({
+    answer,
+    question: run[index]
+  }))
+  .filter(item =>
+    relevantStyles.includes(
+      item.answer.primary
+    )
+  );
+
+const selectedExamples = [];
+
+relevantStyles.forEach(t => {
+
+  const example = examples.find(
+    item => item.answer.primary === t
+  );
+
+  if (example) {
+    selectedExamples.push(example);
+  }
+
+});
+
+examples.forEach(item => {
+
+  if (
+    selectedExamples.length < 4 &&
+    !selectedExamples.includes(item)
+  ) {
+    selectedExamples.push(item);
+  }
+
+});
+
+selectedExamples.forEach(item => {
+
+  evidenceBox.append(
+
+    el(
+      'h4',
+      '',
+      item.question.title
+    ),
+
+    el(
+      'p',
+      '',
+      'You chose: ' + item.answer.label
+    ),
+
+    el(
+      'p',
+      '',
+      'This response contributed primarily to ' +
+      profiles[item.answer.primary].title +
+      ' dimension of your profile.'
+    )
+
+  );
+
+});
+
+p.append(evidenceBox);
+
+/* ============================================
+   INDIVIDUAL PERSONALITY RESULTS
+   ============================================ */
+
+if (!blend) {
+
+  showProfile(main);
+
+  const secondaryNames = payload.secondary
+
+    .map(t => profiles[t].title)
+
+    .join(' / ');
+
+  detail(
+    'Your Secondary Strategic Style',
+    'Your next strongest dimension was ' +
+    secondaryNames +
+    '. This suggests that your decision-making ' +
+    'may also draw on complementary approaches ' +
+    'depending on the situation.'
+  );
+
+/* ============================================
+   BLENDED PERSONALITY RESULTS
+   ============================================ */
+
+} else {
+
+  const combinationKey = [...s.near]
+
+    .sort()
+
+    .join('-');
+
+  const blendedAnalysis =
+
+    combinations[combinationKey] ||
+
+    'Your responses suggest that you draw on ' +
+    'several strategic approaches rather than ' +
+    'relying on one dominant style. You may adapt ' +
+    'your approach depending on the nature of ' +
+    'the decision, available information, ' +
+    'resources and level of uncertainty. ' +
+    'This variety can be valuable, although ' +
+    'it is important to recognize which ' +
+    'approach is most appropriate for each situation.';
+
+  detail(
+
+    'Understanding Your Blended Profile',
+
+    blendedAnalysis
+
+  );
+
+  s.near.forEach(t => {
+
+    const profile = profiles[t];
+
+    detail(
+
+      profile.title + ' — Strategic Influence',
+
+      profile.meaning
+
+    );
+
+    detail(
+
+      profile.title + ' — Decision-Making',
+
+      profile.decisionMaking
+
+    );
+
+    detail(
+
+      profile.title + ' — Core Strengths',
+
+      profile.strength
+
+    );
+
+    detail(
+
+      profile.title + ' — Potential Blind Spots',
+
+      profile.blindSpot
+
+    );
+
+    detail(
+
+      profile.title + ' — Leadership and Business',
+
+      profile.leadership + ' ' + profile.business
+
+    );
+
+    detail(
+
+      profile.title + ' — Risk Management',
+
+      profile.riskManagement
+
+    );
+
+    detail(
+
+      profile.title + ' — Growth Recommendations',
+
+      profile.advice
+
+    );
+
+  });
+
+  const actionBox = el(
+
+    'div',
+
+    'sq-result-detail'
+
+  );
+
+  actionBox.append(
+
+    el(
+
+      'h3',
+
+      '',
+
+      'Your Combined Strategic Action Plan'
+
+    )
+
+  );
+
+  const list = el('ol', '');
+
+  s.near.forEach(t => {
+
+    profiles[t].actions
+
+      .slice(0, 2)
+
+      .forEach(action => {
+
+        list.append(
+
+          el('li', '', action)
 
         );
 
-        detail(
+      });
 
-          'Your greatest strength',
+  });
 
-          profiles[main].strength
+  actionBox.append(list);
 
-        );
+  p.append(actionBox);
 
-        detail(
-
-          'Your strategic blind spot',
-
-          profiles[main].blindSpot
-
-        );
-
-        detail(
-
-          'How you respond under pressure',
-
-          profiles[main].underPressure
-
-        );
-
-        detail(
-
-          'Your next move',
-
-          profiles[main].advice
-
-        );
-
-        const seconds = payload.secondary
-
-          .map(t => profiles[t].title)
-
-          .join(' / ');
-
-        detail(
-
-          'Secondary style',
-
-          seconds
-
-        );
-
-      } else {
-
-        /* Blended personality result */
-
-        s.near.forEach(t => {
-
-          const x = profiles[t];
-
-          detail(
-
-            x.title,
-
-            `${x.strength} Watch for: ${x.blindSpot} Try this: ${x.advice}`
-
-          );
-
-        });
-
-      }
+}
 
       /* Assessment disclaimer */
 
