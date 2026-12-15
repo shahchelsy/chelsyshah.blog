@@ -1910,8 +1910,95 @@ if (!blend) {
 
 }
 
+/* PLAYER REGISTRATION FORM */
+
+const registration = el(
+  'div',
+  'sq-registration'
+);
+
+registration.innerHTML = `
+  <div class="sq-registration-kicker">
+    THE STRATEGY LAB / STAY CONNECTED
+  </div>
+
+  <h3>Your journey starts here.</h3>
+
+  <p>
+    Register your strategic profile and
+    keep track of your journey.
+  </p>
+
+  <form id="sq-registration-form">
+
+    <label for="sq-player-name">
+      First name
+    </label>
+
+    <input
+      id="sq-player-name"
+      name="name"
+      type="text"
+      placeholder="Your first name"
+      autocomplete="given-name"
+      maxlength="80"
+      required
+    >
+
+    <label for="sq-player-email">
+      Email address
+    </label>
+
+    <input
+      id="sq-player-email"
+      name="email"
+      type="email"
+      placeholder="Your email address"
+      autocomplete="email"
+      maxlength="254"
+      required
+    >
+
+    <label class="sq-consent">
+      <input
+        type="checkbox"
+        name="marketingConsent"
+      >
+      I'd like to receive occasional
+      research, strategy insights and
+      website updates.
+    </label>
+
+    <p class="sq-privacy">
+      Registration is optional. When connected,
+      your name, email, quiz results and attempt
+      details will be recorded by Strategy Lab.
+      Marketing emails are optional.
+    </p>
+
+    <button
+      type="submit"
+      class="sq-register-button"
+      disabled
+    >
+      Register my profile →
+    </button>
+
+    <p id="sq-registration-status"
+       role="status">
+      Registration will be available soon.
+    </p>
+
+  </form>
+`;
+
+p.append(registration);
+
+/* END PLAYER REGISTRATION FORM */
+       
       /* Assessment disclaimer */
 
+       
       p.append(
 
         el(
