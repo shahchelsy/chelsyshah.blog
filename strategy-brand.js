@@ -431,7 +431,288 @@ const businessModelProfiles = {
     }
   ];
 
-const state = {
+/* RANDOMIZED BUSINESS MARKET EVENTS */
+
+const marketEventBank = [
+
+  {
+    id: "viral",
+    title: "Your brand goes viral",
+    description:
+      "A popular creator features your business, generating unexpected customer interest.",
+    demandImpact: 1.45,
+    costImpact: 1.00,
+    satisfactionImpact: 5,
+    awarenessImpact: 15
+  },
+
+  {
+    id: "competitor",
+    title: "A powerful competitor enters the market",
+    description:
+      "A well-funded competitor launches a similar offering at a lower price.",
+    demandImpact: 0.75,
+    costImpact: 1.00,
+    satisfactionImpact: -3,
+    awarenessImpact: -5
+  },
+
+  {
+    id: "inflation",
+    title: "Inflation increases operating costs",
+    description:
+      "Rising material, labor and transportation expenses put pressure on your profit margins.",
+    demandImpact: 0.90,
+    costImpact: 1.20,
+    satisfactionImpact: -2,
+    awarenessImpact: 0
+  },
+
+  {
+    id: "partnership",
+    title: "A major partnership opportunity",
+    description:
+      "An established company expresses interest in collaborating with your business.",
+    demandImpact: 1.25,
+    costImpact: 1.05,
+    satisfactionImpact: 4,
+    awarenessImpact: 10
+  },
+
+  {
+    id: "recession",
+    title: "Consumer spending slows",
+    description:
+      "Economic uncertainty causes customers to reduce discretionary spending.",
+    demandImpact: 0.70,
+    costImpact: 1.05,
+    satisfactionImpact: 0,
+    awarenessImpact: -2
+  },
+
+  {
+    id: "supplydisruption",
+    title: "Your supply chain faces disruption",
+    description:
+      "A key supplier experiences delays, increasing costs and affecting delivery reliability.",
+    demandImpact: 0.85,
+    costImpact: 1.30,
+    satisfactionImpact: -12,
+    awarenessImpact: -3
+  },
+
+  {
+    id: "technology",
+    title: "A technological breakthrough",
+    description:
+      "New technology creates an opportunity to improve efficiency and strengthen your customer experience.",
+    demandImpact: 1.15,
+    costImpact: 0.90,
+    satisfactionImpact: 5,
+    awarenessImpact: 4
+  },
+
+  {
+    id: "negativepublicity",
+    title: "Negative customer reviews gain attention",
+    description:
+      "Several customer complaints attract public attention and create concerns about your brand.",
+    demandImpact: 0.75,
+    costImpact: 1.05,
+    satisfactionImpact: -15,
+    awarenessImpact: 5
+  },
+
+  {
+    id: "seasonal",
+    title: "Seasonal demand surges",
+    description:
+      "Changing customer needs create a temporary increase in demand for your offering.",
+    demandImpact: 1.40,
+    costImpact: 1.10,
+    satisfactionImpact: 0,
+    awarenessImpact: 6
+  },
+
+  {
+    id: "regulation",
+    title: "New regulatory requirements",
+    description:
+      "Additional compliance requirements increase the cost of operating your business.",
+    demandImpact: 0.95,
+    costImpact: 1.25,
+    satisfactionImpact: 0,
+    awarenessImpact: 0
+  },
+
+  {
+    id: "loyalty",
+    title: "Your customer community grows",
+    description:
+      "Satisfied customers begin recommending your business through word of mouth.",
+    demandImpact: 1.20,
+    costImpact: 1.00,
+    satisfactionImpact: 10,
+    awarenessImpact: 8
+  },
+
+  {
+    id: "saturation",
+    title: "Your market becomes overcrowded",
+    description:
+      "New businesses enter your industry, making customer acquisition and differentiation more difficult.",
+    demandImpact: 0.80,
+    costImpact: 1.10,
+    satisfactionImpact: -2,
+    awarenessImpact: -5
+  }
+
+];
+
+/* RANDOM EVENT SELECTION */
+
+function generateMarketEvents() {
+
+  const available = [...marketEventBank];
+
+  for (let i = available.length - 1; i > 0; i--) {
+
+    const j = Math.floor(
+      Math.random() * (i + 1)
+    );
+
+    [available[i], available[j]] =
+      [available[j], available[i]];
+
+  }
+
+  return available.slice(0, 4);
+
+}
+
+/* END RANDOMIZED MARKET EVENTS */
+
+/* QUARTERLY STRATEGIC DECISIONS */
+
+const quarterlyDecisions = [
+
+  {
+    id: "marketing",
+    title: "Accelerate Growth",
+    description:
+      "Launch an aggressive marketing campaign to attract new customers and increase brand visibility.",
+    cost: 8000,
+    demandMultiplier: 1.30,
+    priceMultiplier: 1.00,
+    costMultiplier: 1.00,
+    satisfactionChange: 2,
+    awarenessChange: 15,
+    capacityMultiplier: 1.00
+  },
+
+  {
+    id: "quality",
+    title: "Invest in Product Quality",
+    description:
+      "Improve your offering to strengthen differentiation, customer satisfaction and loyalty.",
+    cost: 10000,
+    demandMultiplier: 1.15,
+    priceMultiplier: 1.00,
+    costMultiplier: 1.05,
+    satisfactionChange: 12,
+    awarenessChange: 5,
+    capacityMultiplier: 1.00
+  },
+
+  {
+    id: "discount",
+    title: "Launch a Promotional Campaign",
+    description:
+      "Reduce selling prices by 15% to stimulate demand, sacrificing profit per sale.",
+    cost: 2000,
+    demandMultiplier: 1.10,
+    priceMultiplier: 0.85,
+    costMultiplier: 1.00,
+    satisfactionChange: 3,
+    awarenessChange: 5,
+    capacityMultiplier: 1.00
+  },
+
+  {
+    id: "efficiency",
+    title: "Optimize Business Operations",
+    description:
+      "Invest in automation and process improvements to reduce costs and improve operational capacity.",
+    cost: 7000,
+    demandMultiplier: 1.00,
+    priceMultiplier: 1.00,
+    costMultiplier: 0.85,
+    satisfactionChange: 2,
+    awarenessChange: 0,
+    capacityMultiplier: 1.15
+  },
+
+  {
+    id: "loyalty",
+    title: "Strengthen Customer Relationships",
+    description:
+      "Improve customer service, introduce loyalty initiatives and encourage repeat purchases.",
+    cost: 5000,
+    demandMultiplier: 1.10,
+    priceMultiplier: 1.00,
+    costMultiplier: 1.00,
+    satisfactionChange: 15,
+    awarenessChange: 4,
+    capacityMultiplier: 1.00
+  },
+
+  {
+    id: "expansion",
+    title: "Expand Business Capacity",
+    description:
+      "Increase production, staffing or infrastructure to accommodate growing customer demand.",
+    cost: 15000,
+    demandMultiplier: 1.05,
+    priceMultiplier: 1.00,
+    costMultiplier: 1.05,
+    satisfactionChange: 3,
+    awarenessChange: 5,
+    capacityMultiplier: 1.40
+  },
+
+  {
+    id: "premium",
+    title: "Increase Selling Prices",
+    description:
+      "Raise prices by 10% to improve revenue per sale, accepting the possibility of lower customer demand.",
+    cost: 0,
+    demandMultiplier: 1.00,
+    priceMultiplier: 1.10,
+    costMultiplier: 1.00,
+    satisfactionChange: -4,
+    awarenessChange: 0,
+    capacityMultiplier: 1.00
+  },
+
+  {
+    id: "preserve",
+    title: "Preserve Cash Reserves",
+    description:
+      "Avoid additional spending and maintain your existing strategy while protecting available capital.",
+    cost: 0,
+    demandMultiplier: 1.00,
+    priceMultiplier: 1.00,
+    costMultiplier: 1.00,
+    satisfactionChange: 0,
+    awarenessChange: 0,
+    capacityMultiplier: 1.00
+  }
+
+];
+
+/* END QUARTERLY STRATEGIC DECISIONS */
+  
+  const state = {
   step: 0,
   name: "",
   industry: null,
@@ -442,9 +723,24 @@ const state = {
   sellingPrice: null,
   budget: null,
   customBudget: null,
-  response: null
-};
+  response: null,
 
+  /* FOUR-QUARTER SIMULATION */
+
+  currentQuarter: 1,
+  quarterResults: [],
+  quarterDecisions: [],
+  cashBalance: 100000,
+  cumulativeRevenue: 0,
+  cumulativeExpenses: 0,
+  cumulativeProfit: 0,
+  activeCustomers: 0,
+  brandAwareness: 0,
+  customerSatisfaction: 70,
+  marketEvents: [],
+  simulationStarted: false,
+  simulationCompleted: false
+};
   const money = amount =>
     new Intl.NumberFormat("en-US", {
       style: "currency",
@@ -470,6 +766,7 @@ const state = {
     return item;
   }
 function reset() {
+
   state.step = 0;
   state.name = "";
   state.industry = null;
@@ -481,6 +778,23 @@ function reset() {
   state.budget = null;
   state.customBudget = null;
   state.response = null;
+
+  /* RESET BUSINESS SIMULATION */
+
+  state.currentQuarter = 1;
+  state.quarterResults = [];
+  state.quarterDecisions = [];
+  state.cashBalance = 100000;
+  state.cumulativeRevenue = 0;
+  state.cumulativeExpenses = 0;
+  state.cumulativeProfit = 0;
+  state.activeCustomers = 0;
+  state.brandAwareness = 0;
+  state.customerSatisfaction = 70;
+  state.marketEvents = [];
+  state.simulationStarted = false;
+  state.simulationCompleted = false;
+
 }
   
   function openGame() {
@@ -538,43 +852,78 @@ function reset() {
     return element("div", "bb-choices");
   }
 
-  function controls(panel, canContinue) {
-    const row = element("div", "bb-actions");
+ function controls(panel, canContinue) {
 
-    row.appendChild(
-      button(
-        "← Back",
-        state.step === 0
-          ? allGames
-          : () => {
-              state.step--;
-              render();
-            },
-        true
-      )
-    );
+  const row = element(
+    "div",
+    "bb-actions"
+  );
 
-    const next = button(
-     state.step === 5? "See my business results →" : "Next decision →",
-      () => {
-        if (!canContinue()) return;
-        if (state.step === 4) {
-          renderResults();
-        } else {
-          state.step++;
-          render();
-        }
+  row.appendChild(
+
+    button(
+
+      "← Back",
+
+      state.step === 0
+
+        ? allGames
+
+        : () => {
+
+            state.step--;
+
+            render();
+
+          },
+
+      true
+
+    )
+
+  );
+
+  const next = button(
+
+    state.step === 5
+
+      ? "Launch my business →"
+
+      : "Next decision →",
+
+    () => {
+
+      if (!canContinue()) return;
+
+      if (state.step === 5) {
+
+        startSimulation();
+
+      } else {
+
+        state.step++;
+
+        render();
+
       }
-    );
+
+    }
+
+  );
+
+  next.disabled = !canContinue();
+
+  row.appendChild(next);
+
+  panel.appendChild(row);
+
+  return () => {
 
     next.disabled = !canContinue();
-    row.appendChild(next);
-    panel.appendChild(row);
 
-    return () => {
-      next.disabled = !canContinue();
-    };
-  }
+  };
+
+}
 
 function renderBrand(panel) {
 
@@ -2083,6 +2432,1992 @@ function calculateResults() {
   };
 
 }
+  /* INITIALIZE FOUR-QUARTER SIMULATION */
+
+function startSimulation() {
+
+  if (state.simulationStarted) return;
+
+  state.currentQuarter = 1;
+
+  state.quarterResults = [];
+
+  state.quarterDecisions = [];
+
+  state.cashBalance = 100000;
+
+  state.cumulativeRevenue = 0;
+
+  state.cumulativeExpenses = 0;
+
+  state.cumulativeProfit = 0;
+
+  state.activeCustomers = 0;
+
+  state.brandAwareness = 0;
+
+  state.customerSatisfaction = 70;
+
+  state.marketEvents = generateMarketEvents();
+
+  state.simulationStarted = true;
+
+  state.simulationCompleted = false;
+
+  renderQuarterDashboard();
+
+}
+
+/* END INITIALIZE SIMULATION */
+  /* FOUR-QUARTER FINANCIAL SIMULATION ENGINE */
+
+function simulateQuarter(decisionId) {
+
+  if (
+    state.simulationCompleted ||
+    state.currentQuarter > 4
+  ) {
+    return null;
+  }
+
+  const quarter = state.currentQuarter;
+
+  const existing = state.quarterResults.find(
+    item => item.quarter === quarter
+  );
+
+  if (existing) return existing;
+
+  const industry = industryProfiles[state.industry];
+
+  const audience = audienceProfiles[state.audience];
+
+  const model = businessModelProfiles[state.businessModel];
+
+  const budget = state.customBudget;
+
+  const event = state.marketEvents[quarter - 1];
+
+  const decision = quarterlyDecisions.find(
+    d => d.id === decisionId
+  );
+
+  if (!event || !decision) return null;
+
+  const baseline = calculateResults();
+
+  const totalInvestment = baseline.totalInvestment;
+
+  const startupExpense =
+    quarter === 1 ? totalInvestment : 0;
+
+  const launchResponseExpense =
+    quarter === 1 ? baseline.responseCost : 0;
+
+  const openingCash = state.cashBalance;
+
+  const availableCash =
+    openingCash -
+    startupExpense -
+    launchResponseExpense;
+
+  if (
+    decision.cost > 0 &&
+    decision.cost > availableCash
+  ) {
+    return null;
+  }
+
+  /* 01. MARKET GROWTH */
+
+  const growthMultiplier = Math.pow(
+
+    1 +
+    industry.growthRate *
+    model.growthMultiplier,
+
+    quarter - 1
+
+  );
+
+  const volatilityMultiplier =
+
+    1 +
+    (Math.random() * 2 - 1) *
+    industry.volatility;
+
+  /* 02. BRAND AWARENESS */
+
+  const awarenessGrowth =
+
+    5 +
+    budget.marketing / 100000 * 15;
+
+  state.brandAwareness = Math.round(
+
+    Math.max(
+
+      0,
+
+      Math.min(
+
+        100,
+
+        state.brandAwareness +
+        awarenessGrowth +
+        event.awarenessImpact +
+        decision.awarenessChange
+
+      )
+
+    )
+
+  );
+
+  /* 03. CUSTOMER SATISFACTION */
+
+  state.customerSatisfaction = Math.round(
+
+    Math.max(
+
+      0,
+
+      Math.min(
+
+        100,
+
+        state.customerSatisfaction +
+
+        event.satisfactionImpact +
+
+        decision.satisfactionChange +
+
+        budget.development / 100000 * 8
+
+      )
+
+    )
+
+  );
+
+  /* 04. QUARTERLY PRICING */
+
+  const quarterlyPrice =
+
+    baseline.effectivePrice *
+
+    decision.priceMultiplier;
+
+  const priceDemand = Math.max(
+
+    0.05,
+
+    Math.min(
+
+      2,
+
+      Math.pow(
+
+        quarterlyPrice /
+        baseline.referencePrice /
+        audience.purchasingPower,
+
+        -audience.priceSensitivity
+
+      )
+
+    )
+
+  );
+
+  /* 05. CUSTOMER DEMAND */
+
+  const awarenessMultiplier =
+
+    1 + state.brandAwareness / 200;
+
+  const satisfactionMultiplier =
+
+    0.50 + state.customerSatisfaction / 100;
+
+  const demandAdjustment =
+
+    priceDemand /
+    Math.max(0.05, baseline.priceDemand);
+
+  const newCustomerDemand = Math.max(
+
+    0,
+
+    Math.floor(
+
+      baseline.potentialCustomers *
+
+      growthMultiplier *
+
+      volatilityMultiplier *
+
+      event.demandImpact *
+
+      decision.demandMultiplier *
+
+      awarenessMultiplier *
+
+      satisfactionMultiplier *
+
+      demandAdjustment
+
+    )
+
+  );
+
+  /* 06. CUSTOMER RETENTION */
+
+  const retentionRate = Math.min(
+
+    0.95,
+
+    baseline.retentionRate *
+
+    (0.60 + state.customerSatisfaction / 100)
+
+  );
+
+  const retainedCustomerDemand = Math.floor(
+
+    state.activeCustomers * retentionRate
+
+  );
+
+  const totalCustomerDemand =
+
+    newCustomerDemand +
+
+    retainedCustomerDemand;
+
+  /* 07. OPERATING CAPACITY */
+
+  const capacity = Math.max(
+
+    0,
+
+    Math.floor(
+
+      baseline.salesCapacity *
+
+      Math.pow(
+
+        1 + model.scalability * 0.10,
+
+        quarter - 1
+
+      ) *
+
+      decision.capacityMultiplier
+
+    )
+
+  );
+
+  const frequency = model.revenueFrequency;
+
+  const customerCapacity = Math.floor(
+
+    capacity / frequency
+
+  );
+
+  const retainedCustomers = Math.min(
+
+    retainedCustomerDemand,
+
+    customerCapacity
+
+  );
+
+  const newCustomers = Math.min(
+
+    newCustomerDemand,
+
+    Math.max(
+
+      0,
+
+      customerCapacity - retainedCustomers
+
+    )
+
+  );
+
+  const customersServed =
+
+    newCustomers + retainedCustomers;
+
+  const unitsSold =
+
+    customersServed * frequency;
+
+  /* 08. QUARTERLY REVENUE */
+
+  const revenue = Math.round(
+
+    unitsSold * quarterlyPrice
+
+  );
+
+  /* 09. QUARTERLY EXPENSES */
+
+  const unitCost =
+
+    baseline.unitCost *
+
+    event.costImpact *
+
+    decision.costMultiplier;
+
+  const variableCosts = Math.round(
+
+    unitsSold * unitCost
+
+  );
+
+  const fixedCosts = Math.round(
+
+    baseline.fixedOperatingCosts *
+
+    event.costImpact *
+
+    decision.costMultiplier
+
+  );
+
+  const ongoingMarketing = Math.round(
+
+    budget.marketing * 0.15
+
+  );
+
+  const strategicExpense = decision.cost;
+
+  const totalExpenses =
+
+    variableCosts +
+
+    fixedCosts +
+
+    ongoingMarketing +
+
+    strategicExpense +
+
+    startupExpense +
+
+    launchResponseExpense;
+
+  /* 10. PROFIT AND CASH FLOW */
+
+  const grossProfit = revenue - variableCosts;
+
+  const netProfit = revenue - totalExpenses;
+
+  const profitMargin =
+
+    revenue > 0
+
+      ? netProfit / revenue * 100
+
+      : 0;
+
+  const closingCash = openingCash + netProfit;
+
+  /* 11. UPDATE BUSINESS PERFORMANCE */
+
+  state.cashBalance = closingCash;
+
+  state.cumulativeRevenue += revenue;
+
+  state.cumulativeExpenses += totalExpenses;
+
+  state.cumulativeProfit += netProfit;
+
+  state.activeCustomers = customersServed;
+
+  /* 12. QUARTERLY PERFORMANCE RECORD */
+
+  const quarterResult = {
+
+    quarter,
+
+    eventId: event.id,
+
+    eventTitle: event.title,
+
+    decisionId: decision.id,
+
+    decisionTitle: decision.title,
+
+    openingCash,
+
+    revenue,
+
+    variableCosts,
+
+    fixedCosts,
+
+    ongoingMarketing,
+
+    strategicExpense,
+
+    startupExpense,
+
+    launchResponseExpense,
+
+    totalExpenses,
+
+    grossProfit,
+
+    netProfit,
+
+    profitMargin,
+
+    closingCash,
+
+    quarterlyPrice,
+
+    unitCost,
+
+    newCustomers,
+
+    retainedCustomers,
+
+    activeCustomers: state.activeCustomers,
+
+    retentionRate,
+
+    totalCustomerDemand,
+
+    unitsSold,
+
+    capacity,
+
+    unfulfilledDemand: Math.max(
+
+      0,
+
+      totalCustomerDemand * frequency -
+      unitsSold
+
+    ),
+
+    brandAwareness: state.brandAwareness,
+
+    customerSatisfaction:
+      state.customerSatisfaction,
+
+    financialDistress: closingCash < 0
+
+  };
+
+  state.quarterResults.push(quarterResult);
+
+  state.quarterDecisions.push({
+
+    quarter,
+
+    decisionId: decision.id,
+
+    decisionTitle: decision.title,
+
+    cost: decision.cost
+
+  });
+
+  if (
+
+    quarter === 4 ||
+
+    closingCash < 0
+
+  ) {
+
+    state.simulationCompleted = true;
+
+  } else {
+
+    state.currentQuarter++;
+
+  }
+
+  return quarterResult;
+
+}
+
+/* END FOUR-QUARTER FINANCIAL ENGINE */
+  /* INTERACTIVE QUARTERLY DASHBOARD */
+
+function renderQuarterDashboard() {
+
+  playArea.replaceChildren();
+
+  const quarter = state.currentQuarter;
+
+  const event = state.marketEvents[quarter - 1];
+
+  const baseline = calculateResults();
+
+  const panel = element(
+    "section",
+    "bb-panel bb-quarter-panel"
+  );
+
+  panel.appendChild(
+
+    element(
+      "div",
+      "bb-kicker",
+      `THE STRATEGY LAB / QUARTER ${quarter} OF 4`
+    )
+
+  );
+
+  /* QUARTER PROGRESS */
+
+  const quarterTrack = element(
+    "div",
+    "bb-quarter-track"
+  );
+
+  quarterTrack.style.display = "grid";
+
+  quarterTrack.style.gridTemplateColumns =
+    "repeat(4, minmax(0, 1fr))";
+
+  quarterTrack.style.gap = "8px";
+
+  quarterTrack.style.margin = "20px 0";
+
+  for (let q = 1; q <= 4; q++) {
+
+    const stage = element(
+      "div",
+      "",
+      `Q${q} — ${
+        q < quarter
+          ? "Completed"
+          : q === quarter
+            ? "Active"
+            : "Upcoming"
+      }`
+    );
+
+    stage.style.background =
+      q === quarter ? "#344537" : "#DCE4D4";
+
+    stage.style.color =
+      q === quarter ? "#FFFFFF" : "#344537";
+
+    stage.style.padding = "14px 6px";
+
+    stage.style.borderRadius = "6px";
+
+    stage.style.textAlign = "center";
+
+    stage.style.fontSize = "12px";
+
+    quarterTrack.appendChild(stage);
+
+  }
+
+  panel.appendChild(quarterTrack);
+
+  /* QUARTER TITLE */
+
+  const quarterTitles = [
+
+    "The Launch",
+
+    "The Growth Phase",
+
+    "The Test of Resilience",
+
+    "The Final Quarter"
+
+  ];
+
+  panel.append(
+
+    element(
+      "h2",
+      "bb-title",
+      state.name + " — " + quarterTitles[quarter - 1]
+    ),
+
+    element(
+      "p",
+      "bb-intro",
+      "Review your business performance and decide how to navigate the next three months."
+    )
+
+  );
+
+  /* AVAILABLE CAPITAL */
+
+  const launchExpenses =
+
+    quarter === 1
+
+      ? baseline.totalInvestment +
+        baseline.responseCost
+
+      : 0;
+
+  const availableCash =
+
+    state.cashBalance - launchExpenses;
+
+  /* LIVE BUSINESS METRICS */
+
+  const metrics = element(
+    "div",
+    "bb-metrics"
+  );
+
+  const values = [
+
+    ["Opening Cash",
+      money(state.cashBalance)],
+
+    ["Available Decision Budget",
+      money(Math.max(0, availableCash))],
+
+    ["Cumulative Revenue",
+      money(state.cumulativeRevenue)],
+
+    ["Cumulative Profit / Loss",
+      money(state.cumulativeProfit)],
+
+    ["Active Customers",
+      state.activeCustomers.toLocaleString()],
+
+    ["Brand Awareness",
+      `${state.brandAwareness}/100`],
+
+    ["Customer Satisfaction",
+      `${state.customerSatisfaction}/100`],
+
+    ["Quarter",
+      `${quarter}/4`]
+
+  ];
+
+  values.forEach(([label, value]) => {
+
+    const card = element(
+      "div",
+      "bb-metric"
+    );
+
+    card.append(
+
+      element("span", "", label),
+
+      element("strong", "", value)
+
+    );
+
+    metrics.appendChild(card);
+
+  });
+
+  panel.appendChild(metrics);
+
+  /* LAUNCH EXPENSE NOTICE */
+
+  if (quarter === 1) {
+
+    panel.appendChild(
+
+      element(
+        "p",
+        "bb-insight",
+        `Your initial investment and launch response require ${money(launchExpenses)}. These expenses will be recorded in Quarter 1.`
+      )
+
+    );
+
+  }
+
+  /* MARKET EVENT */
+
+  const eventBox = element(
+    "div",
+    "bb-result-detail"
+  );
+
+  eventBox.style.background = "#DDD2BF";
+
+  eventBox.style.margin = "24px 0";
+
+  const demandChange = Math.round(
+    (event.demandImpact - 1) * 100
+  );
+
+  const costChange = Math.round(
+    (event.costImpact - 1) * 100
+  );
+
+  eventBox.append(
+
+    element(
+      "div",
+      "bb-kicker",
+      "BREAKING MARKET UPDATE"
+    ),
+
+    element(
+      "h3",
+      "",
+      event.title
+    ),
+
+    element(
+      "p",
+      "",
+      event.description
+    ),
+
+    element(
+      "p",
+      "",
+      `Demand impact: ${
+        demandChange > 0 ? "+" : ""
+      }${demandChange}%`
+    ),
+
+    element(
+      "p",
+      "",
+      `Cost impact: ${
+        costChange > 0 ? "+" : ""
+      }${costChange}%`
+    )
+
+  );
+
+  panel.appendChild(eventBox);
+
+  /* STRATEGIC RESPONSE OPTIONS */
+
+  panel.appendChild(
+
+    element(
+      "h3",
+      "bb-section-heading",
+      "How will you respond?"
+    )
+
+  );
+
+  const decisionGrid = choiceGrid();
+
+  let selectedDecision = null;
+
+  const decisionStatus = element(
+    "p",
+    "bb-insight",
+    "Choose a strategic response to continue."
+  );
+
+  quarterlyDecisions.forEach(decision => {
+
+    const affordable =
+
+      decision.cost === 0 ||
+
+      decision.cost <= availableCash;
+
+    const card = selectedCard(
+
+      decision.title,
+
+      decision.description +
+      ` Investment: ${money(decision.cost)}.` +
+      (
+        affordable
+          ? ""
+          : " Insufficient available cash."
+      ),
+
+      false,
+
+      () => {
+
+        if (!affordable) return;
+
+        selectedDecision = decision.id;
+
+        Array.from(
+          decisionGrid.children
+        ).forEach(item => {
+
+          item.classList.remove("selected");
+
+          item.setAttribute(
+            "aria-pressed",
+            "false"
+          );
+
+        });
+
+        card.classList.add("selected");
+
+        card.setAttribute(
+          "aria-pressed",
+          "true"
+        );
+
+        decisionStatus.textContent =
+
+          `Selected: ${decision.title}. ` +
+
+          `Investment required: ${money(decision.cost)}.`;
+
+        runQuarter.disabled = false;
+
+      }
+
+    );
+
+    if (!affordable) {
+
+      card.disabled = true;
+
+      card.style.opacity = "0.45";
+
+      card.style.cursor = "not-allowed";
+
+    }
+
+    decisionGrid.appendChild(card);
+
+  });
+
+  panel.append(
+
+    decisionGrid,
+
+    decisionStatus
+
+  );
+
+  /* RUN QUARTER BUTTON */
+
+  const actions = element(
+    "div",
+    "bb-actions"
+  );
+
+  const runQuarter = button(
+
+    `Run Quarter ${quarter} →`,
+
+    () => {
+
+      if (!selectedDecision) return;
+
+      runQuarter.disabled = true;
+
+      const result = simulateQuarter(
+        selectedDecision
+      );
+
+      if (!result) {
+
+        decisionStatus.textContent =
+          "This decision could not be completed. Review your available capital.";
+
+        runQuarter.disabled = false;
+
+        return;
+
+      }
+
+      renderQuarterResults(result);
+
+    }
+
+  );
+
+  runQuarter.disabled = true;
+
+  actions.appendChild(runQuarter);
+
+  panel.appendChild(actions);
+
+  playArea.appendChild(panel);
+
+  panel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+}
+
+/* END INTERACTIVE QUARTERLY DASHBOARD */
+  /* QUARTERLY PERFORMANCE REPORT */
+
+function renderQuarterResults(result) {
+
+  playArea.replaceChildren();
+
+  const panel = element(
+    "section",
+    "bb-panel bb-quarter-result"
+  );
+
+  panel.append(
+
+    element(
+      "div",
+      "bb-kicker",
+      `THE STRATEGY LAB / QUARTER ${result.quarter} RESULTS`
+    ),
+
+    element(
+      "h2",
+      "bb-title",
+      state.name + " — Performance Report"
+    ),
+
+    element(
+      "p",
+      "bb-intro",
+      result.netProfit >= 0
+        ? "Your business generated a profit this quarter."
+        : "Your business recorded a loss this quarter. Review your performance before making your next decision."
+    )
+
+  );
+
+  /* FINANCIAL PERFORMANCE */
+
+  panel.appendChild(
+
+    element(
+      "h3",
+      "bb-section-heading",
+      "01. Financial Performance"
+    )
+
+  );
+
+  const financialMetrics = element(
+    "div",
+    "bb-metrics"
+  );
+
+  const financialValues = [
+
+    ["Quarterly Revenue",
+      money(result.revenue)],
+
+    ["Total Expenses",
+      money(result.totalExpenses)],
+
+    ["Gross Profit",
+      money(result.grossProfit)],
+
+    ["Net Profit / Loss",
+      money(result.netProfit)],
+
+    ["Net Profit Margin",
+      result.revenue > 0
+        ? `${result.profitMargin.toFixed(1)}%`
+        : "N/A"],
+
+    ["Opening Cash",
+      money(result.openingCash)],
+
+    ["Closing Cash",
+      money(result.closingCash)],
+
+    ["Cumulative Profit / Loss",
+      money(state.cumulativeProfit)]
+
+  ];
+
+  financialValues.forEach(([label, value]) => {
+
+    const card = element(
+      "div",
+      "bb-metric"
+    );
+
+    card.append(
+
+      element("span", "", label),
+
+      element("strong", "", value)
+
+    );
+
+    financialMetrics.appendChild(card);
+
+  });
+
+  panel.appendChild(financialMetrics);
+
+  /* REVENUE VS EXPENSES CHART */
+
+  const chart = element(
+    "div",
+    "bb-result-detail"
+  );
+
+  chart.style.background = "#DCE4D4";
+
+  chart.appendChild(
+
+    element(
+      "h3",
+      "",
+      "Revenue vs. Expenses"
+    )
+
+  );
+
+  const chartValues = [
+
+    {
+      label: "Revenue",
+      value: result.revenue,
+      color: "#46563E"
+    },
+
+    {
+      label: "Expenses",
+      value: result.totalExpenses,
+      color: "#80545D"
+    }
+
+  ];
+
+  const chartMaximum = Math.max(
+
+    1,
+
+    result.revenue,
+
+    result.totalExpenses
+
+  );
+
+  chartValues.forEach(item => {
+
+    const label = element(
+      "p",
+      "",
+      item.label + " — " + money(item.value)
+    );
+
+    const track = element("div", "");
+
+    track.style.background = "#C3CBB9";
+
+    track.style.height = "18px";
+
+    track.style.borderRadius = "4px";
+
+    track.style.overflow = "hidden";
+
+    track.style.marginBottom = "18px";
+
+    const bar = element("div", "");
+
+    bar.style.background = item.color;
+
+    bar.style.height = "100%";
+
+    bar.style.width =
+
+      (item.value / chartMaximum * 100) + "%";
+
+    track.appendChild(bar);
+
+    chart.append(label, track);
+
+  });
+
+  panel.appendChild(chart);
+
+  /* CUSTOMER PERFORMANCE */
+
+  panel.appendChild(
+
+    element(
+      "h3",
+      "bb-section-heading",
+      "02. Customer & Brand Performance"
+    )
+
+  );
+
+  const customerMetrics = element(
+    "div",
+    "bb-metrics"
+  );
+
+  const customerValues = [
+
+    ["New Customers",
+      result.newCustomers.toLocaleString()],
+
+    ["Retained Customers",
+      result.retainedCustomers.toLocaleString()],
+
+    ["Active Customers",
+      result.activeCustomers.toLocaleString()],
+
+    ["Customer Retention",
+      `${(result.retentionRate * 100).toFixed(1)}%`],
+
+    ["Brand Awareness",
+      `${result.brandAwareness}/100`],
+
+    ["Customer Satisfaction",
+      `${result.customerSatisfaction}/100`]
+
+  ];
+
+  customerValues.forEach(([label, value]) => {
+
+    const card = element(
+      "div",
+      "bb-metric"
+    );
+
+    card.append(
+
+      element("span", "", label),
+
+      element("strong", "", value)
+
+    );
+
+    customerMetrics.appendChild(card);
+
+  });
+
+  panel.appendChild(customerMetrics);
+
+  /* OPERATIONAL PERFORMANCE */
+
+  const utilization =
+
+    result.capacity > 0
+
+      ? result.unitsSold /
+        result.capacity * 100
+
+      : 0;
+
+  panel.appendChild(
+
+    element(
+      "h3",
+      "bb-section-heading",
+      "03. Operational Performance"
+    )
+
+  );
+
+  const operations = element(
+    "div",
+    "bb-metrics"
+  );
+
+  const operationalValues = [
+
+    ["Units Sold",
+      result.unitsSold.toLocaleString()],
+
+    ["Maximum Capacity",
+      result.capacity.toLocaleString()],
+
+    ["Capacity Utilization",
+      `${utilization.toFixed(1)}%`],
+
+    ["Unfulfilled Demand",
+      result.unfulfilledDemand.toLocaleString()],
+
+    ["Effective Selling Price",
+      money(result.quarterlyPrice)],
+
+    ["Cost per Sale",
+      money(result.unitCost)]
+
+  ];
+
+  operationalValues.forEach(([label, value]) => {
+
+    const card = element(
+      "div",
+      "bb-metric"
+    );
+
+    card.append(
+
+      element("span", "", label),
+
+      element("strong", "", value)
+
+    );
+
+    operations.appendChild(card);
+
+  });
+
+  panel.appendChild(operations);
+
+  /* PERSONALIZED MANAGEMENT FEEDBACK */
+
+  panel.appendChild(
+
+    element(
+      "h3",
+      "bb-section-heading",
+      "04. Management Review"
+    )
+
+  );
+
+  resultDetail(
+
+    panel,
+
+    "Market Conditions & Your Response",
+
+    `This quarter, your business experienced "${result.eventTitle}". ` +
+
+    `You responded by choosing "${result.decisionTitle}", ` +
+
+    `which required an additional investment of ${money(result.strategicExpense)}. ` +
+
+    "Your results reflect the combined effects of market conditions, your response and your existing business strategy."
+
+  );
+
+  let financialFeedback;
+
+  if (result.closingCash < 0) {
+
+    financialFeedback =
+
+      "Your business has exhausted its available capital. Under the simulation rules, operations must stop because additional funding is required.";
+
+  } else if (result.closingCash < 10000) {
+
+    financialFeedback =
+
+      "Your cash reserves are critically low. Prioritize liquidity, reduce discretionary expenses and protect your ability to operate next quarter.";
+
+  } else if (result.netProfit < 0) {
+
+    financialFeedback =
+
+      "Your expenses exceeded revenue this quarter. Review your pricing, operating costs and investment decisions before committing additional capital.";
+
+  } else {
+
+    financialFeedback =
+
+      "Your business generated positive net profit this quarter. Consider whether reinvesting earnings or maintaining cash reserves would better support your long-term strategy.";
+
+  }
+
+  resultDetail(
+
+    panel,
+
+    "Financial Health",
+
+    financialFeedback
+
+  );
+
+  const operationalFeedback =
+
+    result.capacity === 0
+
+      ? "Your business lacks operating capacity. Investment in production or operational infrastructure is necessary to fulfill customer orders."
+
+      : result.unfulfilledDemand > 0
+
+        ? "Customer demand exceeded your available operating capacity. Consider expanding production or improving operational efficiency if your finances support it."
+
+        : utilization < 50
+
+          ? "Your business has significant unused operating capacity. Focus on generating customer demand before investing in additional infrastructure."
+
+          : "Your operating capacity is reasonably aligned with fulfilled customer demand.";
+
+  resultDetail(
+
+    panel,
+
+    "Operational Efficiency",
+
+    operationalFeedback
+
+  );
+
+  const customerFeedback =
+
+    result.customerSatisfaction >= 85
+
+      ? "Your modeled customer satisfaction is strong. Maintaining product quality and customer relationships could support repeat business."
+
+      : result.customerSatisfaction >= 65
+
+        ? "Customer satisfaction remains relatively stable, although there is room to improve your customer experience."
+
+        : "Declining customer satisfaction may weaken retention and future demand. Consider investing in product quality or customer relationships.";
+
+  resultDetail(
+
+    panel,
+
+    "Customer Relationships",
+
+    customerFeedback
+
+  );
+
+  /* SIMULATION DISCLAIMER */
+
+  panel.appendChild(
+
+    element(
+
+      "p",
+
+      "bb-disclaimer",
+
+      "Quarterly results are generated using fictional market conditions and simplified financial assumptions. They are intended for educational gameplay."
+
+    )
+
+  );
+
+  /* NEXT QUARTER NAVIGATION */
+
+  const actions = element(
+    "div",
+    "bb-actions"
+  );
+
+  if (state.simulationCompleted) {
+
+    actions.appendChild(
+
+      button(
+
+        "View Final Business Report →",
+
+        () => renderAnnualResults()
+
+      )
+
+    );
+
+  } else {
+
+    actions.appendChild(
+
+      button(
+
+        `Continue to Quarter ${state.currentQuarter} →`,
+
+        renderQuarterDashboard
+
+      )
+
+    );
+
+  }
+
+  panel.appendChild(actions);
+
+  playArea.appendChild(panel);
+
+  panel.scrollIntoView({
+
+    behavior: "smooth",
+
+    block: "start"
+
+  });
+
+}
+
+/* END QUARTERLY PERFORMANCE REPORT */
+  /* FINAL ANNUAL BUSINESS PERFORMANCE REPORT */
+
+function renderAnnualResults() {
+
+  playArea.replaceChildren();
+
+  const results = state.quarterResults;
+
+  const completedQuarters = results.length;
+
+  const finalQuarter = results[results.length - 1];
+
+  const baseline = calculateResults();
+
+  const revenue = state.cumulativeRevenue;
+
+  const expenses = state.cumulativeExpenses;
+
+  const profit = state.cumulativeProfit;
+
+  const roi = profit / 100000 * 100;
+
+  const margin = revenue > 0
+    ? profit / revenue * 100
+    : 0;
+
+  const totalCustomers = results.reduce(
+    (sum, q) => sum + q.newCustomers,
+    0
+  );
+
+  const totalUnits = results.reduce(
+    (sum, q) => sum + q.unitsSold,
+    0
+  );
+
+  const totalVariableCosts = results.reduce(
+    (sum, q) => sum + q.variableCosts,
+    0
+  );
+
+  const grossProfit =
+    revenue - totalVariableCosts;
+
+  const grossMargin = revenue > 0
+    ? grossProfit / revenue * 100
+    : 0;
+
+  const profitableQuarters = results.filter(
+    q => q.netProfit > 0
+  ).length;
+
+  const bestQuarter = [...results].sort(
+    (a, b) => b.netProfit - a.netProfit
+  )[0];
+
+  const worstQuarter = [...results].sort(
+    (a, b) => a.netProfit - b.netProfit
+  )[0];
+
+  /* BUSINESS CLASSIFICATION */
+
+  let classification;
+
+  if (state.cashBalance < 0) {
+
+    classification = "Financial Distress";
+
+  } else if (profit < 0) {
+
+    classification = "Business in Recovery";
+
+  } else if (
+    roi >= 50 &&
+    state.customerSatisfaction >= 75
+  ) {
+
+    classification = "High-Performing Enterprise";
+
+  } else if (roi >= 20) {
+
+    classification = "Growth-Oriented Business";
+
+  } else {
+
+    classification = "Emerging Sustainable Business";
+
+  }
+
+  const panel = element(
+    "section",
+    "bb-panel bb-result bb-annual-result"
+  );
+
+  panel.append(
+
+    element(
+      "div",
+      "bb-kicker",
+      "THE STRATEGY LAB / FINAL FOUNDER'S REPORT"
+    ),
+
+    element(
+      "h2",
+      "bb-result-title",
+      state.name
+    ),
+
+    element(
+      "p",
+      "bb-result-subtitle",
+      classification
+    ),
+
+    element(
+      "p",
+      "bb-intro",
+      `Completed ${completedQuarters} of 4 business quarters.`
+    )
+
+  );
+
+  /* METRIC GROUP HELPER */
+
+  function metricGroup(title, values) {
+
+    panel.appendChild(
+
+      element(
+        "h3",
+        "bb-section-heading",
+        title
+      )
+
+    );
+
+    const grid = element(
+      "div",
+      "bb-metrics"
+    );
+
+    values.forEach(([label, value]) => {
+
+      const card = element(
+        "div",
+        "bb-metric"
+      );
+
+      card.append(
+
+        element("span", "", label),
+
+        element("strong", "", value)
+
+      );
+
+      grid.appendChild(card);
+
+    });
+
+    panel.appendChild(grid);
+
+  }
+
+  /* 01. EXECUTIVE FINANCIAL SUMMARY */
+
+  metricGroup(
+
+    "01. Executive Financial Summary",
+
+    [
+
+      ["Total Revenue", money(revenue)],
+
+      ["Net Profit / Loss", money(profit)],
+
+      ["Ending Cash Balance",
+        money(state.cashBalance)],
+
+      ["Return on Investment",
+        `${roi.toFixed(1)}%`],
+
+      ["Total Expenses", money(expenses)],
+
+      ["Gross Profit", money(grossProfit)],
+
+      ["Gross Profit Margin",
+        revenue > 0
+          ? `${grossMargin.toFixed(1)}%`
+          : "N/A"],
+
+      ["Net Profit Margin",
+        revenue > 0
+          ? `${margin.toFixed(1)}%`
+          : "N/A"],
+
+      ["Initial Capital", money(100000)],
+
+      ["Initial Capital Invested",
+        money(baseline.totalInvestment)],
+
+      ["Profitable Quarters",
+        `${profitableQuarters}/${completedQuarters}`],
+
+      ["Initial Strategy Score",
+        `${baseline.score}/100`]
+
+    ]
+
+  );
+
+  /* 02. QUARTERLY FINANCIAL COMPARISON */
+
+  panel.appendChild(
+
+    element(
+      "h3",
+      "bb-section-heading",
+      "02. Quarterly Financial Performance"
+    )
+
+  );
+
+  const chart = element(
+    "div",
+    "bb-result-detail"
+  );
+
+  chart.style.background = "#DCE4D4";
+
+  const maximum = Math.max(
+
+    1,
+
+    ...results.map(q =>
+      Math.max(q.revenue, q.totalExpenses)
+    )
+
+  );
+
+  function financialBar(label, value, color) {
+
+    const wrapper = element("div", "");
+
+    const text = element(
+      "p",
+      "",
+      label + " — " + money(value)
+    );
+
+    const track = element("div", "");
+
+    track.style.height = "16px";
+    track.style.background = "#C3CBB9";
+    track.style.borderRadius = "4px";
+    track.style.overflow = "hidden";
+
+    const fill = element("div", "");
+
+    fill.style.height = "100%";
+
+    fill.style.width =
+      (value / maximum * 100) + "%";
+
+    fill.style.background = color;
+
+    track.appendChild(fill);
+
+    wrapper.append(text, track);
+
+    return wrapper;
+
+  }
+
+  results.forEach(q => {
+
+    const group = element("div", "");
+
+    group.style.padding = "20px 0";
+
+    group.style.borderBottom =
+      "1px solid #AAB89F";
+
+    group.append(
+
+      element("h3", "", `Quarter ${q.quarter}`),
+
+      financialBar(
+        "Revenue",
+        q.revenue,
+        "#46563E"
+      ),
+
+      financialBar(
+        "Expenses",
+        q.totalExpenses,
+        "#80545D"
+      ),
+
+      element(
+        "p",
+        "",
+        "Net Profit / Loss: " + money(q.netProfit)
+      )
+
+    );
+
+    chart.appendChild(group);
+
+  });
+
+  panel.appendChild(chart);
+
+  /* 03. CUSTOMER AND BRAND PERFORMANCE */
+
+  metricGroup(
+
+    "03. Customer & Brand Performance",
+
+    [
+
+      ["Total New Customers",
+        totalCustomers.toLocaleString()],
+
+      ["Final Active Customers",
+        state.activeCustomers.toLocaleString()],
+
+      ["Total Units Sold",
+        totalUnits.toLocaleString()],
+
+      ["Final Brand Awareness",
+        `${state.brandAwareness}/100`],
+
+      ["Final Customer Satisfaction",
+        `${state.customerSatisfaction}/100`],
+
+      ["Final Modeled Retention Rate",
+        `${(finalQuarter.retentionRate * 100).toFixed(1)}%`]
+
+    ]
+
+  );
+
+  /* 04. BUSINESS DECISION TIMELINE */
+
+  panel.appendChild(
+
+    element(
+      "h3",
+      "bb-section-heading",
+      "04. Your Strategic Decision Timeline"
+    )
+
+  );
+
+  results.forEach(q => {
+
+    const timeline = element(
+      "div",
+      "bb-result-detail"
+    );
+
+    timeline.style.background = "#DDD2BF";
+
+    timeline.append(
+
+      element(
+        "div",
+        "bb-kicker",
+        `QUARTER ${q.quarter}`
+      ),
+
+      element(
+        "h3",
+        "",
+        q.eventTitle
+      ),
+
+      element(
+        "p",
+        "",
+        "Your response: " + q.decisionTitle
+      ),
+
+      element(
+        "p",
+        "",
+        "Strategic investment: " +
+        money(q.strategicExpense)
+      ),
+
+      element(
+        "p",
+        "",
+        "Quarterly profit / loss: " +
+        money(q.netProfit)
+      ),
+
+      element(
+        "p",
+        "",
+        "Closing cash: " +
+        money(q.closingCash)
+      )
+
+    );
+
+    panel.appendChild(timeline);
+
+  });
+
+  /* 05. MANAGEMENT REVIEW */
+
+  panel.appendChild(
+
+    element(
+      "h3",
+      "bb-section-heading",
+      "05. Executive Management Review"
+    )
+
+  );
+
+  resultDetail(
+
+    panel,
+
+    "Your Business Identity",
+
+    `${state.name} operates in the ${
+      industries.find(i => i[0] === state.industry)[1]
+    } sector, targeting ${baseline.audience.title.toLowerCase()} ` +
+
+    `through a ${baseline.model.title.toLowerCase()} business model. ` +
+
+    `Your initial competitive positioning was based on ${
+      strategies.find(s => s.id === state.strategy).title
+    }.`
+
+  );
+
+  resultDetail(
+
+    panel,
+
+    "Your Strongest Quarter",
+
+    `Quarter ${bestQuarter.quarter} recorded your highest quarterly net result of ${
+      money(bestQuarter.netProfit)
+    }. Your strategic response was "${bestQuarter.decisionTitle}". ` +
+
+    "Review how market conditions, customer demand and expenses contributed to this outcome."
+
+  );
+
+  resultDetail(
+
+    panel,
+
+    "Your Most Challenging Quarter",
+
+    `Quarter ${worstQuarter.quarter} recorded your lowest quarterly net result of ${
+      money(worstQuarter.netProfit)
+    }. During this period, your business experienced "${
+      worstQuarter.eventTitle
+    }". Consider how alternative decisions might have affected your financial position.`
+
+  );
+
+  resultDetail(
+
+    panel,
+
+    "Financial Sustainability",
+
+    state.cashBalance < 0
+
+      ? "Your business ran out of available capital. A revised business plan would need to prioritize liquidity, positive unit economics and disciplined spending."
+
+      : profit < 0
+
+        ? "Your business retained some capital but generated an overall loss. Focus on improving margins, controlling expenses and validating customer demand."
+
+        : "Your business generated an overall profit. Future expansion should balance reinvestment opportunities with liquidity and operational capacity."
+
+  );
+
+  resultDetail(
+
+    panel,
+
+    "Brand & Customer Relationships",
+
+    state.customerSatisfaction >= 80
+
+      ? "Your modeled customer satisfaction finished at a strong level. Consistent customer experience and product quality could support future retention."
+
+      : state.customerSatisfaction >= 60
+
+        ? "Your customer satisfaction remains moderate. Consider strengthening customer service, product quality and loyalty initiatives."
+
+        : "Your customer satisfaction finished at a vulnerable level. Improving customer experience should become a strategic priority."
+
+  );
+
+  /* DISCLAIMER */
+
+  panel.appendChild(
+
+    element(
+      "p",
+      "bb-disclaimer",
+      "This report reflects a fictional business simulation using simplified financial assumptions. It is intended for educational purposes and does not represent actual financial forecasts."
+    )
+
+  );
+
+  /* FINAL ACTIONS */
+
+  const actions = element(
+    "div",
+    "bb-actions"
+  );
+
+  actions.appendChild(
+
+    button(
+      "Build another brand ↻",
+      openGame
+    )
+
+  );
+
+  actions.appendChild(
+
+    button(
+      "All games ←",
+      allGames,
+      true
+    )
+
+  );
+
+  panel.appendChild(actions);
+
+  playArea.appendChild(panel);
+
+  panel.scrollIntoView({
+
+    behavior: "smooth",
+
+    block: "start"
+
+  });
+
+}
+
+/* END FINAL ANNUAL BUSINESS REPORT */
   function resultDetail(parent, heading, body) {
     const block = element("div", "bb-result-detail");
     block.appendChild(element("h3", "", heading));
