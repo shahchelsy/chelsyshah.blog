@@ -1992,7 +1992,7 @@ registration.innerHTML = `
   </form>
 `;
 
-p.append(registration);
+graphBox.after(registration);
 
 /* END PLAYER REGISTRATION FORM */
        
