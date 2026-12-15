@@ -182,6 +182,7 @@ const markets = [
   market: null,
   strategy: null,
   budget: null,
+  customBudget: null,
   response: null
 };
 
@@ -219,9 +220,9 @@ const markets = [
   state.market = null;
   state.strategy = null;
   state.budget = null;
+  state.customBudget = null;
   state.response = null;
 }
-
   function openGame() {
     reset();
     chooser.style.display = "none";
@@ -643,41 +644,224 @@ function renderBrand(panel) {
     controls(panel, () => !!state.strategy);
   }
 
-  function renderBudget(panel) {
-    const total = element(
-      "div",
-      "bb-budget-total",
-      `AVAILABLE CAPITAL: ${money(100000)}`
-    );
-    panel.appendChild(total);
+ function renderBudget(panel) {
 
-    const grid = choiceGrid();
+  const capital = 100000;
 
-    for (const budget of budgets) {
-      const detail =
-        `${budget.description}\n` +
-        `Production ${money(budget.production)} · ` +
-        `Marketing ${money(budget.marketing)} · ` +
-        `Development ${money(budget.development)} · ` +
-        `Operations ${money(budget.operations)}`;
+  if (!state.customBudget) {
 
-      grid.appendChild(
-        selectedCard(
-          budget.title,
-          detail,
-          state.budget === budget.id,
-          () => {
-            state.budget = budget.id;
-            render();
-          }
-        )
-      );
-    }
+    state.customBudget = {
+      production: 25000,
+      marketing: 20000,
+      operations: 15000,
+      technology: 10000,
+      development: 10000
+    };
 
-    panel.appendChild(grid);
-    controls(panel, () => !!state.budget);
   }
 
+  const categories = [
+
+    {
+      id: "production",
+      title: "Product & Production",
+      description:
+        "Product quality, materials, inventory and manufacturing.",
+      color: "#46563E"
+    },
+
+    {
+      id: "marketing",
+      title: "Marketing & Growth",
+      description:
+        "Advertising, customer acquisition and brand awareness.",
+      color: "#80545D"
+    },
+
+    {
+      id: "operations",
+      title: "Operations",
+      description:
+        "Logistics, staffing, distribution and business infrastructure.",
+      color: "#738C9E"
+    },
+
+    {
+      id: "technology",
+      title: "Technology",
+      description:
+        "Digital tools, automation, software and technical infrastructure.",
+      color: "#B7A487"
+    },
+
+    {
+      id: "development",
+      title: "Research & Development",
+      description:
+        "Innovation, product testing and future development.",
+      color: "#8E9F78"
+    }
+
+  ];
+
+  const dashboard = element(
+    "div",
+    "bb-budget-total"
+  );
+
+  const capitalLabel = element(
+    "h3",
+    "",
+    "Starting Capital: " + money(capital)
+  );
+
+  const remainingLabel = element("p", "", "");
+
+  dashboard.append(
+    capitalLabel,
+    remainingLabel
+  );
+
+  panel.appendChild(dashboard);
+
+  /* CAPITAL ALLOCATION GRAPH */
+
+  const chart = element("div", "");
+
+  chart.style.display = "flex";
+  chart.style.height = "20px";
+  chart.style.background = "#DCE4D4";
+  chart.style.borderRadius = "6px";
+  chart.style.overflow = "hidden";
+  chart.style.margin = "20px 0";
+
+  panel.appendChild(chart);
+
+  const rows = element("div", "");
+
+  panel.appendChild(rows);
+
+  function totalSpent() {
+
+    return Object.values(
+      state.customBudget
+    ).reduce((sum, value) => sum + value, 0);
+
+  }
+
+  let refresh = () => {};
+
+  function updateBudget() {
+
+    const spent = totalSpent();
+    const remaining = capital - spent;
+
+    remainingLabel.textContent =
+      remaining >= 0
+        ? "Cash Reserve: " + money(remaining)
+        : "Over Budget: " + money(-remaining);
+
+    remainingLabel.style.color =
+      remaining >= 0 ? "#46563E" : "#A83232";
+
+    chart.replaceChildren();
+
+    categories.forEach(category => {
+
+      const segment = element("div", "");
+
+      segment.style.width =
+        (state.customBudget[category.id] /
+          Math.max(capital, spent) * 100) + "%";
+
+      segment.style.background = category.color;
+
+      chart.appendChild(segment);
+
+    });
+
+    refresh();
+
+  }
+
+  categories.forEach(category => {
+
+    const row = element(
+      "div",
+      "bb-result-detail"
+    );
+
+    row.style.background = "#E5EADD";
+    row.style.marginBottom = "16px";
+
+    const title = element(
+      "h3",
+      "",
+      category.title
+    );
+
+    const description = element(
+      "p",
+      "",
+      category.description
+    );
+
+    const amount = element(
+      "strong",
+      "",
+      money(state.customBudget[category.id])
+    );
+
+    const slider = element("input", "");
+
+    slider.type = "range";
+    slider.min = "0";
+    slider.max = "100000";
+    slider.step = "5000";
+    slider.value = state.customBudget[category.id];
+
+    slider.setAttribute(
+      "aria-label",
+      category.title
+    );
+
+    slider.style.width = "100%";
+    slider.style.accentColor = category.color;
+    slider.style.margin = "18px 0";
+
+    slider.addEventListener("input", () => {
+
+      state.customBudget[category.id] =
+        Number(slider.value);
+
+      amount.textContent = money(
+        state.customBudget[category.id]
+      );
+
+      updateBudget();
+
+    });
+
+    row.append(
+      title,
+      description,
+      amount,
+      slider
+    );
+
+    rows.appendChild(row);
+
+  });
+
+  refresh = controls(
+    panel,
+    () => totalSpent() <= capital &&
+          totalSpent() > 0
+  );
+
+  updateBudget();
+
+}
   function renderChallenge(panel) {
     panel.appendChild(
       element(
@@ -755,118 +939,342 @@ function renderBrand(panel) {
     playArea.appendChild(panel);
   }
 
-  function calculateResults() {
-    const market = markets.find(m => m.id === state.market);
-    const budget = budgets.find(b => b.id === state.budget);
+ function calculateResults() {
 
-    const marketFit = market.suitable.includes(state.strategy);
+  const market = markets.find(
+    m => m.id === state.market
+  );
 
-    let score = 45;
-    const observations = [];
+  const budget = state.customBudget;
 
-    if (marketFit) {
-      score += 22;
-      observations.push(
-        "Your chosen competitive strategy fits your target market."
-      );
-    } else {
-      score -= 8;
-      observations.push(
-        "Your strategy and target market are not naturally aligned."
-      );
-    }
+  const totalInvestment = Object.values(budget)
+    .reduce((sum, value) => sum + value, 0);
 
-    const budgetFit = {
-      product: ["different", "focusdifferent"],
-      growth: ["different", "best"],
-      efficient: ["cost", "focuscost"],
-      balanced: ["best", "focusdifferent", "focuscost"]
-    };
+  const cashReserve = 100000 - totalInvestment;
 
-    if (budgetFit[state.budget].includes(state.strategy)) {
-      score += 16;
-      observations.push(
-        "Your spending priorities support your competitive strategy."
-      );
-    } else {
-      score += 3;
-      observations.push(
-        "Your budget could support your strategic positioning more clearly."
-      );
-    }
+  const observations = [];
 
-    const responseFit = {
-      discount: ["cost", "focuscost"],
-      innovate: ["different", "focusdifferent"],
-      community: ["different", "focusdifferent", "best"],
-      hold: ["cost", "focuscost", "best"]
-    };
+  /* STRATEGIC ALIGNMENT */
 
-    if (responseFit[state.response].includes(state.strategy)) {
-      score += 15;
-      observations.push(
-        "Your response to competition reinforces your positioning."
-      );
-    } else {
-      score -= 3;
-      observations.push(
-        "Your competitor response may weaken your original positioning."
-      );
-    }
+  let score = 45;
 
-    score = Math.max(20, Math.min(98, score));
+  const marketFit = market.suitable.includes(
+    state.strategy
+  );
 
-    const responseCosts = {
-      discount: 3000,
-      innovate: 12000,
-      community: 7000,
-      hold: 0
-    };
+  if (marketFit) {
 
-    const responseCost = responseCosts[state.response];
+    score += 20;
 
-    // Illustrative single-period model, not a market forecast.
-    const simulatedRevenue = Math.round(
-      (95000 + score * 1550) *
-        market.demand *
-        (state.response === "discount" ? 0.92 : 1)
+    observations.push(
+      "Your competitive strategy aligns with your target market."
     );
 
-    const variableCostRate =
-      state.strategy === "cost" || state.strategy === "focuscost"
-        ? 0.38
-        : state.strategy === "best"
-          ? 0.44
-          : 0.48;
+  } else {
 
-    const simulatedVariableCosts = Math.round(
-      simulatedRevenue * variableCostRate
+    score -= 10;
+
+    observations.push(
+      "Your competitive positioning may not align with what your target market values."
     );
 
-    const simulatedProfit =
-      simulatedRevenue -
-      simulatedVariableCosts -
-      100000 -
-      responseCost;
-
-    const resultLabel =
-      score >= 85
-        ? "Strategic Advantage"
-        : score >= 65
-          ? "Promising Potential"
-          : "Time to Rethink";
-
-    return {
-      score,
-      resultLabel,
-      simulatedRevenue,
-      simulatedProfit,
-      responseCost,
-      market,
-      budget,
-      observations
-    };
   }
+
+  /* INVESTMENT ALIGNMENT */
+
+  const idealAllocations = {
+
+    cost: {
+      production: 30,
+      marketing: 10,
+      operations: 30,
+      technology: 20,
+      development: 10
+    },
+
+    different: {
+      production: 25,
+      marketing: 25,
+      operations: 10,
+      technology: 10,
+      development: 30
+    },
+
+    focuscost: {
+      production: 30,
+      marketing: 15,
+      operations: 25,
+      technology: 20,
+      development: 10
+    },
+
+    focusdifferent: {
+      production: 25,
+      marketing: 20,
+      operations: 10,
+      technology: 15,
+      development: 30
+    },
+
+    best: {
+      production: 25,
+      marketing: 20,
+      operations: 20,
+      technology: 20,
+      development: 15
+    }
+
+  };
+
+  const ideal = idealAllocations[state.strategy];
+
+  let allocationGap = 0;
+
+  Object.keys(budget).forEach(category => {
+
+    const actualPercentage =
+      budget[category] / totalInvestment * 100;
+
+    allocationGap += Math.abs(
+      actualPercentage - ideal[category]
+    );
+
+  });
+
+  const budgetAlignment = Math.max(
+    0,
+    100 - allocationGap / 2
+  );
+
+  score += budgetAlignment * 0.20;
+
+  observations.push(
+    "Your capital allocation has a strategic alignment score of " +
+    Math.round(budgetAlignment) +
+    "/100."
+  );
+
+  /* COMPETITIVE RESPONSE */
+
+  const responseFit = {
+
+    discount: ["cost", "focuscost"],
+
+    innovate: ["different", "focusdifferent"],
+
+    community: [
+      "different",
+      "focusdifferent",
+      "best"
+    ],
+
+    hold: ["cost", "focuscost", "best"]
+
+  };
+
+  if (responseFit[state.response].includes(
+    state.strategy
+  )) {
+
+    score += 15;
+
+    observations.push(
+      "Your response to competition reinforces your strategic positioning."
+    );
+
+  } else {
+
+    score -= 5;
+
+    observations.push(
+      "Your response to competition may weaken your original positioning."
+    );
+
+  }
+
+  score = Math.round(
+    Math.max(0, Math.min(100, score))
+  );
+
+  /* COMPETITIVE RESPONSE COSTS */
+
+  const responseCosts = {
+
+    discount: 3000,
+    innovate: 12000,
+    community: 7000,
+    hold: 0
+
+  };
+
+  const responseCost =
+    responseCosts[state.response];
+
+  /* REVENUE DRIVERS */
+
+  const marketingImpact =
+    Math.sqrt(budget.marketing / 100000) * 0.8;
+
+  const productImpact =
+    Math.sqrt(budget.production / 100000) * 0.7;
+
+  const innovationImpact =
+    Math.sqrt(budget.development / 100000) * 0.5;
+
+  const technologyImpact =
+    Math.sqrt(budget.technology / 100000) * 0.3;
+
+  const strategyMultiplier =
+    0.6 + score / 100;
+
+  const investmentMultiplier =
+    totalInvestment / 100000;
+
+  const priceMultiplier =
+    state.response === "discount" ? 0.92 : 1;
+
+  const simulatedRevenue = Math.round(
+
+    110000 *
+    investmentMultiplier *
+    (
+      1 +
+      marketingImpact +
+      productImpact +
+      innovationImpact +
+      technologyImpact
+    ) *
+    strategyMultiplier *
+    market.demand *
+    priceMultiplier
+
+  );
+
+  /* OPERATING EFFICIENCY */
+
+  let variableCostRate =
+
+    state.strategy === "cost" ||
+    state.strategy === "focuscost"
+
+      ? 0.38
+
+      : state.strategy === "best"
+
+        ? 0.44
+
+        : 0.48;
+
+  const efficiencyBenefit = Math.min(
+
+    0.12,
+
+    budget.operations / 100000 * 0.15 +
+    budget.technology / 100000 * 0.10
+
+  );
+
+  variableCostRate -= efficiencyBenefit;
+
+  const simulatedVariableCosts = Math.round(
+
+    simulatedRevenue * variableCostRate
+
+  );
+
+  /* PROFIT AND CASH POSITION */
+
+  const simulatedProfit =
+
+    simulatedRevenue -
+    simulatedVariableCosts -
+    totalInvestment -
+    responseCost;
+
+  const endingCash =
+
+    100000 + simulatedProfit;
+
+  const profitMargin =
+
+    simulatedRevenue > 0
+
+      ? simulatedProfit /
+        simulatedRevenue * 100
+
+      : 0;
+
+  const roi =
+
+    simulatedProfit / 100000 * 100;
+
+  const fundingShortfall = Math.max(
+
+    0,
+
+    responseCost - cashReserve
+
+  );
+
+  /* PERFORMANCE CLASSIFICATION */
+
+  const resultLabel =
+
+    endingCash < 0
+
+      ? "Financial Distress"
+
+      : simulatedProfit < 0
+
+        ? "High-Risk Business"
+
+        : score >= 85
+
+          ? "Strategic Advantage"
+
+          : score >= 65
+
+            ? "Promising Potential"
+
+            : "Time to Rethink";
+
+  return {
+
+    score,
+
+    resultLabel,
+
+    simulatedRevenue,
+
+    simulatedVariableCosts,
+
+    simulatedProfit,
+
+    profitMargin,
+
+    roi,
+
+    totalInvestment,
+
+    cashReserve,
+
+    endingCash,
+
+    fundingShortfall,
+
+    budgetAlignment,
+
+    responseCost,
+
+    market,
+
+    budget,
+
+    observations
+
+  };
+
+}
 
   function resultDetail(parent, heading, body) {
     const block = element("div", "bb-result-detail");
@@ -895,12 +1303,31 @@ function renderBrand(panel) {
 
     const metrics = element("div", "bb-metrics");
 
-    const values = [
-      ["Strategy score", `${result.score}/100`],
-      ["Simulated revenue", money(result.simulatedRevenue)],
-      ["Simulated profit", money(result.simulatedProfit)],
-      ["Initial budget", money(100000)]
-    ];
+   const values = [
+  ["Strategy Score", `${result.score}/100`],
+
+  ["Total Revenue", money(result.simulatedRevenue)],
+
+  ["Net Profit / Loss", money(result.simulatedProfit)],
+
+  ["Profit Margin", `${result.profitMargin.toFixed(1)}%`],
+
+  ["Return on Investment", `${result.roi.toFixed(1)}%`],
+
+  ["Initial Capital", money(100000)],
+
+  ["Capital Invested", money(result.totalInvestment)],
+
+  ["Initial Cash Reserve", money(result.cashReserve)],
+
+  ["Ending Cash Balance", money(result.endingCash)],
+
+  ["Variable Costs", money(result.simulatedVariableCosts)],
+
+  ["Competitive Response Cost", money(result.responseCost)],
+
+  ["Budget Alignment", `${Math.round(result.budgetAlignment)}/100`]
+];
 
     for (const [name, value] of values) {
       const metric = element("div", "bb-metric");
@@ -923,12 +1350,13 @@ function renderBrand(panel) {
     );
 
     resultDetail(
-      panel,
-      "Your investment decisions",
-      `You allocated ${money(100000)} across production, ` +
-        "marketing, product development, and operations. " +
-        result.observations[1]
-    );
+  panel,
+  "Your investment decisions",
+  `You invested ${money(result.totalInvestment)} ` +
+  `of your initial ${money(100000)} capital, ` +
+  `retaining ${money(result.cashReserve)} as a cash reserve. ` +
+  result.observations[1]
+);
 
     resultDetail(
       panel,
@@ -957,7 +1385,7 @@ function renderBrand(panel) {
         "bb-disclaimer",
         "Educational simulation only. Revenue and profit use an illustrative " +
           "single-period formula, not real market data or financial projections. " +
-          "The initial $100,000 is treated as startup spending; " +
+          "Only allocated capital is treated as startup spending; " +
           "additional competitive-response costs are included in simulated profit."
       )
     );
