@@ -23,8 +23,266 @@ const industries = [
   ["hospitality", "Food & Hospitality"]
 ];
 
+/* INDUSTRY-SPECIFIC SIMULATION ASSUMPTIONS */
 
-const markets = [
+const industryProfiles = {
+
+  fashion: {
+    basePrice: 120,
+    unitCost: 48,
+    acquisitionCost: 35,
+    growthRate: 0.09,
+    volatility: 0.18,
+    operatingCost: 6500,
+    repeatRate: 0.28
+  },
+
+  finance: {
+    basePrice: 350,
+    unitCost: 90,
+    acquisitionCost: 100,
+    growthRate: 0.07,
+    volatility: 0.15,
+    operatingCost: 8500,
+    repeatRate: 0.65
+  },
+
+  consulting: {
+    basePrice: 2500,
+    unitCost: 850,
+    acquisitionCost: 350,
+    growthRate: 0.06,
+    volatility: 0.10,
+    operatingCost: 6000,
+    repeatRate: 0.55
+  },
+
+  supplychain: {
+    basePrice: 800,
+    unitCost: 480,
+    acquisitionCost: 180,
+    growthRate: 0.06,
+    volatility: 0.14,
+    operatingCost: 10000,
+    repeatRate: 0.70
+  },
+
+  technology: {
+    basePrice: 150,
+    unitCost: 30,
+    acquisitionCost: 65,
+    growthRate: 0.16,
+    volatility: 0.25,
+    operatingCost: 12000,
+    repeatRate: 0.60
+  },
+
+  beauty: {
+    basePrice: 65,
+    unitCost: 22,
+    acquisitionCost: 25,
+    growthRate: 0.11,
+    volatility: 0.16,
+    operatingCost: 5000,
+    repeatRate: 0.55
+  },
+
+  healthcare: {
+    basePrice: 450,
+    unitCost: 180,
+    acquisitionCost: 120,
+    growthRate: 0.08,
+    volatility: 0.12,
+    operatingCost: 15000,
+    repeatRate: 0.65
+  },
+
+  media: {
+    basePrice: 200,
+    unitCost: 55,
+    acquisitionCost: 45,
+    growthRate: 0.13,
+    volatility: 0.24,
+    operatingCost: 5500,
+    repeatRate: 0.40
+  },
+
+  realestate: {
+    basePrice: 5000,
+    unitCost: 2200,
+    acquisitionCost: 700,
+    growthRate: 0.05,
+    volatility: 0.20,
+    operatingCost: 14000,
+    repeatRate: 0.15
+  },
+
+  hospitality: {
+    basePrice: 85,
+    unitCost: 38,
+    acquisitionCost: 28,
+    growthRate: 0.08,
+    volatility: 0.19,
+    operatingCost: 9000,
+    repeatRate: 0.35
+  }
+
+};
+
+/* END INDUSTRY PROFILES */
+/* TARGET AUDIENCE BEHAVIOR */
+
+const audienceProfiles = {
+
+  genz: {
+    title: "Gen Z Consumers",
+    priceSensitivity: 1.25,
+    purchasingPower: 0.85,
+    marketingResponse: 1.35,
+    loyalty: 0.85,
+    innovationPreference: 1.30,
+    qualityPreference: 1.05,
+    demandMultiplier: 1.20
+  },
+
+  millennials: {
+    title: "Millennial Consumers",
+    priceSensitivity: 1.05,
+    purchasingPower: 1.15,
+    marketingResponse: 1.15,
+    loyalty: 1.10,
+    innovationPreference: 1.15,
+    qualityPreference: 1.20,
+    demandMultiplier: 1.10
+  },
+
+  affluent: {
+    title: "Affluent Consumers",
+    priceSensitivity: 0.55,
+    purchasingPower: 1.65,
+    marketingResponse: 0.90,
+    loyalty: 1.25,
+    innovationPreference: 1.15,
+    qualityPreference: 1.50,
+    demandMultiplier: 0.80
+  },
+
+  everyday: {
+    title: "Everyday Consumers",
+    priceSensitivity: 1.50,
+    purchasingPower: 0.90,
+    marketingResponse: 1.10,
+    loyalty: 1.05,
+    innovationPreference: 0.85,
+    qualityPreference: 1.00,
+    demandMultiplier: 1.35
+  },
+
+  smallbusiness: {
+    title: "Small Businesses",
+    priceSensitivity: 1.25,
+    purchasingPower: 1.10,
+    marketingResponse: 0.85,
+    loyalty: 1.20,
+    innovationPreference: 1.20,
+    qualityPreference: 1.15,
+    demandMultiplier: 0.90
+  },
+
+  enterprise: {
+    title: "Large Enterprises",
+    priceSensitivity: 0.80,
+    purchasingPower: 1.80,
+    marketingResponse: 0.65,
+    loyalty: 1.45,
+    innovationPreference: 1.25,
+    qualityPreference: 1.40,
+    demandMultiplier: 0.65
+  }
+
+};
+
+/* END TARGET AUDIENCE PROFILES */
+  /* BUSINESS MODEL ECONOMICS */
+
+const businessModelProfiles = {
+
+  dtc: {
+    title: "Direct-to-Consumer",
+    priceMultiplier: 1.00,
+    acquisitionMultiplier: 1.10,
+    operatingMultiplier: 0.80,
+    unitCostMultiplier: 1.00,
+    retentionMultiplier: 1.00,
+    growthMultiplier: 1.20,
+    revenueFrequency: 1,
+    scalability: 0.85
+  },
+
+  retail: {
+    title: "Physical Retail",
+    priceMultiplier: 1.10,
+    acquisitionMultiplier: 0.85,
+    operatingMultiplier: 1.65,
+    unitCostMultiplier: 1.15,
+    retentionMultiplier: 1.15,
+    growthMultiplier: 0.80,
+    revenueFrequency: 1,
+    scalability: 0.55
+  },
+
+  subscription: {
+    title: "Subscription",
+    priceMultiplier: 0.45,
+    acquisitionMultiplier: 1.25,
+    operatingMultiplier: 0.90,
+    unitCostMultiplier: 0.45,
+    retentionMultiplier: 1.45,
+    growthMultiplier: 1.25,
+    revenueFrequency: 3,
+    scalability: 0.90
+  },
+
+  b2b: {
+    title: "Business-to-Business",
+    priceMultiplier: 3.00,
+    acquisitionMultiplier: 2.20,
+    operatingMultiplier: 1.15,
+    unitCostMultiplier: 2.50,
+    retentionMultiplier: 1.50,
+    growthMultiplier: 0.85,
+    revenueFrequency: 1,
+    scalability: 0.75
+  },
+
+  marketplace: {
+    title: "Marketplace",
+    priceMultiplier: 0.18,
+    acquisitionMultiplier: 1.30,
+    operatingMultiplier: 1.20,
+    unitCostMultiplier: 0.08,
+    retentionMultiplier: 1.20,
+    growthMultiplier: 1.50,
+    revenueFrequency: 1,
+    scalability: 0.95
+  },
+
+  hybrid: {
+    title: "Hybrid Business",
+    priceMultiplier: 1.15,
+    acquisitionMultiplier: 1.05,
+    operatingMultiplier: 1.40,
+    unitCostMultiplier: 1.10,
+    retentionMultiplier: 1.25,
+    growthMultiplier: 1.15,
+    revenueFrequency: 1,
+    scalability: 0.80
+  }
+
+};
+
+/* END BUSINESS MODEL PROFILES */
+  const markets = [
   {
     id: "mass",
     title: "Mass Market",
@@ -173,7 +431,7 @@ const markets = [
     }
   ];
 
- const state = {
+const state = {
   step: 0,
   name: "",
   industry: null,
@@ -181,6 +439,7 @@ const markets = [
   businessModel: null,
   market: null,
   strategy: null,
+  sellingPrice: null,
   budget: null,
   customBudget: null,
   response: null
@@ -210,8 +469,7 @@ const markets = [
     item.addEventListener("click", callback);
     return item;
   }
-
- function reset() {
+function reset() {
   state.step = 0;
   state.name = "";
   state.industry = null;
@@ -219,10 +477,12 @@ const markets = [
   state.businessModel = null;
   state.market = null;
   state.strategy = null;
+  state.sellingPrice = null;
   state.budget = null;
   state.customBudget = null;
   state.response = null;
 }
+  
   function openGame() {
     reset();
     chooser.style.display = "none";
@@ -258,13 +518,13 @@ const markets = [
       element(
         "div",
         "bb-kicker",
-        `THE STRATEGY LAB / DECISION ${state.step + 1} OF 5`
+        `THE STRATEGY LAB / DECISION ${state.step + 1} OF 6`
       )
     );
 
     const track = element("div", "bb-progress");
     const fill = element("div", "bb-progress-fill");
-    fill.style.width = `${(state.step + 1) * 20}%`;
+   fill.style.width = `${((state.step + 1) / 6) * 100}%`;
     track.appendChild(fill);
     panel.appendChild(track);
 
@@ -295,7 +555,7 @@ const markets = [
     );
 
     const next = button(
-      state.step === 4 ? "See my business results →" : "Next decision →",
+     state.step === 5? "See my business results →" : "Next decision →",
       () => {
         if (!canContinue()) return;
         if (state.step === 4) {
@@ -644,6 +904,318 @@ function renderBrand(panel) {
     controls(panel, () => !!state.strategy);
   }
 
+/* INTERACTIVE PRICING DECISION */
+
+function renderPricing(panel) {
+
+  const industry = industryProfiles[state.industry];
+
+  const audience = audienceProfiles[state.audience];
+
+  const model = businessModelProfiles[state.businessModel];
+
+  const referencePrice = Math.max(
+    1,
+    Math.round(
+      industry.basePrice * model.priceMultiplier
+    )
+  );
+
+  const unitCost = Math.round(
+    industry.unitCost * model.unitCostMultiplier
+  );
+
+  const minimumPrice = Math.max(
+    1,
+    Math.round(referencePrice * 0.30)
+  );
+
+  const maximumPrice = Math.round(
+    referencePrice * 4
+  );
+
+  if (!state.sellingPrice) {
+
+    state.sellingPrice = referencePrice;
+
+  }
+
+  state.sellingPrice = Math.max(
+    minimumPrice,
+    Math.min(maximumPrice, state.sellingPrice)
+  );
+
+  const pricingBox = element(
+    "div",
+    "bb-result-detail"
+  );
+
+  pricingBox.style.background = "#DCE4D4";
+  pricingBox.style.padding = "24px";
+
+  pricingBox.append(
+
+    element(
+      "h3",
+      "",
+      "Set your selling price"
+    ),
+
+    element(
+      "p",
+      "",
+      "Balance customer affordability, brand positioning and profitability."
+    )
+
+  );
+
+  const priceDisplay = element("h2", "", "");
+
+  priceDisplay.style.fontSize = "42px";
+  priceDisplay.style.color = "#344537";
+
+  const slider = element("input", "");
+
+  slider.type = "range";
+  slider.min = minimumPrice;
+  slider.max = maximumPrice;
+  slider.step = "1";
+  slider.value = state.sellingPrice;
+
+  slider.setAttribute(
+    "aria-label",
+    "Selling price"
+  );
+
+  slider.style.width = "100%";
+  slider.style.accentColor = "#46563E";
+  slider.style.margin = "24px 0";
+
+  const rangeLabel = element(
+    "p",
+    "",
+    money(minimumPrice) +
+    " — " +
+    money(maximumPrice)
+  );
+
+  pricingBox.append(
+    priceDisplay,
+    slider,
+    rangeLabel
+  );
+
+  panel.appendChild(pricingBox);
+
+  /* LIVE PRICING DASHBOARD */
+
+  const metrics = element(
+    "div",
+    "bb-metrics"
+  );
+
+  function metric(label) {
+
+    const box = element(
+      "div",
+      "bb-metric"
+    );
+
+    const value = element("strong", "", "");
+
+    box.append(
+      element("span", "", label),
+      value
+    );
+
+    metrics.appendChild(box);
+
+    return value;
+
+  }
+
+  const benchmarkValue = metric(
+    "Reference Selling Price"
+  );
+
+  const costValue = metric(
+    "Estimated Unit Cost"
+  );
+
+  const profitValue = metric(
+    "Gross Profit per Sale"
+  );
+
+  const marginValue = metric(
+    "Gross Profit Margin"
+  );
+
+  const demandValue = metric(
+    "Relative Demand Index"
+  );
+
+  const positioningValue = metric(
+    "Price Positioning"
+  );
+
+  panel.appendChild(metrics);
+
+  /* PRICING FEEDBACK */
+
+  const feedback = element(
+    "div",
+    "bb-result-detail"
+  );
+
+  feedback.style.background = "#DDD2BF";
+
+  const feedbackTitle = element(
+    "h3",
+    "",
+    "Your Pricing Strategy"
+  );
+
+  const feedbackText = element(
+    "p",
+    "",
+    ""
+  );
+
+  feedback.append(
+    feedbackTitle,
+    feedbackText
+  );
+
+  panel.appendChild(feedback);
+
+  function updatePricing() {
+
+    const price = state.sellingPrice;
+
+    const grossProfit = price - unitCost;
+
+    const grossMargin =
+      grossProfit / price * 100;
+
+    const priceRatio =
+      price / referencePrice;
+
+    const demandMultiplier = Math.max(
+      0.05,
+      Math.min(
+        2,
+        Math.pow(
+          priceRatio / audience.purchasingPower,
+          -audience.priceSensitivity
+        )
+      )
+    );
+
+    let positioning;
+
+    if (priceRatio < 0.80) {
+
+      positioning = "Value";
+
+    } else if (priceRatio <= 1.20) {
+
+      positioning = "Mid-Market";
+
+    } else if (priceRatio <= 1.80) {
+
+      positioning = "Premium";
+
+    } else {
+
+      positioning = "Luxury / High-End";
+
+    }
+
+    priceDisplay.textContent = money(price);
+
+    benchmarkValue.textContent =
+      money(referencePrice);
+
+    costValue.textContent =
+      money(unitCost);
+
+    profitValue.textContent =
+      money(grossProfit);
+
+    marginValue.textContent =
+      grossMargin.toFixed(1) + "%";
+
+    demandValue.textContent =
+      Math.round(demandMultiplier * 100) + "/100 baseline";
+
+    positioningValue.textContent =
+      positioning;
+
+    profitValue.style.color =
+      grossProfit >= 0
+        ? "#344537"
+        : "#A83232";
+
+    marginValue.style.color =
+      grossMargin >= 0
+        ? "#344537"
+        : "#A83232";
+
+    if (grossProfit < 0) {
+
+      feedbackText.textContent =
+        "You are selling below your estimated unit cost. Every additional sale creates a gross loss.";
+
+    } else if (grossMargin < 25) {
+
+      feedbackText.textContent =
+        "Your pricing may attract customers, but your gross margin leaves limited room for marketing, salaries and operating expenses.";
+
+    } else if (demandMultiplier < 0.40) {
+
+      feedbackText.textContent =
+        "Your pricing supports strong margins, but your target audience may be unwilling to purchase at this price without meaningful differentiation.";
+
+    } else {
+
+      feedbackText.textContent =
+        "Your pricing creates a potentially workable balance between customer demand and gross profitability. Your final performance will also depend on operating expenses and strategic execution.";
+
+    }
+
+  }
+
+  slider.addEventListener("input", () => {
+
+    state.sellingPrice = Number(
+      slider.value
+    );
+
+    updatePricing();
+
+  });
+
+  panel.appendChild(
+
+    element(
+      "p",
+      "bb-disclaimer",
+      "Pricing benchmarks, unit costs and demand estimates are fictional simulation assumptions."
+    )
+
+  );
+
+  controls(
+    panel,
+    () => state.sellingPrice > 0
+  );
+
+  updatePricing();
+
+}
+
+/* END INTERACTIVE PRICING DECISION */
+  
  function renderBudget(panel) {
 
   const capital = 100000;
@@ -902,44 +1474,64 @@ function renderBrand(panel) {
   }
 
   function render() {
-    const stages = [
-      [
-        "Every brand starts somewhere.",
-        "Give your brand a name and choose the industry you want to enter.",
-        renderBrand
-      ],
-      [
-        "Which market will you compete in?",
-        "Your target market determines what customers value and who you'll compete against.",
-        renderMarket
-      ],
-      [
-        "Choose your competitive advantage.",
-        "How will your brand win customers and stand apart from its competitors?",
-        renderStrategy
-      ],
-      [
-        "You have $100,000. Invest wisely.",
-        "Every allocation creates trade-offs. Choose how your startup will spend its initial capital.",
-        renderBudget
-      ],
-      [
-        "Your competitor just made a move.",
-        "A business plan is only useful if it can survive a changing market.",
-        renderChallenge
-      ]
-    ];
 
-    playArea.replaceChildren();
+  const stages = [
 
-    const [title, intro, show] = stages[state.step];
-    const panel = makePanel(title, intro);
+    [
+      "Every brand starts somewhere.",
+      "Define your brand, industry, target audience and business model.",
+      renderBrand
+    ],
 
-    show(panel);
-    playArea.appendChild(panel);
-  }
+    [
+      "Which market will you compete in?",
+      "Your target market determines what customers value and who you'll compete against.",
+      renderMarket
+    ],
 
- function calculateResults() {
+    [
+      "Choose your competitive advantage.",
+      "How will your brand win customers and stand apart from its competitors?",
+      renderStrategy
+    ],
+
+    [
+      "What is your product worth?",
+      "Set your selling price and balance profitability against customer demand.",
+      renderPricing
+    ],
+
+    [
+      "You have $100,000. Invest wisely.",
+      "Allocate your capital across business functions while maintaining a sufficient cash reserve.",
+      renderBudget
+    ],
+
+    [
+      "Your competitor just made a move.",
+      "A business plan is only useful if it can survive a changing market.",
+      renderChallenge
+    ]
+
+  ];
+
+  playArea.replaceChildren();
+
+  const [title, intro, show] = stages[state.step];
+
+  const panel = makePanel(title, intro);
+
+  show(panel);
+
+  playArea.appendChild(panel);
+
+}
+
+function calculateResults() {
+
+  const industry = industryProfiles[state.industry];
+  const audience = audienceProfiles[state.audience];
+  const model = businessModelProfiles[state.businessModel];
 
   const market = markets.find(
     m => m.id === state.market
@@ -954,7 +1546,7 @@ function renderBrand(panel) {
 
   const observations = [];
 
-  /* STRATEGIC ALIGNMENT */
+  /* 01. STRATEGIC ALIGNMENT */
 
   let score = 45;
 
@@ -975,71 +1567,50 @@ function renderBrand(panel) {
     score -= 10;
 
     observations.push(
-      "Your competitive positioning may not align with what your target market values."
+      "Your competitive strategy may not align with your target market."
     );
 
   }
 
-  /* INVESTMENT ALIGNMENT */
+  /* 02. CAPITAL ALLOCATION */
 
   const idealAllocations = {
 
-    cost: {
-      production: 30,
-      marketing: 10,
-      operations: 30,
-      technology: 20,
-      development: 10
-    },
+    cost: [30, 10, 30, 20, 10],
 
-    different: {
-      production: 25,
-      marketing: 25,
-      operations: 10,
-      technology: 10,
-      development: 30
-    },
+    different: [25, 25, 10, 10, 30],
 
-    focuscost: {
-      production: 30,
-      marketing: 15,
-      operations: 25,
-      technology: 20,
-      development: 10
-    },
+    focuscost: [30, 15, 25, 20, 10],
 
-    focusdifferent: {
-      production: 25,
-      marketing: 20,
-      operations: 10,
-      technology: 15,
-      development: 30
-    },
+    focusdifferent: [25, 20, 10, 15, 30],
 
-    best: {
-      production: 25,
-      marketing: 20,
-      operations: 20,
-      technology: 20,
-      development: 15
-    }
+    best: [25, 20, 20, 20, 15]
 
   };
 
+  const categories = [
+    "production",
+    "marketing",
+    "operations",
+    "technology",
+    "development"
+  ];
+
   const ideal = idealAllocations[state.strategy];
 
-  let allocationGap = 0;
+  const allocationGap = categories.reduce(
 
-  Object.keys(budget).forEach(category => {
+    (sum, category, index) =>
 
-    const actualPercentage =
-      budget[category] / totalInvestment * 100;
+      sum + Math.abs(
+        budget[category] /
+        totalInvestment * 100 -
+        ideal[index]
+      ),
 
-    allocationGap += Math.abs(
-      actualPercentage - ideal[category]
-    );
+    0
 
-  });
+  );
 
   const budgetAlignment = Math.max(
     0,
@@ -1054,7 +1625,7 @@ function renderBrand(panel) {
     "/100."
   );
 
-  /* COMPETITIVE RESPONSE */
+  /* 03. COMPETITIVE RESPONSE */
 
   const responseFit = {
 
@@ -1062,15 +1633,26 @@ function renderBrand(panel) {
 
     innovate: ["different", "focusdifferent"],
 
-    community: [
-      "different",
-      "focusdifferent",
-      "best"
-    ],
+    community: ["different", "focusdifferent", "best"],
 
     hold: ["cost", "focuscost", "best"]
 
   };
+
+  const responseCosts = {
+
+    discount: 3000,
+
+    innovate: 12000,
+
+    community: 7000,
+
+    hold: 0
+
+  };
+
+  const responseCost =
+    responseCosts[state.response];
 
   if (responseFit[state.response].includes(
     state.strategy
@@ -1079,7 +1661,7 @@ function renderBrand(panel) {
     score += 15;
 
     observations.push(
-      "Your response to competition reinforces your strategic positioning."
+      "Your response to competition reinforces your positioning."
     );
 
   } else {
@@ -1087,109 +1669,277 @@ function renderBrand(panel) {
     score -= 5;
 
     observations.push(
-      "Your response to competition may weaken your original positioning."
+      "Your competitive response may weaken your positioning."
     );
 
   }
 
-  score = Math.round(
-    Math.max(0, Math.min(100, score))
+  /* 04. PRICING ECONOMICS */
+
+  const referencePrice = Math.max(
+
+    1,
+
+    Math.round(
+      industry.basePrice *
+      model.priceMultiplier
+    )
+
   );
 
-  /* COMPETITIVE RESPONSE COSTS */
+  const sellingPrice = state.sellingPrice;
 
-  const responseCosts = {
+  const effectivePrice =
 
-    discount: 3000,
-    innovate: 12000,
-    community: 7000,
-    hold: 0
+    state.response === "discount"
 
-  };
+      ? sellingPrice * 0.85
 
-  const responseCost =
-    responseCosts[state.response];
+      : sellingPrice;
 
-  /* REVENUE DRIVERS */
+  const priceRatio =
+    effectivePrice / referencePrice;
 
-  const marketingImpact =
-    Math.sqrt(budget.marketing / 100000) * 0.8;
+  const priceDemand = Math.max(
 
-  const productImpact =
-    Math.sqrt(budget.production / 100000) * 0.7;
+    0.05,
 
-  const innovationImpact =
-    Math.sqrt(budget.development / 100000) * 0.5;
+    Math.min(
 
-  const technologyImpact =
-    Math.sqrt(budget.technology / 100000) * 0.3;
+      2,
 
-  const strategyMultiplier =
+      Math.pow(
+        priceRatio /
+        audience.purchasingPower,
+
+        -audience.priceSensitivity
+      )
+
+    )
+
+  );
+
+  /* 05. PRODUCT QUALITY */
+
+  const qualityIndex =
+
+    1 +
+
+    Math.sqrt(
+      budget.production / 100000
+    ) * audience.qualityPreference +
+
+    Math.sqrt(
+      budget.development / 100000
+    ) * audience.innovationPreference * 0.5;
+
+  const innovationBoost =
+
+    state.response === "innovate"
+
+      ? 1.15
+
+      : 1;
+
+  /* 06. CUSTOMER ACQUISITION */
+
+  const technologyEfficiency =
+
+    1 + budget.technology / 100000 * 0.6;
+
+  const acquisitionCost = Math.max(
+
+    1,
+
+    industry.acquisitionCost *
+
+    model.acquisitionMultiplier /
+
+    technologyEfficiency
+
+  );
+
+  const marketingReach =
+
+    budget.marketing /
+
+    acquisitionCost *
+
+    audience.marketingResponse;
+
+  const organicDemand =
+
+    totalInvestment / 100000 *
+
+    60000 / referencePrice *
+
+    qualityIndex * 0.35;
+
+  const strategicMultiplier =
+
     0.6 + score / 100;
 
-  const investmentMultiplier =
-    totalInvestment / 100000;
+  const potentialCustomers = Math.max(
 
-  const priceMultiplier =
-    state.response === "discount" ? 0.92 : 1;
+    0,
 
-  const simulatedRevenue = Math.round(
+    Math.floor(
 
-    110000 *
-    investmentMultiplier *
-    (
-      1 +
-      marketingImpact +
-      productImpact +
-      innovationImpact +
-      technologyImpact
-    ) *
-    strategyMultiplier *
-    market.demand *
-    priceMultiplier
+      (marketingReach + organicDemand) *
+
+      priceDemand *
+
+      market.demand *
+
+      audience.demandMultiplier *
+
+      strategicMultiplier *
+
+      innovationBoost
+
+    )
 
   );
 
-  /* OPERATING EFFICIENCY */
-
-  let variableCostRate =
-
-    state.strategy === "cost" ||
-    state.strategy === "focuscost"
-
-      ? 0.38
-
-      : state.strategy === "best"
-
-        ? 0.44
-
-        : 0.48;
+  /* 07. UNIT ECONOMICS */
 
   const efficiencyBenefit = Math.min(
 
-    0.12,
+    0.25,
 
-    budget.operations / 100000 * 0.15 +
-    budget.technology / 100000 * 0.10
+    budget.operations / 100000 * 0.40 +
+
+    budget.technology / 100000 * 0.30
 
   );
 
-  variableCostRate -= efficiencyBenefit;
+  const unitCost =
+
+    industry.unitCost *
+
+    model.unitCostMultiplier *
+
+    (1 - efficiencyBenefit);
+
+  /* 08. RETENTION AND REPEAT SALES */
+
+  const retentionRate = Math.min(
+
+    0.95,
+
+    industry.repeatRate *
+
+    audience.loyalty *
+
+    model.retentionMultiplier *
+
+    (state.response === "community"
+      ? 1.15
+      : 1)
+
+  );
+
+  const repeatCustomers = Math.floor(
+
+    potentialCustomers * retentionRate
+
+  );
+
+  const expectedSales = Math.floor(
+
+    potentialCustomers *
+
+    model.revenueFrequency +
+
+    (model.revenueFrequency === 1
+      ? repeatCustomers
+      : 0)
+
+  );
+
+  /* 09. OPERATING CAPACITY */
+
+  const capacityInvestment =
+
+    budget.production +
+
+    budget.operations * 0.60 +
+
+    budget.technology * 0.30;
+
+  const salesCapacity = Math.max(
+
+    0,
+
+    Math.floor(
+
+      capacityInvestment /
+
+      Math.max(1, unitCost) *
+
+      (1 + model.scalability)
+
+    )
+
+  );
+
+  const unitsSold = Math.min(
+
+    expectedSales,
+
+    salesCapacity
+
+  );
+
+  /* 10. REVENUE AND EXPENSES */
+
+  const simulatedRevenue = Math.round(
+
+    unitsSold * effectivePrice
+
+  );
 
   const simulatedVariableCosts = Math.round(
 
-    simulatedRevenue * variableCostRate
+    unitsSold * unitCost
 
   );
 
-  /* PROFIT AND CASH POSITION */
+  const fixedOperatingCosts = Math.round(
+
+    industry.operatingCost *
+
+    model.operatingMultiplier *
+
+    (1 - efficiencyBenefit)
+
+  );
+
+  const grossProfit =
+
+    simulatedRevenue -
+    simulatedVariableCosts;
+
+  const grossMargin =
+
+    simulatedRevenue > 0
+
+      ? grossProfit /
+        simulatedRevenue * 100
+
+      : 0;
 
   const simulatedProfit =
 
-    simulatedRevenue -
-    simulatedVariableCosts -
+    grossProfit -
+
     totalInvestment -
+
+    fixedOperatingCosts -
+
     responseCost;
+
+  /* 11. FINANCIAL PERFORMANCE */
 
   const endingCash =
 
@@ -1204,9 +1954,7 @@ function renderBrand(panel) {
 
       : 0;
 
-  const roi =
-
-    simulatedProfit / 100000 * 100;
+  const roi = simulatedProfit / 100000 * 100;
 
   const fundingShortfall = Math.max(
 
@@ -1216,7 +1964,54 @@ function renderBrand(panel) {
 
   );
 
-  /* PERFORMANCE CLASSIFICATION */
+  const breakEvenUnits =
+
+    effectivePrice > unitCost
+
+      ? Math.ceil(
+
+          (
+            totalInvestment +
+            fixedOperatingCosts +
+            responseCost
+          ) /
+
+          (effectivePrice - unitCost)
+
+        )
+
+      : null;
+
+  /* 12. PRICING FEEDBACK */
+
+  if (effectivePrice <= unitCost) {
+
+    score -= 15;
+
+  }
+
+  if (priceDemand < 0.30) {
+
+    score -= 8;
+
+  }
+
+  if (cashReserve >= 15000) {
+
+    score += 5;
+
+  }
+
+  score = Math.round(
+
+    Math.max(
+      0,
+      Math.min(100, score)
+    )
+
+  );
+
+  /* 13. BUSINESS CLASSIFICATION */
 
   const resultLabel =
 
@@ -1241,41 +2036,53 @@ function renderBrand(panel) {
   return {
 
     score,
-
     resultLabel,
 
     simulatedRevenue,
-
     simulatedVariableCosts,
-
     simulatedProfit,
 
     profitMargin,
-
+    grossProfit,
+    grossMargin,
     roi,
 
     totalInvestment,
-
     cashReserve,
-
     endingCash,
-
     fundingShortfall,
 
     budgetAlignment,
-
     responseCost,
 
+    sellingPrice,
+    effectivePrice,
+    referencePrice,
+    unitCost,
+    acquisitionCost,
+
+    potentialCustomers,
+    repeatCustomers,
+    retentionRate,
+    expectedSales,
+    salesCapacity,
+    unitsSold,
+    breakEvenUnits,
+
+    fixedOperatingCosts,
+    priceDemand,
+    qualityIndex,
+
+    industry,
+    audience,
+    model,
     market,
-
     budget,
-
     observations
 
   };
 
 }
-
   function resultDetail(parent, heading, body) {
     const block = element("div", "bb-result-detail");
     block.appendChild(element("h3", "", heading));
@@ -1303,14 +2110,21 @@ function renderBrand(panel) {
 
     const metrics = element("div", "bb-metrics");
 
-   const values = [
+const values = [
+
   ["Strategy Score", `${result.score}/100`],
 
   ["Total Revenue", money(result.simulatedRevenue)],
 
   ["Net Profit / Loss", money(result.simulatedProfit)],
 
-  ["Profit Margin", `${result.profitMargin.toFixed(1)}%`],
+  ["Ending Cash Balance", money(result.endingCash)],
+
+  ["Gross Profit", money(result.grossProfit)],
+
+  ["Gross Profit Margin", `${result.grossMargin.toFixed(1)}%`],
+
+  ["Net Profit Margin", `${result.profitMargin.toFixed(1)}%`],
 
   ["Return on Investment", `${result.roi.toFixed(1)}%`],
 
@@ -1320,13 +2134,53 @@ function renderBrand(panel) {
 
   ["Initial Cash Reserve", money(result.cashReserve)],
 
-  ["Ending Cash Balance", money(result.endingCash)],
+  ["Selling Price", money(result.sellingPrice)],
 
-  ["Variable Costs", money(result.simulatedVariableCosts)],
+  ["Effective Selling Price", money(result.effectivePrice)],
 
-  ["Competitive Response Cost", money(result.responseCost)],
+  ["Unit Cost", money(result.unitCost)],
 
-  ["Budget Alignment", `${Math.round(result.budgetAlignment)}/100`]
+  ["Gross Profit per Sale",
+    money(result.effectivePrice - result.unitCost)],
+
+  ["Customer Acquisition Cost",
+    money(result.acquisitionCost)],
+
+  ["Potential Customers",
+    result.potentialCustomers.toLocaleString()],
+
+  ["Estimated Repeat Customers",
+    result.repeatCustomers.toLocaleString()],
+
+  ["Estimated Retention Rate",
+    `${(result.retentionRate * 100).toFixed(1)}%`],
+
+  ["Units Sold",
+    result.unitsSold.toLocaleString()],
+
+  ["Maximum Sales Capacity",
+    result.salesCapacity.toLocaleString()],
+
+  ["Break-Even Units",
+    result.breakEvenUnits === null
+      ? "Not achievable at current price"
+      : result.breakEvenUnits.toLocaleString()],
+
+  ["Variable Costs",
+    money(result.simulatedVariableCosts)],
+
+  ["Fixed Operating Costs",
+    money(result.fixedOperatingCosts)],
+
+  ["Competitive Response Cost",
+    money(result.responseCost)],
+
+  ["Response Funding Shortfall",
+    money(result.fundingShortfall)],
+
+  ["Budget Alignment",
+    `${Math.round(result.budgetAlignment)}/100`]
+
 ];
 
     for (const [name, value] of values) {
@@ -1364,7 +2218,153 @@ function renderBrand(panel) {
       challenges.find(c => c.id === state.response).title +
         ". " + result.observations[2]
     );
+/* PERSONALIZED BUSINESS ANALYSIS */
 
+resultDetail(
+  panel,
+  "Your Business Identity",
+  `You launched a business in the ${
+    industries.find(i => i[0] === state.industry)[1]
+  } industry, targeting ${result.audience.title.toLowerCase()} ` +
+  `through a ${result.model.title.toLowerCase()} business model. ` +
+  `Your financial performance reflects the simulated economics ` +
+  `of these choices and their interaction with your competitive strategy.`
+);
+
+/* PRICING ANALYSIS */
+
+const pricingAnalysis =
+
+  result.effectivePrice <= result.unitCost
+
+    ? "Your effective selling price does not cover your unit cost. Increasing sales alone will not solve this problem. Consider raising prices or reducing production costs."
+
+    : result.grossMargin < 25
+
+      ? "Your gross profit margin is relatively thin. Although your pricing may attract customers, your business has limited room to absorb operating expenses and unexpected costs."
+
+      : result.priceDemand < 0.40
+
+        ? "Your pricing generates attractive margins per sale, but significantly restricts simulated customer demand. Consider strengthening differentiation or adjusting your price."
+
+        : "Your pricing supports positive unit economics and maintains a potentially workable level of customer demand. Continue monitoring the relationship between pricing, volume and profitability.";
+
+resultDetail(
+  panel,
+  "Pricing & Profitability Analysis",
+  pricingAnalysis
+);
+
+/* CUSTOMER PERFORMANCE */
+
+const customerAnalysis =
+
+  result.potentialCustomers === 0
+
+    ? "Your current investment and pricing decisions generated no potential customers in this simulation. Reconsider your marketing allocation and customer proposition."
+
+    : result.retentionRate >= 0.60
+
+      ? "Your business benefits from relatively strong modeled customer retention. This could support repeat purchases and reduce dependence on acquiring new customers."
+
+      : result.retentionRate >= 0.30
+
+        ? "Your customer retention provides a reasonable foundation, but strengthening customer experience and loyalty could improve long-term performance."
+
+        : "Your business is heavily dependent on attracting new customers. Investing in customer relationships and product experience could help improve retention.";
+
+resultDetail(
+  panel,
+  "Customer Acquisition & Loyalty",
+  `Your strategy generated an estimated ${
+    result.potentialCustomers.toLocaleString()
+  } potential customers, with a modeled retention rate of ${
+    (result.retentionRate * 100).toFixed(1)
+  }%. ` + customerAnalysis
+);
+
+/* OPERATIONAL PERFORMANCE */
+
+const capacityAnalysis =
+
+  result.salesCapacity === 0
+
+    ? "Your business lacks sufficient operating capacity to fulfill sales. Redirect some capital toward production, operations or technology."
+
+    : result.expectedSales > result.salesCapacity
+
+      ? "Estimated demand exceeds your production capacity. Your business may be losing potential revenue because it cannot fulfill enough orders."
+
+      : result.unitsSold < result.salesCapacity * 0.50
+
+        ? "Your business is utilizing less than half of its modeled sales capacity. You may benefit from improving customer demand before expanding infrastructure."
+
+        : "Your operating capacity is reasonably aligned with simulated customer demand.";
+
+resultDetail(
+  panel,
+  "Operations & Scalability",
+  `Your business fulfilled ${
+    result.unitsSold.toLocaleString()
+  } sales against a maximum modeled capacity of ${
+    result.salesCapacity.toLocaleString()
+  }. ` + capacityAnalysis
+);
+
+/* FINANCIAL RISK */
+
+const financialAnalysis =
+
+  result.endingCash < 0
+
+    ? "Your business has exhausted its starting capital and requires additional financing. Immediate cost restructuring and cash management would be necessary."
+
+    : result.simulatedProfit < 0
+
+      ? "Your business generated a net loss during this simulation period. Review whether your gross profit can support startup investment and recurring operating expenses."
+
+      : "Your business generated a positive net profit during this simulation period. Future growth should balance reinvestment with sufficient cash reserves.";
+
+const reserveAnalysis =
+
+  result.fundingShortfall > 0
+
+    ? ` Your competitive response exceeds your initial cash reserve by ${money(result.fundingShortfall)}, creating a potential short-term funding gap.`
+
+    : result.cashReserve < 10000
+
+      ? " Your limited initial cash reserve may leave the business vulnerable to unexpected expenses."
+
+      : " Your initial cash reserve provides some flexibility to respond to unexpected expenses.";
+
+resultDetail(
+  panel,
+  "Financial Health & Risk Management",
+  financialAnalysis + reserveAnalysis
+);
+
+/* BREAK-EVEN ANALYSIS */
+
+const breakEvenAnalysis =
+
+  result.breakEvenUnits === null
+
+    ? "Break-even is not achievable at your current effective selling price because your contribution per sale is zero or negative."
+
+    : result.unitsSold >= result.breakEvenUnits
+
+      ? `You exceeded your simulated break-even requirement of ${result.breakEvenUnits.toLocaleString()} sales.`
+
+      : `You need approximately ${(result.breakEvenUnits - result.unitsSold).toLocaleString()} additional sales to break even, assuming unchanged prices, unit costs and fixed expenses.`;
+
+resultDetail(
+  panel,
+  "Break-Even Performance",
+  breakEvenAnalysis
+);
+
+/* END PERSONALIZED BUSINESS ANALYSIS */
+    
     resultDetail(
       panel,
       "The strategic takeaway",
