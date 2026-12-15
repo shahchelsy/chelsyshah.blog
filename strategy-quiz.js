@@ -1076,26 +1076,38 @@ const profiles = {
 
       function detail(label, text) {
 
-        const b = el(
+  const b = el(
+    'details',
+    'sq-result-detail sq-accordion'
+  );
 
-          'div',
+  const summary = el(
+    'summary',
+    '',
+    label
+  );
 
-          'sq-result-detail'
+  const content = el(
+    'div',
+    'sq-accordion-content'
+  );
 
-        );
+  content.append(
+    el('p', '', text)
+  );
 
-        b.append(
+  if (
+    label === 'Strategic Identity' ||
+    label === 'Understanding Your Blended Profile'
+  ) {
+    b.open = true;
+  }
 
-          el('h3', '', label),
+  b.append(summary, content);
 
-          el('p', '', text)
+  p.append(b);
 
-        );
-
-        p.append(b);
-
-      }
-
+}
       /* ============================================
    DETAILED PERSONALITY ANALYSIS
    ============================================ */
