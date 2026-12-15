@@ -1129,7 +1129,355 @@ body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--cream);co
     padding: 12px 17px;
   }
 }
- 
+/* ==========================================
+   THE STRATEGY LAB 2.0
+   PERSONALITY QUIZ DESIGN
+   ========================================== */
+
+#p-games .sq-panel {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: clamp(24px, 5vw, 60px);
+  background: #FFFFFF;
+  border: 1px solid #E0DED4;
+  border-radius: 24px;
+  box-shadow: 0 16px 60px rgba(28,43,58,.06);
+  position: relative;
+  overflow: hidden;
+  animation: sqReveal .45s ease both;
+}
+
+@keyframes sqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#p-games .sq-kicker {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #4A6741;
+  margin-bottom: 24px;
+}
+
+#p-games .sq-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  color: #1C2B3A;
+  margin: 24px 0 16px;
+}
+
+#p-games .sq-intro {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #6B6560;
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+/* PROGRESS BAR */
+
+#p-games .sq-progress {
+  height: 6px;
+  width: 100%;
+  background: #EBF2E8;
+  border-radius: 100px;
+  overflow: hidden;
+  margin: 12px 0 24px;
+}
+
+#p-games .sq-progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #A8BFA3,
+    #4A6741
+  );
+  border-radius: 100px;
+  transition: width .45s ease;
+}
+
+/* ANSWER CARDS */
+
+#p-games .sq-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px 0;
+  counter-reset: sq-answer;
+}
+
+#p-games .sq-option {
+  counter-increment: sq-answer;
+  position: relative;
+  width: 100%;
+  min-height: 145px;
+  padding: 22px 24px;
+  background: #F7F4EE;
+  border: 1.5px solid #E8E2D8;
+  border-radius: 16px;
+  color: #1C2B3A;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+#p-games .sq-option::before {
+  content: counter(sq-answer, upper-alpha);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 14px;
+  background: #FFFFFF;
+  border: 1px solid #D8D0C4;
+  border-radius: 50%;
+  color: #6B6560;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+#p-games .sq-option:hover {
+  transform: translateY(-3px);
+  border-color: #7D9B76;
+  box-shadow: 0 8px 24px rgba(28,43,58,.07);
+}
+
+#p-games .sq-option.selected,
+#p-games .sq-option[aria-pressed="true"] {
+  background: #EBF2E8;
+  border-color: #4A6741;
+  box-shadow: 0 0 0 1px #4A6741;
+  color: #1C2B3A;
+}
+
+#p-games .sq-option.selected::before,
+#p-games .sq-option[aria-pressed="true"]::before {
+  content: '✓';
+  background: #4A6741;
+  border-color: #4A6741;
+  color: #FFFFFF;
+}
+
+/* NAVIGATION BUTTONS */
+
+#p-games .sq-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+#p-games .sq-button {
+  padding: 14px 24px;
+  border: 1.5px solid #1C2B3A;
+  border-radius: 100px;
+  background: #1C2B3A;
+  color: #FFFFFF;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .025em;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+#p-games .sq-button:hover:not(:disabled) {
+  background: #4A6741;
+  border-color: #4A6741;
+  transform: translateY(-2px);
+}
+
+#p-games .sq-button.secondary {
+  color: #1C2B3A;
+  border-color: #D8D0C4;
+  background: transparent;
+}
+
+#p-games .sq-button.secondary:hover {
+  background: #EBF2E8;
+  color: #4A6741;
+  border-color: #7D9B76;
+}
+
+#p-games .sq-button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+#p-games .sq-button:focus-visible,
+#p-games .sq-option:focus-visible {
+  outline: 3px solid #7FA8B8;
+  outline-offset: 4px;
+}
+
+/* PERSONALITY REVEAL */
+
+#p-games .sq-result {
+  background: linear-gradient(
+    150deg,
+    #EBF2E8 0%,
+    #FFFFFF 50%
+  );
+}
+
+#p-games .sq-result-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 7vw, 70px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  color: #1C2B3A;
+  margin: 24px 0 16px;
+  overflow-wrap: anywhere;
+  animation: sqReveal .7s ease both;
+}
+
+#p-games .sq-result-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.6;
+  color: #4A6741;
+  margin-bottom: 36px;
+}
+
+#p-games .sq-result-detail {
+  background: rgba(255,255,255,.9);
+  border: 1px solid #E8E2D8;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  transition: box-shadow .25s ease;
+}
+
+#p-games .sq-result-detail:hover {
+  box-shadow: 0 8px 28px rgba(28,43,58,.06);
+}
+
+#p-games .sq-result-detail h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: #1C2B3A;
+  margin-bottom: 10px;
+}
+
+#p-games .sq-result-detail p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #6B6560;
+}
+
+#p-games .sq-result-detail .sq-progress {
+  height: 9px;
+  margin: 8px 0 20px;
+}
+
+#p-games .sq-result-detail .sq-progress-fill {
+  animation: sqBarReveal .9s ease both;
+  transform-origin: left;
+}
+
+@keyframes sqBarReveal {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+#p-games .sq-disclaimer {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #6B6560;
+  margin: 26px 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  #p-games .sq-panel {
+    padding: 24px 18px;
+    margin: 16px auto;
+    border-radius: 18px;
+  }
+
+  #p-games .sq-options {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #p-games .sq-option {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  #p-games .sq-title {
+    font-size: 30px;
+  }
+
+  #p-games .sq-result-title {
+    font-size: 42px;
+  }
+
+  #p-games .sq-actions {
+    gap: 10px;
+  }
+
+  #p-games .sq-button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  #p-games .sq-result-detail {
+    padding: 18px;
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #p-games .sq-panel,
+  #p-games .sq-result-title,
+  #p-games .sq-progress-fill,
+  #p-games .sq-option,
+  #p-games .sq-button {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #p-games .sq-option:hover,
+  #p-games .sq-button:hover {
+    transform: none;
+  }
+
+}
 </style>
 </head>
 <body>
