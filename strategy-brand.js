@@ -4365,6 +4365,7 @@ function renderAnnualResults() {
 
   );
 renderSWOT(panel);
+renderRecommendations(panel);
   
   /* DISCLAIMER */
 
@@ -4838,6 +4839,528 @@ function renderSWOT(parent) {
 }
 
 /* END DISPLAY SWOT MATRIX */
+  /* PERSONALIZED STRATEGIC RECOMMENDATIONS */
+
+function generateRecommendations() {
+
+  const baseline = calculateResults();
+
+  const results = state.quarterResults;
+
+  const recommendations = [];
+
+  /* 01. CASH MANAGEMENT */
+
+  if (state.cashBalance < 15000) {
+
+    recommendations.push({
+
+      priority: "Critical",
+
+      category: "Financial Management",
+
+      title: "Protect your cash reserves",
+
+      issue:
+        `Your business finished with ${money(state.cashBalance)} in available cash.`,
+
+      alternative:
+        "Reduce discretionary spending, preserve more initial capital and prioritize investments that support near-term profitability.",
+
+      action:
+        "Aim to maintain a cash reserve sufficient to cover at least one quarter of recurring operating expenses."
+
+    });
+
+  }
+
+  /* 02. PRICING STRATEGY */
+
+  if (
+    results.some(q =>
+      q.quarterlyPrice <= q.unitCost
+    )
+  ) {
+
+    recommendations.push({
+
+      priority: "Critical",
+
+      category: "Pricing Strategy",
+
+      title: "Correct negative unit economics",
+
+      issue:
+        "During at least one quarter, your selling price did not exceed the cost of fulfilling a sale.",
+
+      alternative:
+        "Increase prices, negotiate lower supplier costs or improve operational efficiency before pursuing additional sales.",
+
+      action:
+        "Calculate contribution per sale before launching discounts or promotional campaigns."
+
+    });
+
+  } else if (baseline.priceDemand < 0.50) {
+
+    recommendations.push({
+
+      priority: "High",
+
+      category: "Pricing Strategy",
+
+      title: "Reconsider your price positioning",
+
+      issue:
+        "Your initial effective selling price significantly reduced modeled customer demand.",
+
+      alternative:
+        "Test a more accessible price point or strengthen product differentiation to justify premium pricing.",
+
+      action:
+        "Compare expected contribution profit across several price points instead of maximizing selling price alone."
+
+    });
+
+  }
+
+  /* 03. CAPITAL ALLOCATION */
+
+  if (baseline.budgetAlignment < 75) {
+
+    recommendations.push({
+
+      priority: "High",
+
+      category: "Resource Allocation",
+
+      title: "Align spending with your competitive advantage",
+
+      issue:
+        `Your initial budget alignment was ${Math.round(baseline.budgetAlignment)}/100 under the simulation's scoring model.`,
+
+      alternative:
+        "Redirect capital toward the business functions that most directly support your chosen competitive strategy.",
+
+      action:
+
+        state.strategy === "cost" ||
+        state.strategy === "focuscost"
+
+          ? "Prioritize operational efficiency, technology and production cost control."
+
+          : state.strategy === "different" ||
+            state.strategy === "focusdifferent"
+
+            ? "Prioritize product development, quality and differentiated brand positioning."
+
+            : "Balance product value, operational efficiency and customer acquisition."
+
+    });
+
+  }
+
+  /* 04. OPERATING CAPACITY */
+
+  const unmetDemand = results.reduce(
+
+    (sum, q) => sum + q.unfulfilledDemand,
+
+    0
+
+  );
+
+  if (unmetDemand > 0) {
+
+    recommendations.push({
+
+      priority: "High",
+
+      category: "Operations",
+
+      title: "Address your capacity constraints",
+
+      issue:
+        `Your business could not fulfill ${unmetDemand.toLocaleString()} potential sales across completed quarters.`,
+
+      alternative:
+        "Consider expanding production capacity, improving operational processes or using technology to increase efficiency.",
+
+      action:
+        "Compare the additional contribution profit from fulfilling more orders against the cost of expansion before investing."
+
+    });
+
+  }
+
+  /* 05. UNUSED CAPACITY */
+
+  const totalCapacity = results.reduce(
+
+    (sum, q) => sum + q.capacity,
+
+    0
+
+  );
+
+  const totalSales = results.reduce(
+
+    (sum, q) => sum + q.unitsSold,
+
+    0
+
+  );
+
+  const utilization = totalCapacity > 0
+
+    ? totalSales / totalCapacity
+
+    : 0;
+
+  if (
+    totalCapacity > 0 &&
+    utilization < 0.50
+  ) {
+
+    recommendations.push({
+
+      priority: "High",
+
+      category: "Demand Management",
+
+      title: "Improve demand before expanding",
+
+      issue:
+        `Your average capacity utilization was approximately ${(utilization * 100).toFixed(1)}%.`,
+
+      alternative:
+        "Strengthen customer acquisition and product positioning instead of immediately investing in additional infrastructure.",
+
+      action:
+        "Improve sales utilization before committing capital to further capacity expansion."
+
+    });
+
+  }
+
+  /* 06. CUSTOMER SATISFACTION */
+
+  if (state.customerSatisfaction < 75) {
+
+    recommendations.push({
+
+      priority: "High",
+
+      category: "Customer Experience",
+
+      title: "Strengthen customer relationships",
+
+      issue:
+        `Your final customer satisfaction score was ${state.customerSatisfaction}/100.`,
+
+      alternative:
+        "Improve product reliability, customer service and loyalty initiatives to strengthen customer retention.",
+
+      action:
+        "Identify recurring customer pain points and prioritize improvements that encourage repeat purchases."
+
+    });
+
+  }
+
+  /* 07. BRAND AWARENESS */
+
+  if (state.brandAwareness < 50) {
+
+    recommendations.push({
+
+      priority: "Medium",
+
+      category: "Marketing & Growth",
+
+      title: "Build stronger brand visibility",
+
+      issue:
+        `Your final brand awareness score was ${state.brandAwareness}/100.`,
+
+      alternative:
+        "Explore targeted marketing, strategic partnerships and customer referral initiatives.",
+
+      action:
+        "Test marketing campaigns on a small scale and evaluate customer acquisition costs before increasing spending."
+
+    });
+
+  }
+
+  /* 08. COMPETITIVE POSITIONING */
+
+  if (
+    !baseline.market.suitable.includes(
+      state.strategy
+    )
+  ) {
+
+    recommendations.push({
+
+      priority: "High",
+
+      category: "Competitive Strategy",
+
+      title: "Reevaluate your market positioning",
+
+      issue:
+        "Your chosen competitive strategy does not strongly align with your selected market under the simulation assumptions.",
+
+      alternative:
+        "Consider repositioning your offering or selecting a customer segment that better values your competitive advantage.",
+
+      action:
+        "Define why customers should choose your business over competing alternatives."
+
+    });
+
+  }
+
+  /* 09. PROFITABLE GROWTH */
+
+  if (
+
+    state.cumulativeProfit > 0 &&
+
+    state.cashBalance >= 30000
+
+  ) {
+
+    recommendations.push({
+
+      priority: "Growth",
+
+      category: "Business Expansion",
+
+      title: "Reinvest profits selectively",
+
+      issue:
+        `Your business generated ${money(state.cumulativeProfit)} in overall profit and retained a positive cash position.`,
+
+      alternative:
+        "Explore expansion opportunities while protecting liquidity and existing customer relationships.",
+
+      action:
+        "Evaluate incremental returns before investing in new markets, products or additional capacity."
+
+    });
+
+  }
+
+  /* FALLBACK RECOMMENDATION */
+
+  if (!recommendations.length) {
+
+    recommendations.push({
+
+      priority: "Medium",
+
+      category: "Strategic Development",
+
+      title: "Continue refining your business model",
+
+      issue:
+        "No major strategic weakness was identified by the current assessment thresholds.",
+
+      alternative:
+        "Test different combinations of pricing, investment allocation and competitive responses.",
+
+      action:
+        "Compare multiple simulations to understand which decisions produce more resilient outcomes."
+
+    });
+
+  }
+
+  /* PRIORITIZE RECOMMENDATIONS */
+
+  const priorityOrder = {
+
+    Critical: 0,
+
+    High: 1,
+
+    Medium: 2,
+
+    Growth: 3
+
+  };
+
+  return recommendations.sort(
+
+    (a, b) =>
+
+      priorityOrder[a.priority] -
+
+      priorityOrder[b.priority]
+
+  );
+
+}
+
+/* END PERSONALIZED STRATEGIC RECOMMENDATIONS */
+  /* DISPLAY PERSONALIZED RECOMMENDATIONS */
+
+function renderRecommendations(parent) {
+
+  const recommendations = generateRecommendations();
+
+  parent.appendChild(
+    element(
+      "h3",
+      "bb-section-heading",
+      "07. Your Strategic Improvement Plan"
+    )
+  );
+
+  parent.appendChild(
+    element(
+      "p",
+      "bb-intro",
+      "Explore personalized recommendations based on your business decisions and financial performance."
+    )
+  );
+
+  const priorityColors = {
+
+    Critical: "#E6D3D0",
+
+    High: "#E4D8C2",
+
+    Medium: "#D4DEE4",
+
+    Growth: "#D0DDC7"
+
+  };
+
+  const container = element(
+    "div",
+    "bb-recommendations"
+  );
+
+  recommendations.forEach((item, index) => {
+
+    const card = element(
+      "details",
+      "bb-recommendation-card"
+    );
+
+    card.style.background =
+      priorityColors[item.priority];
+
+    card.style.color = "#344537";
+    card.style.borderRadius = "10px";
+    card.style.padding = "20px";
+    card.style.marginBottom = "12px";
+
+    /* COLLAPSIBLE HEADING */
+
+    const summary = element(
+      "summary",
+      "bb-recommendation-summary"
+    );
+
+    summary.style.cursor = "pointer";
+    summary.style.fontWeight = "600";
+    summary.style.lineHeight = "1.6";
+
+    summary.textContent =
+      item.priority.toUpperCase() +
+      " — " +
+      item.title;
+
+    card.appendChild(summary);
+
+    /* DETAILED RECOMMENDATION */
+
+    const content = element(
+      "div",
+      "bb-recommendation-content"
+    );
+
+    content.style.paddingTop = "18px";
+
+    const category = element(
+      "p",
+      "bb-kicker",
+      item.category.toUpperCase()
+    );
+
+    content.appendChild(category);
+
+    const sections = [
+
+      [
+        "What your results reveal",
+        item.issue
+      ],
+
+      [
+        "What you could do differently",
+        item.alternative
+      ],
+
+      [
+        "Your next action",
+        item.action
+      ]
+
+    ];
+
+    sections.forEach(([heading, text]) => {
+
+      const block = element("div", "");
+
+      block.style.borderTop =
+        "1px solid rgba(52, 69, 55, 0.20)";
+
+      block.style.padding = "16px 0";
+
+      const title = element(
+        "h4",
+        "",
+        heading
+      );
+
+      const description = element(
+        "p",
+        "",
+        text
+      );
+
+      description.style.lineHeight = "1.8";
+      description.style.fontSize = "14px";
+
+      block.append(
+        title,
+        description
+      );
+
+      content.appendChild(block);
+
+    });
+
+    card.appendChild(content);
+
+    /* OPEN FIRST RECOMMENDATION */
+
+    card.open = index === 0;
+
+    container.appendChild(card);
+
+  });
+
+  parent.appendChild(container);
+
+}
+
+/* END DISPLAY PERSONALIZED RECOMMENDATIONS */
   function resultDetail(parent, heading, body) {
     const block = element("div", "bb-result-detail");
     block.appendChild(element("h3", "", heading));
