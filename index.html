@@ -2470,6 +2470,187 @@ body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--cream);co
 }
 
 /* END FINANCIAL GROWTH GRAPHS */
+
+/* ==========================================
+   OPINIONS — EDITORIAL PREVIEW CARDS
+   ========================================== */
+
+#p-opinions .opinions-grid {
+  align-items: start;
+  gap: 24px;
+}
+
+#p-opinions .op-card {
+  cursor: pointer;
+  background: #F7F4EE;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#p-opinions .op-img {
+  height: 230px;
+}
+
+#p-opinions .op-body {
+  padding: 22px;
+}
+
+#p-opinions .op-title {
+  font-size: 20px;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+#p-opinions .op-full-ph {
+  display: none;
+}
+
+.op-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #6B6560;
+  margin-bottom: 18px;
+}
+
+.op-read-more {
+  background: none;
+  border: none;
+  color: #4A6741;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ENLARGED OPINION READING WINDOW */
+
+.opinion-reader {
+  position: fixed;
+  inset: 0;
+  width: min(900px, 92vw);
+  max-width: none;
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: #F7F4EE;
+  color: #1C2B3A;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 24px 80px rgba(0,0,0,.25);
+}
+
+.opinion-reader::backdrop {
+  background: rgba(28,43,58,.65);
+  backdrop-filter: blur(5px);
+}
+
+.opinion-reader-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 18px;
+  background: #F7F4EE;
+}
+
+.opinion-reader-close {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #D4E3D0;
+  color: #344537;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.opinion-reader-image {
+  height: 340px;
+  margin: 0 20px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+}
+
+.opinion-reader-body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 28px 56px;
+}
+
+.opinion-reader-date {
+  text-align: center;
+  font-size: 11px;
+  color: #4A6741;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.opinion-reader-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.2;
+  text-align: center;
+  color: #1C2B3A;
+  margin-bottom: 32px;
+}
+
+.opinion-reader-article {
+  font-size: 15px;
+  line-height: 1.95;
+  color: #344537;
+  text-align: left;
+}
+
+.opinion-reader-article p {
+  margin-bottom: 24px;
+}
+
+.opinion-reader-article p:last-child {
+  margin-bottom: 0;
+}
+
+body.opinion-reader-open {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+
+  #p-opinions .op-img {
+    height: 200px;
+  }
+
+  .opinion-reader {
+    width: 95vw;
+    max-height: 94vh;
+  }
+
+  .opinion-reader-image {
+    height: 220px;
+    margin: 0 12px;
+  }
+
+  .opinion-reader-body {
+    padding: 28px 22px 36px;
+  }
+
+  .opinion-reader-article {
+    font-size: 14px;
+  }
+
+}
+
+/* END OPINION READING EXPERIENCE */
+  
 </style>
 </head>
 <body>
@@ -3826,6 +4007,223 @@ window.addEventListener(
   'hashchange',
   restoreCurrentPage
 );
+
+/* ==========================================
+   OPINIONS — INTERACTIVE READING EXPERIENCE
+   ========================================== */
+
+function initializeOpinionReader() {
+
+  const cards = document.querySelectorAll(
+    "#p-opinions .op-card"
+  );
+
+  if (!cards.length) return;
+
+  if (document.getElementById("opinion-reader")) return;
+
+  /* CREATE READING WINDOW */
+
+  const reader = document.createElement("dialog");
+
+  reader.id = "opinion-reader";
+  reader.className = "opinion-reader";
+  reader.setAttribute("aria-labelledby", "opinion-reader-title");
+
+  reader.innerHTML = `
+
+    <div class="opinion-reader-toolbar">
+      <button
+        type="button"
+        class="opinion-reader-close"
+        aria-label="Close article"
+      >×</button>
+    </div>
+
+    <div class="opinion-reader-image"></div>
+
+    <div class="opinion-reader-body">
+
+      <div class="opinion-reader-date"></div>
+
+      <h2
+        id="opinion-reader-title"
+        class="opinion-reader-title"
+      ></h2>
+
+      <div class="opinion-reader-article"></div>
+
+    </div>
+
+  `;
+
+  document.body.appendChild(reader);
+
+  const closeButton = reader.querySelector(
+    ".opinion-reader-close"
+  );
+
+  let activeTrigger = null;
+
+  /* CLOSE READING WINDOW */
+
+  closeButton.addEventListener("click", () => {
+    reader.close();
+  });
+
+  reader.addEventListener("close", () => {
+
+    document.body.classList.remove(
+      "opinion-reader-open"
+    );
+
+    if (activeTrigger) {
+      activeTrigger.focus({
+        preventScroll: true
+      });
+    }
+
+  });
+
+  /* CLOSE WHEN CLICKING OUTSIDE */
+
+  reader.addEventListener("click", event => {
+
+    if (event.target !== reader) return;
+
+    const bounds = reader.getBoundingClientRect();
+
+    if (
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    ) {
+
+      reader.close();
+
+    }
+
+  });
+
+  /* PREPARE EVERY OPINION CARD */
+
+  cards.forEach(card => {
+
+    const article = card.querySelector(".op-full-ph");
+    const title = card.querySelector(".op-title");
+    const date = card.querySelector(".op-date");
+    const image = card.querySelector(".op-img");
+    const body = card.querySelector(".op-body");
+
+    if (!article || !title || !body) return;
+
+    /* CREATE AUTOMATIC ARTICLE PREVIEW */
+
+    const preview = document.createElement("p");
+
+    preview.className = "op-preview";
+
+    preview.textContent = article.textContent
+      .trim()
+      .replace(/\s+/g, " ")
+      .slice(0, 280);
+
+    body.insertBefore(preview, article);
+
+    /* READ OPINION BUTTON */
+
+    const readButton = document.createElement("button");
+
+    readButton.type = "button";
+    readButton.className = "op-read-more";
+    readButton.textContent = "Read opinion →";
+
+    body.insertBefore(readButton, article);
+
+    /* OPEN FULL ARTICLE */
+
+    function openOpinion() {
+
+      if (reader.open) return;
+
+      activeTrigger = readButton;
+
+      reader.querySelector(
+        ".opinion-reader-title"
+      ).textContent = title.textContent;
+
+      reader.querySelector(
+        ".opinion-reader-date"
+      ).textContent = date
+        ? date.textContent
+        : "";
+
+      reader.querySelector(
+        ".opinion-reader-article"
+      ).innerHTML = article.innerHTML;
+
+      const readerImage = reader.querySelector(
+        ".opinion-reader-image"
+      );
+
+      if (image) {
+
+        readerImage.style.display = "";
+
+        readerImage.style.backgroundImage =
+          getComputedStyle(image).backgroundImage;
+
+        readerImage.style.backgroundColor =
+          getComputedStyle(image).backgroundColor;
+
+      } else {
+
+        readerImage.style.display = "none";
+
+      }
+
+      document.body.classList.add(
+        "opinion-reader-open"
+      );
+
+      reader.showModal();
+
+      reader.scrollTop = 0;
+
+    }
+
+    card.addEventListener("click", openOpinion);
+
+    readButton.addEventListener("click", event => {
+
+      event.stopPropagation();
+
+      openOpinion();
+
+    });
+
+  });
+
+}
+
+/* INITIALIZE OPINION READER */
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeOpinionReader
+  );
+
+} else {
+
+  initializeOpinionReader();
+
+}
+
+/* END INTERACTIVE OPINION READER */
+  
 </script> 
 <script src="strategy-quiz.js"></script>
 <script src="strategy-brand.js?v=3"></script>
