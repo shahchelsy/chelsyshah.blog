@@ -4364,7 +4364,8 @@ function renderAnnualResults() {
         : "Your customer satisfaction finished at a vulnerable level. Improving customer experience should become a strategic priority."
 
   );
-
+renderSWOT(panel);
+  
   /* DISCLAIMER */
 
   panel.appendChild(
@@ -4418,6 +4419,425 @@ function renderAnnualResults() {
 }
 
 /* END FINAL ANNUAL BUSINESS REPORT */
+  /* PERSONALIZED SWOT ANALYSIS */
+
+function generateSWOT() {
+
+  const baseline = calculateResults();
+
+  const results = state.quarterResults;
+
+  const strengths = [];
+  const weaknesses = [];
+  const opportunities = [];
+  const threats = [];
+
+  const profit = state.cumulativeProfit;
+
+  const cash = state.cashBalance;
+
+  const satisfaction = state.customerSatisfaction;
+
+  const awareness = state.brandAwareness;
+
+  const totalUnfulfilledDemand = results.reduce(
+    (sum, q) => sum + q.unfulfilledDemand,
+    0
+  );
+
+  const profitableQuarters = results.filter(
+    q => q.netProfit > 0
+  ).length;
+
+  /* STRENGTHS */
+
+  if (profit > 0) {
+
+    strengths.push(
+      `Positive overall profitability of ${money(profit)}, demonstrating the ability to generate earnings under the simulated market conditions.`
+    );
+
+  }
+
+  if (satisfaction >= 80) {
+
+    strengths.push(
+      "Strong customer satisfaction, supporting customer loyalty and potential repeat business."
+    );
+
+  }
+
+  if (awareness >= 60) {
+
+    strengths.push(
+      "Established brand awareness that could support future customer acquisition."
+    );
+
+  }
+
+  if (cash >= 30000) {
+
+    strengths.push(
+      `Available cash reserves of ${money(cash)}, providing financial flexibility for future investments.`
+    );
+
+  }
+
+  if (baseline.budgetAlignment >= 80) {
+
+    strengths.push(
+      "Strong alignment between initial capital allocation and competitive positioning."
+    );
+
+  }
+
+  if (
+    results.length >= 2 &&
+    profitableQuarters === results.length
+  ) {
+
+    strengths.push(
+      "Consistent profitability across all completed business quarters."
+    );
+
+  }
+
+  /* WEAKNESSES */
+
+  if (profit < 0) {
+
+    weaknesses.push(
+      `An overall financial loss of ${money(Math.abs(profit))}, indicating that revenue has not fully covered business expenses.`
+    );
+
+  }
+
+  if (cash < 15000) {
+
+    weaknesses.push(
+      "Limited liquidity, restricting the ability to respond to unexpected expenses and investment opportunities."
+    );
+
+  }
+
+  if (satisfaction < 65) {
+
+    weaknesses.push(
+      "Weak customer satisfaction, potentially undermining retention and repeat purchases."
+    );
+
+  }
+
+  if (awareness < 35) {
+
+    weaknesses.push(
+      "Limited brand visibility and awareness among potential customers."
+    );
+
+  }
+
+  if (totalUnfulfilledDemand > 0) {
+
+    weaknesses.push(
+      `Operating capacity prevented the business from fulfilling ${totalUnfulfilledDemand.toLocaleString()} potential sales across completed quarters.`
+    );
+
+  }
+
+  if (baseline.budgetAlignment < 70) {
+
+    weaknesses.push(
+      "Initial investment priorities were not strongly aligned with the chosen competitive strategy."
+    );
+
+  }
+
+  /* OPPORTUNITIES */
+
+  if (
+    totalUnfulfilledDemand > 0 &&
+    cash > 0
+  ) {
+
+    opportunities.push(
+      "Explore capacity expansion to capture existing unmet customer demand, subject to financial feasibility."
+    );
+
+  }
+
+  if (satisfaction >= 75) {
+
+    opportunities.push(
+      "Develop referral programs, loyalty initiatives and repeat-purchase opportunities."
+    );
+
+  }
+
+  if (awareness < 60) {
+
+    opportunities.push(
+      "Strengthen brand visibility through targeted marketing, partnerships and customer communities."
+    );
+
+  }
+
+  if (baseline.industry.growthRate >= 0.10) {
+
+    opportunities.push(
+      "Explore expansion opportunities within the industry's relatively high modeled growth environment."
+    );
+
+  }
+
+  if (baseline.priceDemand < 0.50) {
+
+    opportunities.push(
+      "Test alternative pricing or differentiated product offerings to improve customer demand."
+    );
+
+  }
+
+  opportunities.push(
+    "Use completed quarterly performance data to refine future investment and resource allocation decisions."
+  );
+
+  /* THREATS */
+
+  if (baseline.industry.volatility >= 0.18) {
+
+    threats.push(
+      "High modeled industry volatility may create unpredictable customer demand and financial performance."
+    );
+
+  }
+
+  if (baseline.audience.priceSensitivity >= 1.20) {
+
+    threats.push(
+      "Price-sensitive customers may switch to more affordable competitors."
+    );
+
+  }
+
+  if (
+    results.some(q =>
+      q.eventId === "competitor" ||
+      q.eventId === "saturation"
+    )
+  ) {
+
+    threats.push(
+      "Increasing competitive pressure could weaken market share and pricing power."
+    );
+
+  }
+
+  if (
+    results.some(q =>
+      q.eventId === "inflation" ||
+      q.eventId === "supplydisruption"
+    )
+  ) {
+
+    threats.push(
+      "Supplier disruptions and rising operating costs could put further pressure on profit margins."
+    );
+
+  }
+
+  if (cash < 15000) {
+
+    threats.push(
+      "Future market disruptions could create additional financing requirements."
+    );
+
+  }
+
+  /* FALLBACK ANALYSIS */
+
+  if (!strengths.length) {
+
+    strengths.push(
+      "The business has an established strategic direction that can be refined using its simulation results."
+    );
+
+  }
+
+  if (!weaknesses.length) {
+
+    weaknesses.push(
+      "No major weakness was triggered by the current assessment thresholds. Continued performance monitoring remains important."
+    );
+
+  }
+
+  if (!threats.length) {
+
+    threats.push(
+      "Future changes in competition, customer preferences and operating expenses remain potential external risks."
+    );
+
+  }
+
+  return {
+
+    strengths,
+    weaknesses,
+    opportunities,
+    threats
+
+  };
+
+}
+
+/* END PERSONALIZED SWOT ANALYSIS */
+  /* DISPLAY PERSONALIZED SWOT MATRIX */
+
+function renderSWOT(parent) {
+
+  const swot = generateSWOT();
+
+  parent.appendChild(
+    element(
+      "h3",
+      "bb-section-heading",
+      "06. Your Business SWOT Analysis"
+    )
+  );
+
+  parent.appendChild(
+    element(
+      "p",
+      "bb-intro",
+      "A personalized evaluation of your internal strengths and weaknesses, alongside external opportunities and threats."
+    )
+  );
+
+  const matrix = element(
+    "div",
+    "bb-swot-grid"
+  );
+
+  const sections = [
+
+    {
+      letter: "S",
+      title: "Strengths",
+      subtitle: "Internal Advantages",
+      color: "#D0DDC7",
+      items: swot.strengths
+    },
+
+    {
+      letter: "W",
+      title: "Weaknesses",
+      subtitle: "Internal Limitations",
+      color: "#E6D3D0",
+      items: swot.weaknesses
+    },
+
+    {
+      letter: "O",
+      title: "Opportunities",
+      subtitle: "External Growth Potential",
+      color: "#D4DEE4",
+      items: swot.opportunities
+    },
+
+    {
+      letter: "T",
+      title: "Threats",
+      subtitle: "External Business Risks",
+      color: "#E4D8C2",
+      items: swot.threats
+    }
+
+  ];
+
+  sections.forEach(section => {
+
+    const card = element(
+      "div",
+      "bb-swot-card"
+    );
+
+    card.style.background = section.color;
+    card.style.color = "#344537";
+    card.style.padding = "24px";
+    card.style.borderRadius = "10px";
+    card.style.minWidth = "0";
+    card.style.overflowWrap = "anywhere";
+
+    const letter = element(
+      "div",
+      "bb-swot-letter",
+      section.letter
+    );
+
+    letter.style.fontSize = "48px";
+    letter.style.fontFamily = "Georgia, serif";
+    letter.style.fontWeight = "600";
+
+    const title = element(
+      "h3",
+      "",
+      section.title
+    );
+
+    const subtitle = element(
+      "p",
+      "",
+      section.subtitle
+    );
+
+    subtitle.style.fontSize = "12px";
+    subtitle.style.opacity = "0.8";
+
+    const list = element("ul", "");
+
+    list.style.paddingLeft = "18px";
+    list.style.marginTop = "18px";
+
+    section.items.forEach(item => {
+
+      const point = element(
+        "li",
+        "",
+        item
+      );
+
+      point.style.marginBottom = "14px";
+      point.style.lineHeight = "1.7";
+      point.style.fontSize = "13px";
+
+      list.appendChild(point);
+
+    });
+
+    card.append(
+      letter,
+      title,
+      subtitle,
+      list
+    );
+
+    matrix.appendChild(card);
+
+  });
+
+  matrix.style.display = "grid";
+
+  matrix.style.gridTemplateColumns =
+    "repeat(auto-fit, minmax(min(100%, 280px), 1fr))";
+
+  matrix.style.gap = "16px";
+  matrix.style.margin = "24px 0";
+
+  parent.appendChild(matrix);
+
+}
+
+/* END DISPLAY SWOT MATRIX */
   function resultDetail(parent, heading, body) {
     const block = element("div", "bb-result-detail");
     block.appendChild(element("h3", "", heading));
