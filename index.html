@@ -2086,7 +2086,146 @@ body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--cream);co
 }
 
 /* END EMAIL REGISTRATION */
-  
+
+  /* ==========================================
+   BUILD YOUR BRAND — PREMIUM CARD LAYOUT
+   ========================================== */
+
+#p-games .bb-panel {
+  width: 100%;
+  max-width: 1100px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  background: #EAE7DC;
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: 12px;
+}
+
+/* TWO-COLUMN SELECTION GRID */
+
+#p-games .bb-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 28px;
+}
+
+/* COMPACT SELECTION CARDS */
+
+#p-games .bb-choice {
+  width: 100%;
+  min-width: 0;
+  min-height: 95px;
+  height: auto;
+  padding: 18px;
+  background: #DCE4D4;
+  border: 1px solid #AAB89F;
+  border-radius: 8px;
+  text-align: left;
+  box-sizing: border-box;
+  transition: background 0.2s ease,
+              border-color 0.2s ease;
+}
+
+#p-games .bb-choice-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #344537;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+#p-games .bb-choice-desc {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #52604A;
+}
+
+/* HOVER EFFECT */
+
+#p-games .bb-choice:not(:disabled):hover {
+  background: #CBD7C2;
+  border-color: #718969;
+}
+
+/* SELECTED CARD */
+
+#p-games .bb-choice.selected {
+  background: #46563E;
+  border-color: #344537;
+}
+
+#p-games .bb-choice.selected .bb-choice-title {
+  color: #FFFFFF;
+}
+
+#p-games .bb-choice.selected .bb-choice-desc {
+  color: #DCE4D4;
+}
+
+#p-games .bb-choice:focus-visible {
+  outline: 2px solid #80545D;
+  outline-offset: 3px;
+}
+
+/* SECTION HEADINGS */
+
+#p-games .bb-section-heading {
+  color: #344537;
+  font-size: 20px;
+  margin: 30px 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #BFCAB6;
+}
+
+/* BRAND NAME INPUT */
+
+#p-games .bb-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #DCE4D4;
+  border: 1px solid #AAB89F;
+  border-radius: 6px;
+  padding: 15px;
+  color: #344537;
+  font-size: 15px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  #p-games .bb-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #p-games .bb-choice {
+    padding: 12px;
+    min-height: 90px;
+  }
+
+  #p-games .bb-choice-title {
+    font-size: 13px;
+  }
+
+  #p-games .bb-choice-desc {
+    font-size: 11px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  #p-games .bb-choices {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* END PREMIUM CARD LAYOUT */
 </style>
 </head>
 <body>
