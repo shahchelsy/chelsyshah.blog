@@ -2226,6 +2226,99 @@ body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--cream);co
 }
 
 /* END PREMIUM CARD LAYOUT */
+  /* ==========================================
+   BUILD YOUR BRAND — FINANCIAL DASHBOARD
+   ========================================== */
+
+#p-games .bb-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+
+#p-games .bb-metric {
+  background: #DCE4D4;
+  border: 1px solid #AAB89F;
+  border-radius: 8px;
+  padding: 20px 16px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#p-games .bb-metric span {
+  display: block;
+  color: #52604A;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+#p-games .bb-metric strong {
+  display: block;
+  color: #344537;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(18px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* FINAL REPORT — KEY PERFORMANCE METRICS */
+
+#p-games .bb-annual-result > .bb-metrics:first-of-type
+.bb-metric:nth-child(-n+4) {
+  background: #344537;
+  border-color: #344537;
+}
+
+#p-games .bb-annual-result > .bb-metrics:first-of-type
+.bb-metric:nth-child(-n+4) span {
+  color: #CBD7C2;
+}
+
+#p-games .bb-annual-result > .bb-metrics:first-of-type
+.bb-metric:nth-child(-n+4) strong {
+  color: #F7F4EE;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+  #p-games .bb-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  #p-games .bb-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #p-games .bb-metric {
+    padding: 15px 12px;
+  }
+
+  #p-games .bb-metric span {
+    font-size: 9px;
+  }
+
+  #p-games .bb-metric strong {
+    font-size: 20px;
+  }
+
+}
+
+/* END FINANCIAL DASHBOARD */
 </style>
 </head>
 <body>
