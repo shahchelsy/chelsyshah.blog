@@ -2408,6 +2408,68 @@ body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--cream);co
 }
 
 /* END COLLAPSIBLE ANALYSIS */
+  /* ==========================================
+   BUILD YOUR BRAND — FINANCIAL GROWTH GRAPHS
+   ========================================== */
+
+#p-games .bb-growth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 32px;
+}
+
+#p-games .bb-growth-chart {
+  background: #DCE4D4;
+  border: 1px solid #AAB89F;
+  border-radius: 10px;
+  padding: 20px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#p-games .bb-growth-chart h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  color: #344537;
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+#p-games .bb-growth-chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#p-games .bb-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+
+  #p-games .bb-growth-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  #p-games .bb-growth-chart {
+    padding: 15px;
+  }
+
+  #p-games .bb-growth-chart h3 {
+    font-size: 16px;
+  }
+
+}
+
+/* END FINANCIAL GROWTH GRAPHS */
 </style>
 </head>
 <body>
