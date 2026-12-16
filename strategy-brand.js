@@ -5823,11 +5823,35 @@ function renderFounderDashboard() {
 
 /* END RETURNING FOUNDER DASHBOARD */
   function resultDetail(parent, heading, body) {
-    const block = element("div", "bb-result-detail");
-    block.appendChild(element("h3", "", heading));
-    block.appendChild(element("p", "", body));
-    parent.appendChild(block);
-  }
+
+  const block = element(
+    "details",
+    "bb-result-detail bb-analysis-card"
+  );
+
+  const summary = element(
+    "summary",
+    "bb-analysis-summary",
+    heading
+  );
+
+  const content = element(
+    "div",
+    "bb-analysis-content"
+  );
+
+  content.appendChild(
+    element("p", "", body)
+  );
+
+  block.append(
+    summary,
+    content
+  );
+
+  parent.appendChild(block);
+
+}
 
   function renderResults() {
     playArea.replaceChildren();
