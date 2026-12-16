@@ -2319,6 +2319,95 @@ body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--cream);co
 }
 
 /* END FINANCIAL DASHBOARD */
+  /* ==========================================
+   BUILD YOUR BRAND — COLLAPSIBLE ANALYSIS
+   ========================================== */
+
+#p-games .bb-analysis-card {
+  background: #DCE4D4;
+  border: 1px solid #AAB89F;
+  border-radius: 8px;
+  padding: 0;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+#p-games .bb-analysis-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 20px;
+  color: #344537;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+#p-games .bb-analysis-summary::-webkit-details-marker {
+  display: none;
+}
+
+#p-games .bb-analysis-summary::after {
+  content: "+";
+  font-size: 22px;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+#p-games .bb-analysis-card[open]
+.bb-analysis-summary {
+  background: #46563E;
+  color: #F7F4EE;
+}
+
+#p-games .bb-analysis-card[open]
+.bb-analysis-summary::after {
+  content: "−";
+}
+
+#p-games .bb-analysis-summary:focus-visible {
+  outline: 2px solid #80545D;
+  outline-offset: -3px;
+}
+
+#p-games .bb-analysis-content {
+  background: #E5EADD;
+  padding: 20px;
+  color: #344537;
+}
+
+#p-games .bb-analysis-content p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+#p-games .bb-result-detail:not(.bb-analysis-card) {
+  border-radius: 8px;
+  margin: 16px 0;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+
+  #p-games .bb-analysis-summary {
+    padding: 15px;
+    font-size: 13px;
+  }
+
+  #p-games .bb-analysis-content {
+    padding: 15px;
+  }
+
+  #p-games .bb-analysis-content p {
+    font-size: 13px;
+  }
+
+}
+
+/* END COLLAPSIBLE ANALYSIS */
 </style>
 </head>
 <body>
