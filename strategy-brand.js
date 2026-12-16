@@ -4738,8 +4738,8 @@ function renderSWOT(parent) {
 
   matrix.style.display = "grid";
 
-  matrix.style.gridTemplateColumns =
-    "repeat(auto-fit, minmax(min(100%, 280px), 1fr))";
+matrix.style.gridTemplateColumns =
+  "repeat(2, minmax(0, 1fr))";
 
   matrix.style.gap = "16px";
   matrix.style.margin = "24px 0";
