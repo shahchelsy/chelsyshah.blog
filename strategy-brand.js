@@ -739,7 +739,9 @@ const quarterlyDecisions = [
   customerSatisfaction: 70,
   marketEvents: [],
   simulationStarted: false,
-  simulationCompleted: false
+  simulationCompleted: false,
+savedAttempt: null
+    
 };
   const money = amount =>
     new Intl.NumberFormat("en-US", {
@@ -794,16 +796,21 @@ function reset() {
   state.marketEvents = [];
   state.simulationStarted = false;
   state.simulationCompleted = false;
+  state.savedAttempt = null;
 
 }
   
   function openGame() {
-    reset();
-    chooser.style.display = "none";
-    playArea.hidden = false;
-    render();
-  }
 
+  reset();
+
+  chooser.style.display = "none";
+
+  playArea.hidden = false;
+
+  renderFounderDashboard();
+
+}
   function allGames() {
     playArea.hidden = true;
     playArea.replaceChildren();
@@ -3863,6 +3870,7 @@ function renderQuarterResults(result) {
   /* FINAL ANNUAL BUSINESS PERFORMANCE REPORT */
 
 function renderAnnualResults() {
+  saveBrandAttempt();
 
   playArea.replaceChildren();
 
@@ -5361,6 +5369,459 @@ function renderRecommendations(parent) {
 }
 
 /* END DISPLAY PERSONALIZED RECOMMENDATIONS */
+  /* BUSINESS SIMULATION HISTORY */
+
+const brandHistoryKey = "strategyLab.brandHistory.v1";
+
+function getBrandHistory() {
+
+  try {
+
+    const saved = JSON.parse(
+      localStorage.getItem(brandHistoryKey) || "[]"
+    );
+
+    return Array.isArray(saved) ? saved : [];
+
+  } catch {
+
+    return [];
+
+  }
+
+}
+
+function saveBrandAttempt() {
+
+  if (!state.simulationCompleted) return null;
+
+  if (state.savedAttempt) {
+    return state.savedAttempt;
+  }
+
+  const history = getBrandHistory();
+
+  const baseline = calculateResults();
+
+  const attempt = {
+
+    id: typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : Date.now().toString(36) +
+        Math.random().toString(36).slice(2),
+
+    attemptNumber: history.length + 1,
+
+    completedAt: new Date().toISOString(),
+
+    brandName: state.name.trim(),
+
+    industry: industries.find(
+      i => i[0] === state.industry
+    )[1],
+
+    audience: baseline.audience.title,
+
+    businessModel: baseline.model.title,
+
+    market: baseline.market.title,
+
+    strategy: strategies.find(
+      s => s.id === state.strategy
+    ).title,
+
+    initialCapital: 100000,
+
+    capitalInvested: baseline.totalInvestment,
+
+    budgetAllocation: {...state.customBudget},
+
+    sellingPrice: state.sellingPrice,
+
+    revenue: state.cumulativeRevenue,
+
+    expenses: state.cumulativeExpenses,
+
+    profit: state.cumulativeProfit,
+
+    roi: state.cumulativeProfit / 100000 * 100,
+
+    endingCash: state.cashBalance,
+
+    completedQuarters: state.quarterResults.length,
+
+    strategyScore: baseline.score,
+
+    brandAwareness: state.brandAwareness,
+
+    customerSatisfaction: state.customerSatisfaction,
+
+    activeCustomers: state.activeCustomers,
+
+    quarterResults: state.quarterResults.map(
+      q => ({...q})
+    ),
+
+    swot: generateSWOT(),
+
+    recommendations: generateRecommendations()
+
+  };
+
+  history.push(attempt);
+
+  try {
+
+    localStorage.setItem(
+      brandHistoryKey,
+      JSON.stringify(history)
+    );
+
+    state.savedAttempt = attempt;
+
+    return attempt;
+
+  } catch {
+
+    console.warn(
+      "Business history could not be saved."
+    );
+
+    return null;
+
+  }
+
+}
+
+/* END BUSINESS SIMULATION HISTORY */
+  /* RETURNING FOUNDER DASHBOARD */
+
+function renderFounderDashboard() {
+
+  playArea.replaceChildren();
+
+  const history = getBrandHistory();
+
+  const panel = element(
+    "section",
+    "bb-panel bb-founder-dashboard"
+  );
+
+  panel.append(
+
+    element(
+      "div",
+      "bb-kicker",
+      "THE STRATEGY LAB / YOUR FOUNDER'S JOURNEY"
+    ),
+
+    element(
+      "h2",
+      "bb-title",
+      history.length > 0
+        ? "Welcome back, founder."
+        : "Your entrepreneurial journey starts here."
+    ),
+
+    element(
+      "p",
+      "bb-intro",
+      "Build businesses, experiment with different strategies and discover how your decisions influence financial performance."
+    )
+
+  );
+
+  /* RETURNING PLAYER STATISTICS */
+
+  if (history.length > 0) {
+
+    const bestROI = Math.max(
+      ...history.map(item => item.roi)
+    );
+
+    const highestProfit = Math.max(
+      ...history.map(item => item.profit)
+    );
+
+    const averageScore = Math.round(
+
+      history.reduce(
+        (sum, item) => sum + item.strategyScore,
+        0
+      ) / history.length
+
+    );
+
+    const profitableBusinesses = history.filter(
+      item => item.profit > 0
+    ).length;
+
+    const metrics = element(
+      "div",
+      "bb-metrics"
+    );
+
+    const values = [
+
+      ["Recorded Attempts",
+        history.length.toString()],
+
+      ["Best ROI",
+        `${bestROI.toFixed(1)}%`],
+
+      ["Highest Net Profit / Loss",
+        money(highestProfit)],
+
+      ["Average Strategy Score",
+        `${averageScore}/100`],
+
+      ["Profitable Businesses",
+        `${profitableBusinesses}/${history.length}`],
+
+      ["Completed Financial Years",
+        history.filter(
+          item => item.completedQuarters === 4
+        ).length.toString()]
+
+    ];
+
+    values.forEach(([label, value]) => {
+
+      const card = element(
+        "div",
+        "bb-metric"
+      );
+
+      card.append(
+
+        element("span", "", label),
+
+        element("strong", "", value)
+
+      );
+
+      metrics.appendChild(card);
+
+    });
+
+    panel.appendChild(metrics);
+
+    /* PREVIOUS BUSINESS ATTEMPTS */
+
+    panel.appendChild(
+
+      element(
+        "h3",
+        "bb-section-heading",
+        "Your Previous Businesses"
+      )
+
+    );
+
+    history.slice().reverse().forEach(attempt => {
+
+      const card = element(
+        "details",
+        "bb-result-detail bb-history-card"
+      );
+
+      card.style.background = "#DCE4D4";
+
+      const summary = element(
+        "summary",
+        "",
+        `Attempt ${attempt.attemptNumber} — ${attempt.brandName}`
+      );
+
+      summary.style.cursor = "pointer";
+      summary.style.fontWeight = "600";
+      summary.style.padding = "10px 0";
+
+      const content = element("div", "");
+
+      content.append(
+
+        element(
+          "p",
+          "bb-kicker",
+          new Date(
+            attempt.completedAt
+          ).toLocaleString()
+        ),
+
+        element(
+          "p",
+          "",
+          attempt.industry
+        ),
+
+        element(
+          "p",
+          "",
+          "Business Model: " + attempt.businessModel
+        ),
+
+        element(
+          "p",
+          "",
+          "Competitive Strategy: " + attempt.strategy
+        ),
+
+        element(
+          "p",
+          "",
+          `Completed Quarters: ${attempt.completedQuarters}/4`
+        )
+
+      );
+
+      const attemptMetrics = element(
+        "div",
+        "bb-metrics"
+      );
+
+      const attemptValues = [
+
+        ["Revenue", money(attempt.revenue)],
+
+        ["Net Profit / Loss", money(attempt.profit)],
+
+        ["ROI", `${attempt.roi.toFixed(1)}%`],
+
+        ["Ending Cash", money(attempt.endingCash)],
+
+        ["Strategy Score", `${attempt.strategyScore}/100`],
+
+        ["Customer Satisfaction",
+          `${attempt.customerSatisfaction}/100`]
+
+      ];
+
+      attemptValues.forEach(([label, value]) => {
+
+        const metric = element(
+          "div",
+          "bb-metric"
+        );
+
+        metric.append(
+
+          element("span", "", label),
+
+          element("strong", "", value)
+
+        );
+
+        attemptMetrics.appendChild(metric);
+
+      });
+
+      content.appendChild(attemptMetrics);
+
+      card.append(
+        summary,
+        content
+      );
+
+      panel.appendChild(card);
+
+    });
+
+  }
+
+  /* GAME INFORMATION */
+
+  const info = element(
+    "div",
+    "bb-result-detail"
+  );
+
+  info.style.background = "#DDD2BF";
+
+  info.append(
+
+    element(
+      "h3",
+      "",
+      "Your Next Business Challenge"
+    ),
+
+    element(
+      "p",
+      "",
+      "Starting capital: $100,000"
+    ),
+
+    element(
+      "p",
+      "",
+      "Simulation period: Four financial quarters, unless financial distress ends the simulation early."
+    ),
+
+    element(
+      "p",
+      "",
+      "Randomized market events, interactive pricing, capital allocation and personalized strategic analysis."
+    )
+
+  );
+
+  panel.appendChild(info);
+
+  /* NAVIGATION */
+
+  const actions = element(
+    "div",
+    "bb-actions"
+  );
+
+  actions.appendChild(
+
+    button(
+
+      history.length > 0
+        ? "Build another business →"
+        : "Launch my first business →",
+
+      () => {
+
+        reset();
+
+        render();
+
+      }
+
+    )
+
+  );
+
+  actions.appendChild(
+
+    button(
+      "All games ←",
+      allGames,
+      true
+    )
+
+  );
+
+  panel.appendChild(actions);
+
+  panel.appendChild(
+
+    element(
+      "p",
+      "bb-disclaimer",
+      "Your business history is stored locally on this browser."
+    )
+
+  );
+
+  playArea.appendChild(panel);
+
+}
+
+/* END RETURNING FOUNDER DASHBOARD */
   function resultDetail(parent, heading, body) {
     const block = element("div", "bb-result-detail");
     block.appendChild(element("h3", "", heading));
