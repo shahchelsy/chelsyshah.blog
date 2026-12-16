@@ -3631,28 +3631,80 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYXoRWELHndY2G-wbG7
   const data = new URLSearchParams({type: type, name: name,submission: submission,source: source});
   await fetch(SCRIPT_URL, {method: 'POST',mode: 'no-cors',body: data});
 }  
-function go(id){
-  const target = document.getElementById('p-' + id);
-  if (!target) {
-    alert('Trying to open: p-' + id);
-    return;
+function go(id, updateURL = true) {
+
+  const validPages = [
+    'home',
+    'about',
+    'research',
+    'work',
+    'opinions',
+    'aesthetics',
+    'games',
+    'interact'
+  ];
+
+  if (!validPages.includes(id)) {
+    id = 'home';
   }
-  document.querySelectorAll('.pg').forEach(function(page){
+
+  const target = document.getElementById('p-' + id);
+
+  if (!target) return;
+
+  document.querySelectorAll('.pg').forEach(page => {
+
     page.classList.remove('on');
     page.style.display = 'none';
+
   });
+
   target.classList.add('on');
   target.style.display = 'block';
-  document.querySelectorAll('.nl').forEach(function(btn){
+
+  document.querySelectorAll('.nl').forEach(btn => {
+
     btn.classList.remove('on');
+
   });
+
   const activeNav = document.getElementById('n-' + id);
+
   if (activeNav) {
     activeNav.classList.add('on');
   }
-  window.scrollTo(0, 0);
-}
 
+  /* UPDATE PAGE URL */
+
+  if (updateURL) {
+
+    const newHash = '#' + id;
+
+    if (window.location.hash !== newHash) {
+
+      history.pushState(
+        { page: id },
+        '',
+        newHash
+      );
+
+    }
+
+  }
+
+  /* UPDATE BROWSER TAB TITLE */
+
+  const pageTitle =
+    id.charAt(0).toUpperCase() + id.slice(1);
+
+  document.title =
+    id === 'home'
+      ? 'Chelsy Shah'
+      : pageTitle + ' | Chelsy Shah';
+
+  window.scrollTo(0, 0);
+
+}
 async function vt(el, aId) {
   const poll = document.getElementById(aId);
 
@@ -3749,7 +3801,31 @@ function fa(cat,btn){
   document.querySelectorAll('#aesf .btn').forEach(b=>{b.className='btn btn-outline'});
   btn.className='btn btn-navy';
 }
-go('home');
+/* RESTORE CURRENT PAGE ON REFRESH */
+
+function restoreCurrentPage() {
+
+  const page = window.location.hash
+    .substring(1)
+    .toLowerCase() || 'home';
+
+  go(page, false);
+
+}
+
+restoreCurrentPage();
+
+/* SUPPORT BROWSER BACK AND FORWARD */
+
+window.addEventListener(
+  'popstate',
+  restoreCurrentPage
+);
+
+window.addEventListener(
+  'hashchange',
+  restoreCurrentPage
+);
 </script> 
 <script src="strategy-quiz.js"></script>
 <script src="strategy-brand.js?v=3"></script>
