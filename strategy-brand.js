@@ -4081,8 +4081,8 @@ function renderAnnualResults() {
 
   /* 02. BUSINESS GROWTH AND FINANCIAL TRENDS */
 
-renderGrowthCharts(panel);
-
+// renderGrowthCharts(panel);
+  
   /* 03. CUSTOMER AND BRAND PERFORMANCE */
 
   metricGroup(
