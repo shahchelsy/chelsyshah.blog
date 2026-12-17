@@ -2842,9 +2842,9 @@ body.opinion-reader-open {
 /* PRESERVE EXISTING PHOTO COLLAGE */
 
 #p-home .cover-right {
-  background: var(--sage-mist) !important;
+  background: var(--aqua-light) !important;
 }
-
+  
 /* MOBILE TYPOGRAPHY */
 
 @media (max-width:700px) {
@@ -2854,7 +2854,26 @@ body.opinion-reader-open {
   }
 
 }
+/* HANDWRITTEN PHOTO COLLAGE CAPTION */
 
+#p-home .cover-right::after {
+  content: "a little glimpse of my life ♡";
+  grid-column: 1 / -1;
+  display: block;
+  text-align: center;
+  font-family: var(--font-handwritten);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--burgundy);
+  padding: 8px 0 4px;
+  line-height: 1.2;
+}
+
+@media (max-width:700px) {
+  #p-home .cover-right::after {
+    font-size: 26px;
+  }
+}
 /* END BURGUNDY & AQUA EDITORIAL */
 /* END HOME EDITORIAL COVER */
   
