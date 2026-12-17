@@ -2878,32 +2878,21 @@ body.opinion-reader-open {
 
 .home-sticky-note {
   position: absolute;
-  top: 12%;
-  right: 8%;
-  width: clamp(130px, 14vw, 210px);
+  top: 23%;
+  right: 3%;
+  width: clamp(130px, 11vw, 180px);
   aspect-ratio: 1 / 1;
   background-image: url('stickynote1.png');
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
-  transform: rotate(-5deg);
+  transform: rotate(0deg);
   z-index: 2;
   animation: scrapbookEntrance 1.2s ease both;
   filter: drop-shadow(3px 6px 5px rgba(0,0,0,.15));
 }
 
-.home-sticky-text {
-  position: absolute;
-  top: 28%;
-  left: 17%;
-  width: 68%;
-  font-family: var(--font-handwritten);
-  font-size: clamp(15px, 1.5vw, 23px);
-  font-weight: 600;
-  color: var(--burgundy);
-  text-align: center;
-  line-height: 1.2;
-}
+
 
 @keyframes scrapbookEntrance {
   0% {
@@ -2918,7 +2907,7 @@ body.opinion-reader-open {
 
   100% {
     opacity: 1;
-    transform: translateY(0) rotate(-5deg) scale(1);
+    transform: translateY(0) rotate(0deg) scale(1);
   }
 }
 
@@ -2932,11 +2921,6 @@ body.opinion-reader-open {
     width: 150px;
     margin: 10px 0 20px;
   }
-
-  .home-sticky-text {
-    font-size: 17px;
-  }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2983,6 +2967,8 @@ body.opinion-reader-open {
   <!-- 1 · COVER -->
   <div class="cover">
     <div class="cover-left">
+      <div class="home-sticky-note">
+</div>
       <span class="cover-eyebrow">Digital Magazine &nbsp;·&nbsp; Est. 2026</span>
       <h1 class="cover-name">Chelsy<br><em>Shah</em></h1>
       <p class="cover-intro">Business Analytics with Information Technology &amp; Finance major at Rutgers, exploring the intersection of <strong>fashion, data, consumer behavior, and strategy.</strong></p><p>Finding stories where others see information</p>
