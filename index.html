@@ -2676,6 +2676,188 @@ body.opinion-reader-open {
 
 /* END OPINION READING EXPERIENCE */
   
+/* ==========================================
+   HOME — THE EDITORIAL COVER
+   ========================================== */
+
+#p-home .cover {
+  background: var(--aqua);
+  border-bottom: 1px solid var(--burgundy);
+}
+
+#p-home .cover-left {
+  background: var(--aqua);
+  padding: clamp(30px, 5vw, 72px);
+  position: relative;
+}
+
+#p-home .cover-right {
+  background: var(--burgundy);
+}
+
+#p-home .cover-eyebrow {
+  font-family: var(--font-statement);
+  color: var(--burgundy);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+
+#p-home .cover-name {
+  font-family: var(--font-editorial);
+  color: var(--burgundy);
+  font-size: clamp(48px, 6.5vw, 94px);
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+
+#p-home .cover-name em {
+  color: var(--burgundy);
+  font-weight: 400;
+  font-style: italic;
+}
+
+#p-home .cover-intro {
+  color: var(--burgundy-dark);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+#p-home .cover-tags .label {
+  background: var(--editorial-ivory);
+  color: var(--burgundy);
+  border: 1px solid rgba(89,27,50,.15);
+}
+
+#p-home .cover-btns .btn-navy,
+#p-home .cover-btns .btn-sage {
+  background: var(--burgundy);
+  color: var(--editorial-ivory);
+}
+
+#p-home .cover-btns .btn-outline {
+  color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+#p-home .cover-btns .btn-outline:hover {
+  background: var(--burgundy);
+  color: var(--editorial-ivory);
+}
+
+#p-home .cover-deco,
+#p-home .cover-deco2 {
+  background: var(--pink);
+}
+
+@media (max-width: 700px) {
+
+  #p-home .cover-left {
+    padding: 44px 24px;
+  }
+
+  #p-home .cover-name {
+    font-size: clamp(42px, 10vw, 65px);
+  }
+
+}
+/* ==========================================
+   HOME — BURGUNDY & AQUA EDITORIAL
+   ========================================== */
+
+#p-home .cover-left {
+  background: var(--burgundy) !important;
+  color: var(--aqua);
+}
+
+/* NAME — REMOVE WHITE BACKGROUND */
+
+#p-home .cover-name,
+#p-home .cover-name em,
+#p-home .cover-name span {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--aqua) !important;
+  box-shadow: none !important;
+}
+
+#p-home .cover-name {
+  font-family: var(--font-editorial);
+  font-size: clamp(48px, 6.5vw, 94px);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+#p-home .cover-name em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* DIGITAL MAGAZINE HEADING */
+
+#p-home .cover-eyebrow {
+  font-family: var(--font-statement);
+  color: var(--aqua) !important;
+  letter-spacing: .22em;
+  font-weight: 500;
+}
+
+/* INTRODUCTION */
+
+#p-home .cover-intro {
+  color: var(--aqua-light) !important;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* INTEREST TAGS */
+
+#p-home .cover-tags .label {
+  background: transparent;
+  color: var(--aqua);
+  border: 1px solid rgba(157,229,223,.45);
+}
+
+/* BUTTONS */
+
+#p-home .cover-btns .btn-navy,
+#p-home .cover-btns .btn-sage {
+  background: var(--aqua);
+  color: var(--burgundy);
+  border: 1px solid var(--aqua);
+}
+
+#p-home .cover-btns .btn-outline {
+  background: transparent;
+  color: var(--aqua);
+  border-color: var(--aqua);
+}
+
+#p-home .cover-btns .btn:hover {
+  background: var(--pink);
+  color: var(--burgundy);
+  border-color: var(--pink);
+}
+
+/* PRESERVE EXISTING PHOTO COLLAGE */
+
+#p-home .cover-right {
+  background: var(--sage-mist) !important;
+}
+
+/* MOBILE TYPOGRAPHY */
+
+@media (max-width:700px) {
+
+  #p-home .cover-name {
+    font-size: clamp(44px,10vw,65px);
+  }
+
+}
+
+/* END BURGUNDY & AQUA EDITORIAL */
+/* END HOME EDITORIAL COVER */
+  
 </style>
 </head>
 <body>
