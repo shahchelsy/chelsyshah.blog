@@ -6580,6 +6580,109 @@ body.opinion-reader-open {
 
 
 /* END REFINED EDITORIAL COLOR SYSTEM */
+  /* ABOUT — COMPACT SKILLS & CERTIFICATIONS */
+
+#p-about .about-skills {
+  background: #D4E3D0;
+  padding: 28px clamp(20px, 4vw, 55px);
+}
+
+/* Single shared container */
+
+#p-about .about-skills-box {
+  background: #FFF8F1;
+  border: 1px solid rgba(89,27,50,.15);
+  border-radius: 14px;
+  padding: 26px 30px;
+}
+
+/* Main heading */
+
+#p-about .about-skills-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--burgundy);
+  margin: 0 0 18px;
+}
+
+/* Compact tag layout */
+
+#p-about .about-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Skill and certification tags */
+
+#p-about .about-skills-list span {
+  background: #D4E3D0;
+  color: var(--burgundy);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 7px 13px;
+  border-radius: 20px;
+  transition: background .2s ease, color .2s ease;
+}
+
+/* Subtle interactive hover */
+
+#p-about .about-skills-list span:hover {
+  background: var(--burgundy);
+  color: var(--aqua);
+}
+
+/* Certifications subsection */
+
+#p-about .about-certifications {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(89,27,50,.18);
+}
+
+#p-about .about-certifications h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 500;
+  color: var(--burgundy);
+  margin: 0 0 14px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width:760px) {
+
+  #p-about .about-skills {
+    padding: 20px;
+  }
+
+  #p-about .about-skills-box {
+    padding: 20px;
+  }
+
+  #p-about .about-skills-box h2 {
+    font-size: 24px;
+  }
+
+  #p-about .about-certifications h3 {
+    font-size: 20px;
+  }
+
+  #p-about .about-skills-list {
+    gap: 6px;
+  }
+
+  #p-about .about-skills-list span {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+}
+
+/* END COMPACT SKILLS & CERTIFICATIONS */
   
 </style>
 </head>
@@ -7483,360 +7586,69 @@ body.opinion-reader-open {
   </section>
 
 
-  <!-- 05 — EDUCATION AND SKILLS -->
+<section class="about-skills">
 
-  <section class="about-toolkit">
+  <div class="about-skills-box">
 
-    <div class="about-kicker">
-      THE PROFESSIONAL SIDE OF ME
-    </div>
+    <h2>Skills &amp; Expertise</h2>
 
-    <h2 class="about-editorial-heading">
-      My little toolkit.
-    </h2>
-
-    <p class="about-section-intro">
-      The knowledge, tools and skills that help me
-      turn curiosity into something tangible.
-    </p>
-
-  <div class="about-toolkit-grid">
-
-  <!-- EDUCATION -->
-
-  <article class="about-education-card">
-
-    <div class="about-card-number">
-      01 / EDUCATION
-    </div>
-
-    <h3>Where I'm learning.</h3>
-
-    <h4>Rutgers, State University of New Jersey</h4>
-
-    <p>
-      Business Analytics and Information Technology
-      &amp; Finance
-    </p>
-
-    <div class="about-education-stats">
-
-      <div>
-        <strong>3.7</strong>
-        <span>GPA</span>
-      </div>
-
-      <div>
-        <strong>2027</strong>
-        <span>GRADUATION</span>
-      </div>
-
-    </div>
-
-    <div class="about-card-note">
-      Expected graduation: May 2027
-    </div>
-
-  </article>
-
-
-  <!-- DATA & ANALYTICS -->
-
-  <article class="about-skills-card">
-
-    <div class="about-card-number">
-      02 / DATA &amp; ANALYTICS
-    </div>
-
-    <h3>My analytical side.</h3>
-
-    <p>
-      From raw datasets to meaningful insights, these
-      are the tools and analytical methods I use to
-      uncover patterns, understand relationships and
-      support better business decisions.
-    </p>
-
-    <div class="about-skill-tags">
+    <div class="about-skills-list">
 
       <span>Python</span>
       <span>SQL</span>
-      <span>R</span>
-      <span>RStudio</span>
+      <span>R &amp; RStudio</span>
+      <span>Advanced Excel</span>
       <span>Power BI</span>
       <span>Tableau</span>
-      <span>Advanced Excel</span>
-      <span>Pandas</span>
-      <span>Jupyter Notebook</span>
-      <span>Anaconda</span>
-      <span>Data Visualization</span>
-      <span>Statistical Analysis</span>
-      <span>Regression Modeling</span>
-      <span>Time-Series Analysis</span>
-      <span>ARIMA</span>
-      <span>ETS</span>
-      <span>Decision Trees</span>
+      <span>SAP ERP</span>
+      <span>Financial Modeling</span>
+      <span>Financial Analysis</span>
       <span>Predictive Analytics</span>
-      <span>Dashboard Development</span>
-      <span>Data Validation</span>
-      <span>Data Modeling</span>
-      <span>Database Management</span>
-
-    </div>
-
-  </article>
-
-
-  <!-- TECHNOLOGY & AI -->
-
-  <article class="about-technology-card">
-
-    <div class="about-card-number">
-      03 / TECHNOLOGY &amp; AI
-    </div>
-
-    <h3>Building things digitally.</h3>
-
-    <p>
-      I enjoy exploring how technology can transform
-      ideas into practical solutions. From developing
-      interactive websites and financial data pipelines
-      to experimenting with AI-assisted workflows,
-      I am constantly expanding my technical toolkit.
-    </p>
-
-    <div class="about-skill-tags">
-
-      <span>Cloud Computing</span>
-      <span>SAP ERP — Coursework</span>
-      <span>GitHub</span>
-      <span>GitHub Pages</span>
-      <span>HTML</span>
-      <span>CSS</span>
-      <span>JavaScript</span>
-      <span>Google Apps Script</span>
-      <span>Google Sheets</span>
-      <span>Claude AI</span>
-      <span>ChatGPT</span>
-      <span>AI-Assisted Development</span>
-      <span>Prompt Engineering</span>
-      <span>pytest</span>
-      <span>Data Pipelines</span>
-      <span>Web Development</span>
-      <span>Process Automation</span>
-
-    </div>
-
-  </article>
-
-
-  <!-- FINANCE -->
-
-  <article class="about-finance-card">
-
-    <div class="about-card-number">
-      04 / FINANCIAL INTELLIGENCE
-    </div>
-
-    <h3>Making numbers meaningful.</h3>
-
-    <p>
-      I approach finance as a way of understanding
-      how businesses create value, allocate resources,
-      evaluate opportunities and navigate uncertainty.
-      My interests extend beyond calculations to the
-      strategic implications behind financial decisions.
-    </p>
-
-    <div class="about-skill-tags">
-
-      <span>Financial Modeling</span>
-      <span>Financial Statement Analysis</span>
-      <span>Financial Reporting</span>
-      <span>Financial Forecasting</span>
-      <span>Corporate Finance</span>
-      <span>Investment Research</span>
-      <span>Capital Allocation</span>
-      <span>ROI Analysis</span>
-      <span>Cash Flow Analysis</span>
-      <span>FP&amp;A Fundamentals</span>
-      <span>Scenario Analysis</span>
-      <span>Sensitivity Analysis</span>
-      <span>Risk Assessment</span>
-      <span>Accounting Validation</span>
-      <span>Cost-Volume-Profit Analysis</span>
-      <span>Break-Even Analysis</span>
-      <span>Behavioral Finance</span>
-
-    </div>
-
-  </article>
-
-
-  <!-- BUSINESS & STRATEGY -->
-
-  <article class="about-strategy-card">
-
-    <div class="about-card-number">
-      05 / BUSINESS &amp; STRATEGY
-    </div>
-
-    <h3>Turning insights into ideas.</h3>
-
-    <p>
-      Understanding the numbers is only the beginning.
-      What interests me most is translating those insights
-      into better decisions, identifying overlooked growth
-      opportunities and connecting consumer behavior with
-      commercial strategy.
-    </p>
-
-    <div class="about-skill-tags">
-
-      <span>Business Analysis</span>
+      <span>Time Series Forecasting</span>
+      <span>Statistical Analysis</span>
+      <span>Risk Analysis</span>
+      <span>Business Strategy</span>
       <span>Growth Strategy</span>
-      <span>Brand Strategy</span>
-      <span>Consumer Behavior</span>
       <span>Market Research</span>
+      <span>Consumer Behavior</span>
       <span>Competitive Analysis</span>
-      <span>Pricing Strategy</span>
       <span>Marketing Analytics</span>
-      <span>Digital Marketing</span>
-      <span>Marketing ROI</span>
-      <span>Trend Forecasting</span>
-      <span>Requirements Gathering</span>
-      <span>Requirements Analysis</span>
-      <span>Process Mapping</span>
-      <span>Process Improvement</span>
-      <span>Workflow Analysis</span>
-      <span>KPI Reporting</span>
-      <span>Strategic Planning</span>
-      <span>Business Case Development</span>
-      <span>Research &amp; Reporting</span>
-
-    </div>
-
-  </article>
-
-
-  <!-- RESEARCH & CREATIVE TOOLS -->
-
-  <article class="about-research-tools-card">
-
-    <div class="about-card-number">
-      06 / RESEARCH &amp; CREATIVE TOOLS
-    </div>
-
-    <h3>Where curiosity meets creativity.</h3>
-
-    <p>
-      Research and creativity allow me to explore
-      questions from different perspectives. I use
-      a combination of consumer research, financial
-      information, visual storytelling and presentation
-      tools to communicate ideas more effectively.
-    </p>
-
-    <div class="about-skill-tags">
-
-      <span>Google Trends</span>
-      <span>Yahoo Finance</span>
-      <span>SEC EDGAR</span>
       <span>Qualtrics</span>
-      <span>Survey Design</span>
-      <span>Quantitative Research</span>
-      <span>Qualitative Research</span>
-      <span>Research Synthesis</span>
-      <span>PowerPoint</span>
-      <span>Microsoft Word</span>
-      <span>Procreate</span>
-      <span>Content Strategy</span>
-      <span>Visual Storytelling</span>
-
-    </div>
-
-  </article>
-
-
-  <!-- HUMAN SKILLS -->
-
-  <article class="about-people-card">
-
-    <div class="about-card-number">
-      07 / THE HUMAN SKILLS
-    </div>
-
-    <h3>Because business is about people.</h3>
-
-    <p>
-      Behind every business decision are people with
-      different perspectives, expectations and goals.
-      I value the ability to listen, communicate,
-      collaborate and approach problems with both
-      analytical thinking and empathy.
-    </p>
-
-    <div class="about-skill-tags">
-
+      <span>Generative AI</span>
+      <span>ChatGPT &amp; Claude</span>
+      <span>HTML, CSS &amp; JavaScript</span>
+      <span>GitHub</span>
+      <span>Google Trends</span>
+      <span>Data Visualization</span>
+      <span>Data Storytelling</span>
       <span>Leadership</span>
-      <span>Communication</span>
       <span>Stakeholder Management</span>
-      <span>Stakeholder Analysis</span>
-      <span>Executive Communication</span>
-      <span>Cross-Functional Collaboration</span>
-      <span>Team Management</span>
-      <span>Detail Orientation</span>
-      <span>Problem Solving</span>
-      <span>Critical Thinking</span>
-      <span>Decision-Making</span>
-      <span>Interviewing</span>
-      <span>Mentorship</span>
-      <span>Adaptability</span>
+      <span>Procreate</span>
 
     </div>
 
-  </article>
+    <div class="about-certifications">
 
+      <h3>Certifications</h3>
 
-  <!-- CERTIFICATIONS -->
+      <div class="about-skills-list">
 
-  <article class="about-certifications-card">
+        <span>Financial Modeling</span>
+        <span>SQL for Data Analysis</span>
+        <span>Introduction to Strategy Consulting</span>
+        <span>Strategic Thinking — LinkedIn</span>
+        <span>Marketing Analytics — HubSpot</span>
+        <span>Artificial Intelligence for Cyber Security</span>
+        <span>Ethics in Corporate Governance — Bronze</span>
+        <span>Clever Harvey Entrepreneurship Program</span>
 
-    <div class="about-card-number">
-      08 / ALWAYS LEARNING
-    </div>
-
-    <h3>Curiosity doesn't graduate.</h3>
-
-    <p>
-      Beyond my university coursework, I continue
-      exploring new disciplines through professional
-      certifications, independent research and
-      hands-on projects.
-    </p>
-
-    <div class="about-skill-tags">
-
-      <span>Financial Modeling</span>
-      <span>SQL for Data Analysis</span>
-      <span>HubSpot Marketing Analytics</span>
-      <span>Introduction to Strategy Consulting</span>
-      <span>Google Foundations of Digital Marketing &amp; E-Commerce</span>
-      <span>Ethics in Corporate Governance</span>
-      <span>Artificial Intelligence for Cyber Security</span>
-      <span>Entrepreneurship Program</span>
-      <span>Strategic Thinking</span>
+      </div>
 
     </div>
 
-    <div class="about-card-note">
-      Always a work in progress, in the best way. ♡
-    </div>
+  </div>
 
-  </article>
-
-</div>
-  </section>
+</section>
 
 
   <!-- 06 — INTERACTIVE PERSONAL QUESTIONS -->
