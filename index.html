@@ -8779,8 +8779,8 @@ nav {
 #p-home .scrapbook-bow {
   position: absolute;
 
-  right: 12px;
-  bottom: 15px;
+  right: 32px;
+  bottom: 25px;
 
   width: clamp(65px, 8vw, 115px);
   height: auto;
@@ -9041,48 +9041,24 @@ nav {
     left: 66%;
   }
 
-  /* Replace the original arrow */
+ /* Hand-drawn curved arrow */
 
-  #p-home .scrapbook-arrow {
-    font-size: 0;
-    position: absolute;
-    width: 70px;
-    height: 48px;
-    left: -78px;
-    top: 36px;
-    transform: none;
-  }
+#p-home .scrapbook-arrow {
+  position: absolute;
+  font-size: 0;
+  width: 135px;
+  height: 70px;
+  left: -142px;
+  top: 24px;
+  transform: rotate(5deg);
 
-  /* Curved arrow pointing towards the note */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 135 70'%3E%3Cpath d='M5 62 C48 64 65 14 122 10 M110 3 L122 10 L112 21' fill='none' stroke='%23FFF8F1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 
-  #p-home .scrapbook-arrow::before {
-    content: "";
-    position: absolute;
-    width: 64px;
-    height: 40px;
-    left: 0;
-    top: 0;
-
-    border-top: 2px solid #FFF8F1;
-    border-left: 2px solid #FFF8F1;
-    border-radius: 100% 0 0 0;
-
-    transform: rotate(-18deg);
-  }
-
-  #p-home .scrapbook-arrow::after {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    right: 3px;
-    top: -9px;
-
-    border-top: 2px solid #FFF8F1;
-    border-right: 2px solid #FFF8F1;
-
-    transform: rotate(30deg);
-  }
+#p-home .scrapbook-arrow::before,
+#p-home .scrapbook-arrow::after {
+  content: none !important;
+}
 
   /* Move the sparkle closer to the Polaroid */
 
