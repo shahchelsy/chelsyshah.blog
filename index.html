@@ -3243,48 +3243,918 @@ body.opinion-reader-open {
 
 
 /* 07 — ABOUT PAGE
-   SAGE GREEN + BALLET PINK */
+   SOFT SAGE + BALLET PINK */
 
 #p-about {
   background: var(--pink-light);
 }
 
+/* PROFILE BACKGROUND */
+
 #p-about .ab-left {
-  background: var(--moss);
+  background: #B9CEB4 !important;
+  color: #222222;
 }
 
-#p-about .ab-left h1,
-#p-about .ab-left h1 em,
-#p-about .ab-left .eyebrow {
-  color: var(--pink) !important;
+/* PROFILE NAME */
+
+#p-about .ab-left h1 {
+  font-family: var(--font-editorial);
+  color: #26392D !important;
+  font-size: clamp(52px, 6vw, 86px);
+  line-height: 1.02;
+  letter-spacing: -.04em;
 }
+
+#p-about .ab-left h1 em {
+  color: #26392D !important;
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* PROFILE LABEL */
+
+#p-about .ab-left .eyebrow {
+  font-family: var(--font-statement);
+  color: #344537 !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+
+/* PROFILE WRITE-UP */
 
 #p-about .ab-left p {
-  color: var(--pink-light) !important;
+  color: #222222 !important;
+  font-family: var(--font-body);
+  font-size: 16px !important;
+  line-height: 1.85;
+  opacity: 1;
 }
 
-#p-about .ab-right {
-  background-color: var(--pink);
+/* PROFILE INTEREST TAGS */
+
+#p-about .ab-left .label {
+  background: var(--pink) !important;
+  color: var(--burgundy) !important;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 7px 12px;
+  opacity: 1;
+  border: 1px solid rgba(89,27,50,.1);
 }
+
+/* PRESERVE PROFILE PHOTOGRAPH */
+
+#p-about .ab-right {
+  background-color: #B9CEB4;
+}
+
+/* ABOUT PAGE BODY */
 
 #p-about .about-content {
   background: var(--pink-light);
 }
 
 #p-about .about-body {
-  color: #344537;
+  color: #222222;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.9;
 }
 
 #p-about .about-quote {
-  color: var(--moss);
+  color: var(--burgundy);
   border-color: var(--sage);
 }
 
-#p-about .section-title,
-#p-about .eyebrow {
-  color: var(--moss);
+#p-about .section-title {
+  color: var(--burgundy);
+  font-family: var(--font-editorial);
 }
 
+#p-about .eyebrow {
+  color: #344537;
+}
+
+/* HANDWRITTEN PROFILE ANNOTATION */
+
+.about-profile-note {
+  font-family: var(--font-handwritten);
+  font-size: 25px;
+  font-weight: 500;
+  color: var(--burgundy);
+  margin-top: 24px;
+  line-height: 1.3;
+}
+
+@media (max-width:700px) {
+
+  #p-about .ab-left h1 {
+    font-size: clamp(44px, 10vw, 65px);
+  }
+
+  #p-about .ab-left p {
+    font-size: 15px !important;
+  }
+
+  .about-profile-note {
+    font-size: 21px;
+  }
+
+}
+
+/* END ABOUT PROFILE STYLING */
+  /* ==========================================
+   ABOUT — PERSONAL EDITORIAL EXPERIENCE
+   ========================================== */
+
+#p-about .about-editorial {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: var(--pink-light);
+  color: #222222;
+}
+
+.about-introduction,
+.about-personality,
+.about-photo-diary,
+.about-full-story,
+.about-toolkit,
+.about-curiosity,
+.about-explore-more {
+  padding: clamp(36px, 5vw, 75px);
+}
+
+.about-kicker {
+  font-family: var(--font-statement);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  color: var(--burgundy);
+  margin-bottom: 18px;
+}
+
+.about-editorial-heading {
+  font-family: var(--font-editorial);
+  font-size: clamp(30px, 4vw, 54px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  color: var(--burgundy);
+  margin-bottom: 26px;
+}
+
+.about-editorial-heading em {
+  font-weight: 400;
+}
+
+.about-section-intro {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.8;
+  color: #222222;
+  margin-bottom: 28px;
+  max-width: 850px;
+}
+
+
+/* 01 — PERSONAL INTRODUCTION */
+
+.about-introduction {
+  background: var(--burgundy) !important;
+}
+
+#p-about .about-introduction .about-kicker,
+#p-about .about-introduction .about-editorial-heading,
+#p-about .about-introduction .about-editorial-heading em,
+#p-about .about-introduction .about-signature,
+#p-about .about-introduction p {
+  color: var(--aqua) !important;
+}
+
+.about-introduction p {
+  max-width: 950px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.85;
+  color: #222222;
+  margin-bottom: 20px;
+}
+
+.about-featured-quote {
+  background: var(--pink-light);
+  border-left: 4px solid var(--burgundy);
+  border-radius: 0 14px 14px 0;
+  padding: 25px 30px;
+  margin-top: 30px;
+  max-width: 950px;
+  font-family: var(--font-editorial);
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-style: italic;
+  color: var(--burgundy);
+  line-height: 1.5;
+}
+
+.about-signature {
+  font-family: var(--font-handwritten);
+  font-size: 32px;
+  color: var(--burgundy);
+  margin-top: 26px;
+  text-align: right;
+  max-width: 950px;
+}
+
+
+/* 02 — PERSONALITY BENTO GRID */
+
+.about-personality {
+  background: var(--pink-light);
+}
+
+.about-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.about-bento-card {
+  position: relative;
+  padding: clamp(25px, 3.5vw, 45px);
+  border-radius: 24px;
+  transition: transform .3s ease,
+              box-shadow .3s ease;
+}
+
+.about-bento-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(28,43,58,.09);
+}
+
+.about-card-number {
+  font-family: var(--font-statement);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .15em;
+  margin-bottom: 18px;
+}
+
+.about-bento-card h3 {
+  font-family: var(--font-editorial);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.about-bento-card p {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.8;
+  color: #222222;
+  margin: 0;
+}
+
+.about-card-note {
+  font-family: var(--font-handwritten);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-top: 22px;
+}
+
+
+/* PERSONALITY CARD COLORS */
+
+.about-card-sage {
+  background: #D4E3D0;
+  color: #344537;
+  border-radius: 24px 24px 65px 24px;
+}
+
+.about-card-yellow {
+  background: #FFF9E5;
+  color: var(--navy);
+  border-radius: 24px 65px 24px 24px;
+}
+
+.about-card-aqua {
+  background: var(--aqua);
+  color: var(--burgundy);
+  border-radius: 65px 24px 24px 24px;
+}
+
+.about-card-pink {
+  background: var(--pink);
+  color: var(--burgundy);
+  border-radius: 24px 24px 24px 65px;
+}
+
+
+/* LARGE PERSONAL STATEMENT */
+
+.about-card-statement {
+  grid-column: 1 / -1;
+  background: var(--burgundy);
+  color: var(--aqua);
+  padding: clamp(32px, 5vw, 65px);
+}
+
+.about-card-statement h3 {
+  font-size: clamp(34px, 5vw, 65px);
+  letter-spacing: -.035em;
+}
+
+#p-about .about-card-statement p {
+  color: var(--pink-light);
+  max-width: 950px;
+}
+
+.about-personality-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 26px;
+}
+
+.about-personality-tags span {
+  background: var(--aqua);
+  color: var(--burgundy);
+  font-family: var(--font-statement);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 30px;
+}
+
+
+/* HANDWRITTEN REMINDER */
+
+.about-personal-reminder {
+  background: #FFF9E5;
+  border: 1px solid #E8DCC1;
+  border-radius: 12px;
+  color: var(--burgundy);
+  font-family: var(--font-handwritten);
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.4;
+  text-align: center;
+  padding: 30px;
+  margin-top: 28px;
+}
+
+.about-personal-reminder span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+
+/* 03 — PERSONAL PHOTO DIARY */
+
+.about-photo-diary {
+  background: #B9CEB4;
+  overflow: hidden;
+}
+
+.about-photo-diary .about-kicker,
+.about-photo-diary .about-editorial-heading {
+  color: #26392D;
+}
+
+.about-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  max-width: 950px;
+  margin: 35px auto 20px;
+  padding: 10px;
+}
+
+.about-polaroid {
+  position: relative;
+  margin: 0;
+  background: #FFFDF8;
+  padding: 14px 14px 22px;
+  border-radius: 3px;
+  box-shadow: 0 10px 25px rgba(28,43,58,.15);
+  transition: transform .35s ease;
+}
+
+.about-polaroid:first-child {
+  transform: rotate(-3deg);
+}
+
+.about-polaroid:nth-child(2) {
+  transform: rotate(3deg);
+}
+
+.about-polaroid::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 100px;
+  height: 27px;
+  background: rgba(245,220,229,.88);
+  transform: translateX(-50%) rotate(-5deg);
+  z-index: 2;
+}
+
+.about-polaroid img {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 28vw, 360px);
+  object-fit: contain;
+  background: #F7F4EE;
+}
+
+.about-polaroid figcaption {
+  font-family: var(--font-handwritten);
+  font-size: 26px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--burgundy);
+  padding-top: 14px;
+}
+
+.about-polaroid:hover {
+  transform: rotate(0deg) translateY(-5px);
+  z-index: 3;
+}
+
+
+/* 04 — ORIGINAL STORY CHAPTERS */
+
+.about-full-story {
+  background: var(--burgundy) !important;
+}
+
+#p-about .about-full-story .about-kicker,
+#p-about .about-full-story .about-editorial-heading,
+#p-about .about-full-story .about-section-intro {
+  color: var(--aqua) !important;
+}
+.about-story-quote {
+  background: var(--sage-pale);
+  padding: 28px 32px;
+  border-radius: 18px;
+  margin-bottom: 28px;
+  color: #26392D;
+}
+
+.about-story-quote blockquote {
+  font-family: var(--font-editorial);
+  font-size: clamp(24px, 3vw, 36px);
+  font-style: italic;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+.about-story-quote span {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.about-story-chapter {
+  border: 1px solid var(--burgundy-light);
+}
+
+.about-inner-quote {
+  font-family: var(--font-editorial);
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--burgundy);
+  background: var(--pink);
+  border-radius: 10px;
+  padding: 22px;
+  margin: 24px 0;
+}
+
+.about-inner-quote span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-style: normal;
+  margin-top: 10px;
+}
+
+
+/* 05 — EDUCATION & COMPLETE TOOLKIT */
+
+.about-toolkit {
+  background: var(--pink);
+}
+
+.about-toolkit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.about-toolkit-grid > article {
+  min-width: 0;
+  padding: clamp(25px, 3vw, 38px);
+  border-radius: 22px;
+  transition: transform .3s ease,
+              box-shadow .3s ease;
+}
+
+.about-toolkit-grid > article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(28,43,58,.08);
+}
+
+.about-toolkit-grid h3 {
+  font-family: var(--font-editorial);
+  font-size: clamp(25px, 2.6vw, 35px);
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.about-toolkit-grid h4 {
+  font-family: var(--font-editorial);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.about-toolkit-grid p {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.8;
+  color: #222222;
+  margin-bottom: 20px;
+}
+
+
+/* TOOLKIT CARD COLORS */
+
+.about-education-card {
+  background: #D4E3D0;
+  color: #344537;
+}
+
+.about-skills-card {
+  background: #FFF9E5;
+  color: var(--navy);
+}
+
+.about-technology-card {
+  background: #C5EDE9;
+  color: var(--burgundy);
+}
+
+.about-finance-card {
+  background: #FFF0F4;
+  color: var(--burgundy);
+}
+
+.about-strategy-card {
+  background: #D4E3D0;
+  color: #344537;
+}
+
+.about-research-tools-card {
+  background: #FFF9E5;
+  color: var(--navy);
+}
+
+.about-people-card {
+  background: #FFF0F4;
+  color: var(--burgundy);
+}
+
+.about-certifications-card {
+  background: #C5EDE9;
+  color: var(--burgundy);
+}
+
+
+/* EDUCATION STATISTICS */
+
+.about-education-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.about-education-stats > div {
+  background: rgba(255,255,255,.55);
+  border-radius: 15px;
+  padding: 20px 16px;
+}
+
+.about-education-stats strong {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: clamp(32px, 4vw, 48px);
+  color: #26392D;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.about-education-stats span {
+  font-family: var(--font-statement);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: #344537;
+}
+
+
+/* SKILL TAGS */
+
+.about-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.about-skill-tags span {
+  display: inline-block;
+  background: rgba(255,255,255,.75);
+  color: #222222;
+  border: 1px solid rgba(28,43,58,.09);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  border-radius: 30px;
+  padding: 7px 13px;
+  transition: background .2s ease,
+              color .2s ease,
+              transform .2s ease;
+}
+
+.about-skill-tags span:hover {
+  background: var(--burgundy);
+  color: var(--pink-light);
+  transform: translateY(-2px);
+}
+
+
+/* 06 — INTERACTIVE QUESTIONS */
+
+.about-curiosity {
+  background: #B9CEB4;
+}
+
+.about-curiosity .about-editorial-heading,
+.about-curiosity .about-kicker {
+  color: #26392D;
+}
+
+.about-question-list {
+  display: grid;
+  gap: 14px;
+}
+
+.about-question {
+  background: var(--pink-light);
+  border-radius: 14px;
+  padding: 21px 26px;
+  transition: background .25s ease,
+              box-shadow .25s ease;
+}
+
+.about-question:hover {
+  background: #FFF8FA;
+}
+
+.about-question[open] {
+  background: #FFF8FA;
+  box-shadow: 0 5px 18px rgba(89,27,50,.06);
+}
+
+.about-question summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: var(--font-editorial);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--burgundy);
+  cursor: pointer;
+  list-style: none;
+}
+
+.about-question summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-question summary::after {
+  content: "+";
+  font-family: var(--font-statement);
+  font-size: 25px;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.about-question[open] summary::after {
+  content: "−";
+}
+
+.about-question summary:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.about-question p {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.85;
+  color: #222222;
+  margin-top: 18px;
+}
+
+.about-question summary + p {
+  border-top: 1px solid var(--burgundy-light);
+  padding-top: 18px;
+}
+
+
+/* 07 — INVITATION TO EXPLORE */
+
+.about-explore-more {
+  background: var(--burgundy);
+  color: var(--aqua);
+}
+
+.about-explore-more .about-kicker {
+  color: var(--aqua);
+}
+
+.about-explore-more h2 {
+  font-family: var(--font-editorial);
+  font-size: clamp(32px, 4.5vw, 58px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--aqua);
+  margin-bottom: 24px;
+}
+
+.about-explore-more h2 em {
+  font-weight: 400;
+  color: var(--pink);
+}
+
+.about-explore-more p {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--pink-light);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.about-explore-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.about-explore-buttons button {
+  border: 1px solid var(--aqua);
+  background: var(--aqua);
+  color: var(--burgundy);
+  border-radius: 30px;
+  padding: 13px 24px;
+  font-family: var(--font-statement);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .25s ease,
+              transform .25s ease;
+}
+
+.about-explore-buttons button:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+  transform: translateY(-3px);
+}
+
+
+/* TABLET AND MOBILE RESPONSIVENESS */
+
+@media (max-width:760px) {
+
+  .about-bento-grid,
+  .about-toolkit-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-bento-card,
+  .about-toolkit-grid > article {
+    padding: 26px;
+    border-radius: 18px;
+  }
+
+  .about-introduction,
+  .about-personality,
+  .about-photo-diary,
+  .about-full-story,
+  .about-toolkit,
+  .about-curiosity,
+  .about-explore-more {
+    padding: 38px 22px;
+  }
+
+  .about-introduction p,
+  .about-bento-card p,
+  .about-toolkit-grid p,
+  .about-question p {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .about-photo-grid {
+    gap: 25px;
+    padding: 5px;
+  }
+
+  .about-polaroid {
+    padding: 8px 8px 14px;
+  }
+
+  .about-polaroid img {
+    height: 180px;
+  }
+
+  .about-polaroid figcaption {
+    font-size: 20px;
+  }
+
+  .about-question {
+    padding: 18px;
+  }
+
+  .about-question summary {
+    font-size: 18px;
+  }
+
+  .about-featured-quote {
+    padding: 22px;
+  }
+
+}
+
+@media (max-width:480px) {
+
+  .about-photo-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    max-width: 300px;
+  }
+
+  .about-polaroid img {
+    height: 260px;
+  }
+
+  .about-skill-tags span {
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+
+}
+
+
+/* ACCESSIBLE ANIMATIONS */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .about-bento-card,
+  .about-toolkit-grid > article,
+  .about-polaroid,
+  .about-skill-tags span,
+  .about-question,
+  .about-explore-buttons button {
+    transition: none;
+  }
+
+  .about-bento-card:hover,
+  .about-toolkit-grid > article:hover,
+  .about-polaroid:hover,
+  .about-skill-tags span:hover,
+  .about-explore-buttons button:hover {
+    transform: none;
+  }
+
+}
+
+/* END ABOUT PERSONAL EDITORIAL EXPERIENCE */
 
 /* 08 — RESEARCH PAGE
    BUTTER YELLOW + NAVY */
@@ -4363,6 +5233,9 @@ body.opinion-reader-open {
         <span class="label" style="background:rgba(125,155,118,.2);color:var(--sage-light)">Fashion Intelligence</span>
         <span class="label" style="background:rgba(184,205,214,.15);color:var(--mist)">Business Analytics</span>
         <span class="label" style="background:rgba(143,181,160,.15);color:var(--eucalyptus)">Finance</span>
+        <div class="about-profile-note">
+  still figuring things out, and loving it ♡
+</div>
       </div>
     </div>
     <div class="ab-right">
@@ -4370,52 +5243,955 @@ body.opinion-reader-open {
   </div>
 </div>
   </div>
-  <div class="about-content">
-    <p class="about-body" style="font-size:15px;font-family:'Playfair Display',serif;font-style:italic;color:var(--navy);margin-bottom:28px"> Hi, I'm Chelsy. Welcome to my little corner of the internet, where strategy, analytics, and curiosity come together to tell stories through data.</p>
-    <div class="about-quote">"I believe data has aesthetics, numbers tell stories, and the most interesting work happens with an eye for detail."</div>
-  <p class="about-body"> "Fashion changes, but style endures." — Coco Chanel 
-  </p> 
-    <p class="about-body"> Fashion has always been more than clothing to me. 
-    </p> 
-    <p class="about-body"> It has always been a language. Some people see an outfit. I see confidence, identity, culture, timing, and the choices people make before they ever say a word. Fashion has this quiet ability to change how someone carries themselves. It is never about fitting into a trend or becoming someone else. It is about feeling comfortable enough to become more of yourself. When you feel confident in what you wear, you move differently, speak differently, and often believe in yourself a little more. </p> <p class="about-body"> As I became more interested in fashion, I also became fascinated by the business behind it. I found myself asking questions that went far beyond collections and runway shows. Why do some trends disappear within weeks while others influence an entire generation? Why does one campaign become part of popular culture while another is forgotten? What makes people suddenly want the same product at the same time? </p> <p class="about-body"> Those questions slowly introduced me to another world. A world of consumer behavior, marketing, forecasting, finance, and data. 
-    </p> 
-    <p class="about-body"> Behind every successful fashion house are thousands of decisions supported by numbers. There are analysts forecasting demand months in advance, marketers understanding exactly who they are speaking to, buyers predicting what customers will love next, and strategists deciding when a collection should launch and where it should be seen. Great fashion is creative, but great fashion businesses are incredibly analytical. 
-    </p> 
-    <p class="about-body"> "Fashion is a language that creates itself in clothes to interpret reality." Karl Lagerfeld once said, I like to think this language can also be predicted through data and modified in a better way. </p>
-    <p class="about-body"> Every search trend, every social media conversation, every shift in consumer preference tells a story. Numbers are not just spreadsheets to me. They are evidence of changing behavior. They reveal how culture evolves, how markets react, and how brands can understand people before people fully understand themselves.
-    </p> 
-    <p class="about-body"> That curiosity is what led me to study Business Analytics with IT and Finance alongside my interest in brand strategy. I enjoy finding patterns, asking questions, and connecting creativity with commercial strategy. The intersection of these worlds is where I feel most inspired. 
-    </p> 
-    <p class="about-body"> This website is my digital notebook, a place where I document observations, research ideas, opinions, visual inspiration, and projects that explore fashion through both a creative and analytical lens. Some pages may begin with a runway show, while others begin with a dataset. Both are equally exciting to me because they tell different parts of the same story.
-    </p> 
-    <p class="about-body"> As Miuccia Prada once said, "What you wear is how you present yourself to the world." I would add that understanding why people choose to present themselves that way is just as fascinating. 
+  <div class="about-content about-editorial">
+
+  <!-- 01 — PERSONAL INTRODUCTION -->
+
+  <section class="about-introduction">
+
+    <div class="about-kicker">
+      A LITTLE MORE ABOUT ME
+    </div>
+
+    <h2 class="about-editorial-heading">
+      An analytical mind.<br>
+      A creative soul.<br>
+      <em>An endlessly curious human.</em>
+    </h2>
+
+    <p>
+      Hi, I'm Chelsy. Welcome to my little corner of the
+      internet, where strategy, analytics, and curiosity
+      come together to tell stories through data.
     </p>
-    <div class="about-img-row">
-      <div class="img-ph on-light" style="height:200px;background:url('about1.jpg') center/cover no-repeat;border-radius:var(--r)"></div>
-      <div class="img-ph on-light" style="height:200px;background:url('about2.jpg') center/cover no-repeat;border-radius:var(--r)"></div>
-    </div>
-<p class="about-body">
-Beyond my coursework at Rutgers University, I enjoy exploring the business of fashion through research, data, and observation. My interests lie at the intersection of consumer behavior, trend forecasting, marketing strategy, and finance, where creativity is supported by evidence and every decision is backed by insight.
-</p>
 
-<p class="about-body">
-This portfolio is a reflection of that journey. It brings together the projects I've built, the research I'm pursuing, and the ideas that continue to shape my perspective. Whether I'm analyzing emerging trends, studying financial markets, or exploring how consumer behavior influences brands, I'm always looking for ways to connect creativity with commercial strategy.
-</p>
+    <p>
+      Somewhere between financial models, fashion editorials
+      and my never-ending list of questions, I'm finding
+      my own way of looking at the world. I'm fascinated
+      by the connections between numbers, people, culture
+      and creativity.
+    </p>
 
-<p class="about-body">
-My goal is to build a career where I can contribute to the future of the fashion industry by helping brands make smarter, more informed decisions through data, innovation, and strategic thinking.
-</p>
-    <div style="margin-top:32px;padding:24px;background:var(--sage-mist);border-radius:var(--r)">
-      <div style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:16px">Education</div>
-      <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--navy);margin-bottom:4px">Rutgers, State University of New Jersey</div>
-      <div style="font-size:12px;color:var(--smoke)">B.S. Business Analytics with Information Technology &amp; IT, Finance · GPA 3.7 · Expected May 2027</div>
+    <div class="about-featured-quote">
+      "I believe data has aesthetics, numbers tell stories,
+      and the most interesting work happens with an eye
+      for detail."
     </div>
-    <div style="margin-top:32px">
-      <div style="font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:16px">Skills</div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px">
-        <span class="label sage">Python</span><span class="label sage">SQL</span><span class="label sage">R</span><span class="label mist">Tableau</span><span class="label mist">Excel</span><span class="label mist">AI Tools</span><span class="label cream">Forecasting</span><span class="label cream">Financial Modeling</span><span class="label cream">Leadership</span> <span class="label sage">HTML</span> <span class="label sage">Risk Assessment</span> <span class="label sage">Research & Reporting</span><span class="label mist">Detail Orientation</span><span class="label mist">Strategic Planning</span><span class="label mist">Communication</span>
+
+    <div class="about-signature">
+      with curiosity, Chelsy ♡
+    </div>
+
+  </section>
+
+
+  <!-- 02 — PERSONALITY BENTO GRID -->
+
+  <section class="about-personality">
+
+    <div class="about-kicker">
+      THE THINGS THAT MAKE ME, ME
+    </div>
+
+    <h2 class="about-editorial-heading">
+      A little inside my mind.
+    </h2>
+
+    <div class="about-bento-grid">
+
+
+      <!-- HOW I THINK -->
+
+      <article class="about-bento-card about-card-sage">
+
+        <div class="about-card-number">
+          01 / THE MIND
+        </div>
+
+        <h3>How I think</h3>
+
+        <p>
+          I naturally look for connections between things
+          that don't seem related. I enjoy questioning
+          assumptions, identifying patterns and understanding
+          the reasoning behind decisions. Whether I'm
+          analyzing a business, observing a fashion trend
+          or having a conversation, I'm usually wondering
+          what lies beneath the obvious explanation.
+        </p>
+
+        <div class="about-card-note">
+          There is always another perspective.
+        </div>
+
+      </article>
+
+
+      <!-- WHAT DRIVES ME -->
+
+      <article class="about-bento-card about-card-yellow">
+
+        <div class="about-card-number">
+          02 / THE MOTIVATION
+        </div>
+
+        <h3>What drives me</h3>
+
+        <p>
+          I love the possibility of turning an observation
+          into an idea, an idea into a strategy and a
+          strategy into something that creates real value.
+          I'm drawn to opportunities where I can experiment,
+          challenge what already exists and build something
+          that makes people think differently.
+        </p>
+
+        <div class="about-card-note">
+          Ideas are only the beginning.
+        </div>
+
+      </article>
+
+
+      <!-- PERSONAL STATEMENT -->
+
+      <article class="about-bento-card about-card-statement">
+
+        <div class="about-card-number">
+          03 / AN UNEXPECTED COMBINATION
+        </div>
+
+        <h3>
+          A spreadsheet girl<br>
+          with a Pinterest brain.
+        </h3>
+
+        <p>
+          I love the precision of finance and the freedom
+          of creativity. I don't think we should have to
+          choose between being analytical and being
+          imaginative. To me, a financial model and a
+          fashion editorial are both ways of telling a
+          story. One communicates through numbers, the
+          other through visuals, and both require an eye
+          for detail.
+        </p>
+
+        <div class="about-personality-tags">
+          <span>Fashion</span>
+          <span>Finance</span>
+          <span>Strategy</span>
+          <span>Technology</span>
+          <span>Consumer Psychology</span>
+        </div>
+
+      </article>
+
+
+      <!-- WHAT I'M EXPLORING -->
+
+      <article class="about-bento-card about-card-aqua">
+
+        <div class="about-card-number">
+          04 / THE CURIOSITY
+        </div>
+
+        <h3>What I'm exploring</h3>
+
+        <p>
+          Beyond my coursework at Rutgers University,
+          I enjoy exploring the business of fashion
+          through research, data, and observation.
+          My interests lie at the intersection of consumer
+          behavior, trend forecasting, marketing strategy,
+          and finance, where creativity is supported by
+          evidence and every decision is backed by insight.
+        </p>
+
+        <div class="about-card-note">
+          Always asking what's next.
+        </div>
+
+      </article>
+
+
+      <!-- BEYOND THE RESUME -->
+
+      <article class="about-bento-card about-card-pink">
+
+        <div class="about-card-number">
+          05 / THE HUMAN
+        </div>
+
+        <h3>Beyond the résumé</h3>
+
+        <p>
+          Fashion, music, traveling, beautiful spaces,
+          little moments and conversations that make me
+          see things differently. I find inspiration in
+          everyday experiences, from the way people dress
+          to the atmosphere of a café. Sometimes the best
+          ideas come from simply paying attention.
+        </p>
+
+        <div class="about-card-note">
+          Collecting moments and ideas.
+        </div>
+
+      </article>
+
+    </div>
+
+
+    <!-- HANDWRITTEN REMINDER -->
+
+    <div class="about-personal-reminder">
+
+      <span>A little reminder to myself:</span>
+
+      Never become too comfortable with what you
+      already know. ♡
+
+    </div>
+
+  </section>
+
+
+  <!-- 03 — ORIGINAL PERSONAL PHOTOGRAPHS -->
+
+  <section class="about-photo-diary">
+
+    <div class="about-kicker">
+      LITTLE PIECES OF MY WORLD
+    </div>
+
+    <h2 class="about-editorial-heading">
+      Life beyond the numbers.
+    </h2>
+
+    <div class="about-photo-grid">
+
+      <figure class="about-polaroid">
+
+        <img
+          src="about1.jpg"
+          alt="A photograph from my personal collection"
+          loading="lazy">
+
+        <figcaption>
+          finding inspiration everywhere ♡
+        </figcaption>
+
+      </figure>
+
+      <figure class="about-polaroid">
+
+        <img
+          src="about2.jpg"
+          alt="A moment from my personal collection"
+          loading="lazy">
+
+        <figcaption>
+          the little things matter.
+        </figcaption>
+
+      </figure>
+
+    </div>
+
+  </section>
+
+
+  <!-- 04 — THE ORIGINAL STORY -->
+
+  <section class="about-full-story">
+
+    <div class="about-kicker">
+      THE STORY BEHIND MY CURIOSITY
+    </div>
+
+    <h2 class="about-editorial-heading">
+      Where fashion met finance.
+    </h2>
+
+    <div class="about-story-quote">
+
+      <blockquote>
+        "Fashion changes, but style endures."
+      </blockquote>
+
+      <span>— Coco Chanel</span>
+
+    </div>
+
+    <p class="about-section-intro">
+      Fashion has always been more than clothing to me.
+      It has always been a language.
+    </p>
+
+    <div class="about-question-list">
+
+
+      <!-- CHAPTER ONE -->
+
+      <details class="about-question about-story-chapter">
+
+        <summary>
+          Chapter 01 — More than an outfit
+        </summary>
+
+        <p>
+          Some people see an outfit. I see confidence,
+          identity, culture, timing, and the choices people
+          make before they ever say a word.
+          Fashion has this quiet ability to change how
+          someone carries themselves. It is never about
+          fitting into a trend or becoming someone else.
+          It is about feeling comfortable enough to become
+          more of yourself. When you feel confident in
+          what you wear, you move differently, speak
+          differently, and often believe in yourself a
+          little more.
+        </p>
+
+        <p>
+          As I became more interested in fashion, I also
+          became fascinated by the business behind it.
+          I found myself asking questions that went far
+          beyond collections and runway shows. Why do some
+          trends disappear within weeks while others
+          influence an entire generation? Why does one
+          campaign become part of popular culture while
+          another is forgotten? What makes people suddenly
+          want the same product at the same time?
+        </p>
+
+      </details>
+
+
+      <!-- CHAPTER TWO -->
+
+      <details class="about-question about-story-chapter">
+
+        <summary>
+          Chapter 02 — The business behind the beauty
+        </summary>
+
+        <p>
+          Those questions slowly introduced me to another
+          world. A world of consumer behavior, marketing,
+          forecasting, finance, and data.
+        </p>
+
+        <p>
+          Behind every successful fashion house are
+          thousands of decisions supported by numbers.
+          There are analysts forecasting demand months
+          in advance, marketers understanding exactly
+          who they are speaking to, buyers predicting
+          what customers will love next, and strategists
+          deciding when a collection should launch and
+          where it should be seen. Great fashion is
+          creative, but great fashion businesses are
+          incredibly analytical.
+        </p>
+
+        <div class="about-inner-quote">
+          "Fashion is a language that creates itself in
+          clothes to interpret reality."
+          <span>— Karl Lagerfeld</span>
+        </div>
+
+        <p>
+          I like to think this language can also be
+          predicted through data and modified in a
+          better way.
+        </p>
+
+      </details>
+
+
+      <!-- CHAPTER THREE -->
+
+      <details class="about-question about-story-chapter">
+
+        <summary>
+          Chapter 03 — Numbers tell stories, too
+        </summary>
+
+        <p>
+          Every search trend, every social media
+          conversation, every shift in consumer preference
+          tells a story. Numbers are not just spreadsheets
+          to me. They are evidence of changing behavior.
+          They reveal how culture evolves, how markets
+          react, and how brands can understand people
+          before people fully understand themselves.
+        </p>
+
+        <p>
+          That curiosity is what led me to study Business
+          Analytics with IT and Finance alongside my
+          interest in brand strategy. I enjoy finding
+          patterns, asking questions, and connecting
+          creativity with commercial strategy. The
+          intersection of these worlds is where I feel
+          most inspired.
+        </p>
+
+        <div class="about-inner-quote">
+          "What you wear is how you present yourself
+          to the world."
+          <span>— Miuccia Prada</span>
+        </div>
+
+        <p>
+          I would add that understanding why people
+          choose to present themselves that way is just
+          as fascinating.
+        </p>
+
+      </details>
+
+
+      <!-- CHAPTER FOUR -->
+
+      <details class="about-question about-story-chapter">
+
+        <summary>
+          Chapter 04 — Why this website exists
+        </summary>
+
+        <p>
+          This website is my digital notebook, a place
+          where I document observations, research ideas,
+          opinions, visual inspiration, and projects that
+          explore fashion through both a creative and
+          analytical lens. Some pages may begin with a
+          runway show, while others begin with a dataset.
+          Both are equally exciting to me because they
+          tell different parts of the same story.
+        </p>
+
+        <p>
+          This portfolio is a reflection of that journey.
+          It brings together the projects I've built,
+          the research I'm pursuing, and the ideas that
+          continue to shape my perspective. Whether I'm
+          analyzing emerging trends, studying financial
+          markets, or exploring how consumer behavior
+          influences brands, I'm always looking for ways
+          to connect creativity with commercial strategy.
+        </p>
+
+      </details>
+
+    </div>
+
+  </section>
+
+
+  <!-- 05 — EDUCATION AND SKILLS -->
+
+  <section class="about-toolkit">
+
+    <div class="about-kicker">
+      THE PROFESSIONAL SIDE OF ME
+    </div>
+
+    <h2 class="about-editorial-heading">
+      My little toolkit.
+    </h2>
+
+    <p class="about-section-intro">
+      The knowledge, tools and skills that help me
+      turn curiosity into something tangible.
+    </p>
+
+  <div class="about-toolkit-grid">
+
+  <!-- EDUCATION -->
+
+  <article class="about-education-card">
+
+    <div class="about-card-number">
+      01 / EDUCATION
+    </div>
+
+    <h3>Where I'm learning.</h3>
+
+    <h4>Rutgers, State University of New Jersey</h4>
+
+    <p>
+      Business Analytics and Information Technology
+      &amp; Finance
+    </p>
+
+    <div class="about-education-stats">
+
+      <div>
+        <strong>3.7</strong>
+        <span>GPA</span>
       </div>
+
+      <div>
+        <strong>2027</strong>
+        <span>GRADUATION</span>
+      </div>
+
     </div>
+
+    <div class="about-card-note">
+      Expected graduation: May 2027
+    </div>
+
+  </article>
+
+
+  <!-- DATA & ANALYTICS -->
+
+  <article class="about-skills-card">
+
+    <div class="about-card-number">
+      02 / DATA &amp; ANALYTICS
+    </div>
+
+    <h3>My analytical side.</h3>
+
+    <p>
+      From raw datasets to meaningful insights, these
+      are the tools and analytical methods I use to
+      uncover patterns, understand relationships and
+      support better business decisions.
+    </p>
+
+    <div class="about-skill-tags">
+
+      <span>Python</span>
+      <span>SQL</span>
+      <span>R</span>
+      <span>RStudio</span>
+      <span>Power BI</span>
+      <span>Tableau</span>
+      <span>Advanced Excel</span>
+      <span>Pandas</span>
+      <span>Jupyter Notebook</span>
+      <span>Anaconda</span>
+      <span>Data Visualization</span>
+      <span>Statistical Analysis</span>
+      <span>Regression Modeling</span>
+      <span>Time-Series Analysis</span>
+      <span>ARIMA</span>
+      <span>ETS</span>
+      <span>Decision Trees</span>
+      <span>Predictive Analytics</span>
+      <span>Dashboard Development</span>
+      <span>Data Validation</span>
+      <span>Data Modeling</span>
+      <span>Database Management</span>
+
+    </div>
+
+  </article>
+
+
+  <!-- TECHNOLOGY & AI -->
+
+  <article class="about-technology-card">
+
+    <div class="about-card-number">
+      03 / TECHNOLOGY &amp; AI
+    </div>
+
+    <h3>Building things digitally.</h3>
+
+    <p>
+      I enjoy exploring how technology can transform
+      ideas into practical solutions. From developing
+      interactive websites and financial data pipelines
+      to experimenting with AI-assisted workflows,
+      I am constantly expanding my technical toolkit.
+    </p>
+
+    <div class="about-skill-tags">
+
+      <span>Cloud Computing</span>
+      <span>SAP ERP — Coursework</span>
+      <span>GitHub</span>
+      <span>GitHub Pages</span>
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>Google Apps Script</span>
+      <span>Google Sheets</span>
+      <span>Claude AI</span>
+      <span>ChatGPT</span>
+      <span>AI-Assisted Development</span>
+      <span>Prompt Engineering</span>
+      <span>pytest</span>
+      <span>Data Pipelines</span>
+      <span>Web Development</span>
+      <span>Process Automation</span>
+
+    </div>
+
+  </article>
+
+
+  <!-- FINANCE -->
+
+  <article class="about-finance-card">
+
+    <div class="about-card-number">
+      04 / FINANCIAL INTELLIGENCE
+    </div>
+
+    <h3>Making numbers meaningful.</h3>
+
+    <p>
+      I approach finance as a way of understanding
+      how businesses create value, allocate resources,
+      evaluate opportunities and navigate uncertainty.
+      My interests extend beyond calculations to the
+      strategic implications behind financial decisions.
+    </p>
+
+    <div class="about-skill-tags">
+
+      <span>Financial Modeling</span>
+      <span>Financial Statement Analysis</span>
+      <span>Financial Reporting</span>
+      <span>Financial Forecasting</span>
+      <span>Corporate Finance</span>
+      <span>Investment Research</span>
+      <span>Capital Allocation</span>
+      <span>ROI Analysis</span>
+      <span>Cash Flow Analysis</span>
+      <span>FP&amp;A Fundamentals</span>
+      <span>Scenario Analysis</span>
+      <span>Sensitivity Analysis</span>
+      <span>Risk Assessment</span>
+      <span>Accounting Validation</span>
+      <span>Cost-Volume-Profit Analysis</span>
+      <span>Break-Even Analysis</span>
+      <span>Behavioral Finance</span>
+
+    </div>
+
+  </article>
+
+
+  <!-- BUSINESS & STRATEGY -->
+
+  <article class="about-strategy-card">
+
+    <div class="about-card-number">
+      05 / BUSINESS &amp; STRATEGY
+    </div>
+
+    <h3>Turning insights into ideas.</h3>
+
+    <p>
+      Understanding the numbers is only the beginning.
+      What interests me most is translating those insights
+      into better decisions, identifying overlooked growth
+      opportunities and connecting consumer behavior with
+      commercial strategy.
+    </p>
+
+    <div class="about-skill-tags">
+
+      <span>Business Analysis</span>
+      <span>Growth Strategy</span>
+      <span>Brand Strategy</span>
+      <span>Consumer Behavior</span>
+      <span>Market Research</span>
+      <span>Competitive Analysis</span>
+      <span>Pricing Strategy</span>
+      <span>Marketing Analytics</span>
+      <span>Digital Marketing</span>
+      <span>Marketing ROI</span>
+      <span>Trend Forecasting</span>
+      <span>Requirements Gathering</span>
+      <span>Requirements Analysis</span>
+      <span>Process Mapping</span>
+      <span>Process Improvement</span>
+      <span>Workflow Analysis</span>
+      <span>KPI Reporting</span>
+      <span>Strategic Planning</span>
+      <span>Business Case Development</span>
+      <span>Research &amp; Reporting</span>
+
+    </div>
+
+  </article>
+
+
+  <!-- RESEARCH & CREATIVE TOOLS -->
+
+  <article class="about-research-tools-card">
+
+    <div class="about-card-number">
+      06 / RESEARCH &amp; CREATIVE TOOLS
+    </div>
+
+    <h3>Where curiosity meets creativity.</h3>
+
+    <p>
+      Research and creativity allow me to explore
+      questions from different perspectives. I use
+      a combination of consumer research, financial
+      information, visual storytelling and presentation
+      tools to communicate ideas more effectively.
+    </p>
+
+    <div class="about-skill-tags">
+
+      <span>Google Trends</span>
+      <span>Yahoo Finance</span>
+      <span>SEC EDGAR</span>
+      <span>Qualtrics</span>
+      <span>Survey Design</span>
+      <span>Quantitative Research</span>
+      <span>Qualitative Research</span>
+      <span>Research Synthesis</span>
+      <span>PowerPoint</span>
+      <span>Microsoft Word</span>
+      <span>Procreate</span>
+      <span>Content Strategy</span>
+      <span>Visual Storytelling</span>
+
+    </div>
+
+  </article>
+
+
+  <!-- HUMAN SKILLS -->
+
+  <article class="about-people-card">
+
+    <div class="about-card-number">
+      07 / THE HUMAN SKILLS
+    </div>
+
+    <h3>Because business is about people.</h3>
+
+    <p>
+      Behind every business decision are people with
+      different perspectives, expectations and goals.
+      I value the ability to listen, communicate,
+      collaborate and approach problems with both
+      analytical thinking and empathy.
+    </p>
+
+    <div class="about-skill-tags">
+
+      <span>Leadership</span>
+      <span>Communication</span>
+      <span>Stakeholder Management</span>
+      <span>Stakeholder Analysis</span>
+      <span>Executive Communication</span>
+      <span>Cross-Functional Collaboration</span>
+      <span>Team Management</span>
+      <span>Detail Orientation</span>
+      <span>Problem Solving</span>
+      <span>Critical Thinking</span>
+      <span>Decision-Making</span>
+      <span>Interviewing</span>
+      <span>Mentorship</span>
+      <span>Adaptability</span>
+
+    </div>
+
+  </article>
+
+
+  <!-- CERTIFICATIONS -->
+
+  <article class="about-certifications-card">
+
+    <div class="about-card-number">
+      08 / ALWAYS LEARNING
+    </div>
+
+    <h3>Curiosity doesn't graduate.</h3>
+
+    <p>
+      Beyond my university coursework, I continue
+      exploring new disciplines through professional
+      certifications, independent research and
+      hands-on projects.
+    </p>
+
+    <div class="about-skill-tags">
+
+      <span>Financial Modeling</span>
+      <span>SQL for Data Analysis</span>
+      <span>HubSpot Marketing Analytics</span>
+      <span>Introduction to Strategy Consulting</span>
+      <span>Google Foundations of Digital Marketing &amp; E-Commerce</span>
+      <span>Ethics in Corporate Governance</span>
+      <span>Artificial Intelligence for Cyber Security</span>
+      <span>Entrepreneurship Program</span>
+      <span>Strategic Thinking</span>
+
+    </div>
+
+    <div class="about-card-note">
+      Always a work in progress, in the best way. ♡
+    </div>
+
+  </article>
+
+</div>
+  </section>
+
+
+  <!-- 06 — INTERACTIVE PERSONAL QUESTIONS -->
+
+  <section class="about-curiosity">
+
+    <div class="about-kicker">
+      LET'S GET A LITTLE CURIOUS
+    </div>
+
+    <h2 class="about-editorial-heading">
+      Curious about me?
+    </h2>
+
+    <p class="about-section-intro">
+      A few questions I'd probably ask myself, too.
+      Click on any question to discover a little more.
+    </p>
+
+    <div class="about-question-list">
+
+
+      <details class="about-question">
+
+        <summary>
+          Why fashion and finance?
+        </summary>
+
+        <p>
+          Because fashion is more than aesthetics.
+          It reflects consumer psychology, cultural shifts,
+          pricing power and business strategy. I'm
+          interested in understanding the commercial
+          story behind the creative one. Combining
+          fashion with finance allows me to explore
+          how something intangible, like desirability,
+          can influence measurable business performance.
+        </p>
+
+      </details>
+
+
+      <details class="about-question">
+
+        <summary>
+          What kind of problems excite me?
+        </summary>
+
+        <p>
+          Problems that don't have an obvious answer.
+          I enjoy identifying overlooked opportunities,
+          questioning existing strategies and connecting
+          insights across different industries. I'm
+          especially interested in situations where the
+          conventional solution might not necessarily
+          be the best one.
+        </p>
+
+      </details>
+
+
+      <details class="about-question">
+
+        <summary>
+          What am I working towards?
+        </summary>
+
+        <p>
+          My goal is to build a career where I can
+          contribute to the future of the fashion industry
+          by helping brands make smarter, more informed
+          decisions through data, innovation, and
+          strategic thinking.
+        </p>
+
+        <p>
+          I want to combine strategic thinking, financial
+          intelligence and creativity to help businesses
+          grow, innovate and better understand their
+          customers, while continuing to learn and
+          challenge my own perspectives.
+        </p>
+
+      </details>
+
+
+      <details class="about-question">
+
+        <summary>
+          What makes a good strategist?
+        </summary>
+
+        <p>
+          Curiosity, adaptability and the willingness
+          to question your own assumptions. I believe
+          a good strategy isn't just intellectually
+          impressive; it needs to work in reality.
+          Understanding people, recognizing uncertainty
+          and knowing when to change direction are
+          just as important as understanding the numbers.
+        </p>
+
+      </details>
+
+    </div>
+
+  </section>
+
+
+  <!-- 07 — INVITATION TO EXPLORE -->
+
+  <section class="about-explore-more">
+
+    <div class="about-kicker">
+      THERE'S MORE TO THE STORY
+    </div>
+
+    <h2>
+      Don't just get to know me.<br>
+      <em>Get to know how I think.</em>
+    </h2>
+
+    <p>
+      Explore the things I've built, the questions
+      I'm researching and the opinions I'm still forming.
+    </p>
+
+    <div class="about-explore-buttons">
+
+      <button type="button" onclick="go('work')">
+        My Work →
+      </button>
+
+      <button type="button" onclick="go('research')">
+        My Research →
+      </button>
+
+      <button type="button" onclick="go('opinions')">
+        My Opinions →
+      </button>
+
+    </div>
+
+  </section>
+
+</div>
   </div>
   <div class="footer">
     <div class="footer-bottom"><span class="footer-copy">© 2026 Chelsy Shah</span><button class="footer-link" onclick="go('home')" style="color:var(--sage-light)">← Home</button></div>
