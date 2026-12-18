@@ -8462,6 +8462,549 @@ nav {
 }
 
 /* END HOME EXPLORATION SCRAPBOOK */
+  /* ==========================================
+   HOME — FINAL SCRAPBOOK REFINEMENTS
+   ========================================== */
+
+/* Compact section and realistic paper texture */
+
+#p-home > .section:has(> .explore-grid) {
+  position: relative;
+  background:
+    url('scrapbook-texture.png')
+    center / 750px auto repeat,
+    #591B32 !important;
+
+  padding: 48px 6.5% 80px !important;
+  overflow: hidden;
+}
+
+
+/* Torn paper divider above the section */
+
+#p-home > .section:has(> .explore-grid)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 38px;
+
+  background:
+    url('scrapbook-divider.png')
+    center / 100% 100% no-repeat;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+
+/* WHAT I EXPLORE paper label */
+
+#p-home > .section:has(> .explore-grid)
+> .eyebrow {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  padding: 12px 26px;
+}
+
+
+/* ==========================================
+   COMPACT HEADING AREA
+   ========================================== */
+
+#p-home .scrapbook-heading {
+  display: block;
+  position: relative;
+
+  min-height: 92px;
+  margin-bottom: 24px;
+}
+
+#p-home .scrapbook-heading .section-title {
+  max-width: 65%;
+  font-size: clamp(28px, 3.1vw, 46px);
+  font-weight: 700;
+  line-height: 1.15;
+  padding-top: 5px;
+  margin: 0 !important;
+}
+
+
+/* Hand-drawn underline */
+
+#p-home .scrapbook-heading .section-title::after {
+  width: 150px;
+  height: 8px;
+  right: 8px;
+  bottom: -15px;
+  border-top: 2px solid #9DE5DF;
+}
+
+
+/* ==========================================
+   HANDWRITTEN NOTE — HIGHER POSITION
+   ========================================== */
+
+#p-home .scrapbook-handwriting {
+  position: absolute;
+
+  top: -58px;
+  left: 64%;
+
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1;
+  white-space: nowrap;
+
+  color: #FFF8F1;
+  z-index: 4;
+}
+
+#p-home .scrapbook-arrow {
+  left: -44px;
+  top: 16px;
+  font-size: 35px;
+}
+
+
+/* ==========================================
+   POLAROID & VINTAGE TICKET
+   ========================================== */
+
+#p-home .scrapbook-memory {
+  position: absolute;
+
+  right: -10px;
+  top: -76px;
+
+  width: 25%;
+  min-width: 0;
+  height: 170px;
+}
+
+
+/* Polaroid */
+
+#p-home .scrapbook-polaroid {
+  width: 43%;
+  right: 45%;
+  top: 0;
+
+  padding: 7px 7px 17px;
+  transform: rotate(10deg);
+  z-index: 2;
+}
+
+#p-home .scrapbook-polaroid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+
+/* Smaller ticket beside the photograph */
+
+#p-home .scrapbook-ticket-image {
+  position: absolute;
+
+  width: 46%;
+  height: auto;
+
+  top: 48px;
+  right: 0;
+
+  transform: rotate(-7deg);
+
+  filter:
+    drop-shadow(2px 4px 4px rgba(0,0,0,.2));
+
+  animation: scrapbookTicketFloat
+    6s ease-in-out infinite;
+
+  z-index: 4;
+}
+
+@keyframes scrapbookTicketFloat {
+  0%, 100% {
+    transform: rotate(-7deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-5deg) translateY(-3px);
+  }
+}
+
+
+/* Ivory blossom near Polaroid */
+
+#p-home .scrapbook-blossom {
+  position: absolute;
+
+  width: 53px;
+  height: auto;
+
+  left: 0;
+  top: 112px;
+
+  z-index: 5;
+  pointer-events: none;
+
+  filter:
+    drop-shadow(1px 2px 3px rgba(0,0,0,.15));
+}
+
+
+/* Sparkle beside photograph */
+
+#p-home .scrapbook-sparkle {
+  right: 25%;
+  top: -72px;
+
+  font-size: 27px;
+  color: #FFF8F1;
+}
+
+
+/* ==========================================
+   PRESSED FLOWERS — LEFT EDGE
+   ========================================== */
+
+#p-home .scrapbook-flowers {
+  position: absolute;
+
+  left: -12px;
+  top: 245px;
+
+  width: clamp(55px, 7vw, 108px);
+  height: auto;
+
+  transform-origin: bottom left;
+
+  animation: scrapbookFlowerSway
+    7s ease-in-out infinite;
+
+  pointer-events: none;
+  z-index: 2;
+
+  filter:
+    drop-shadow(1px 3px 3px rgba(0,0,0,.15));
+}
+
+@keyframes scrapbookFlowerSway {
+  0%, 100% {
+    transform: rotate(-1deg);
+  }
+
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+
+/* ==========================================
+   COMPACT SCRAPBOOK CARDS
+   ========================================== */
+
+#p-home > .section:has(> .explore-grid)
+.explore-grid {
+  gap: 24px 20px;
+  padding: 5px 0 10px;
+}
+
+
+/* Subtle paper texture on cards */
+
+#p-home > .section:has(> .explore-grid)
+.exp-card {
+  background:
+    radial-gradient(
+      ellipse at 20% 10%,
+      rgba(176,131,86,.06),
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      110deg,
+      transparent 0 3px,
+      rgba(89,27,50,.012) 4px,
+      transparent 5px
+    ),
+    #FFF8F1 !important;
+
+  padding: 8px 8px 12px;
+
+  box-shadow:
+    2px 4px 10px rgba(0,0,0,.22);
+}
+
+
+/* Reduce photograph height slightly */
+
+#p-home .explore-grid .exp-card-img {
+  height: clamp(105px, 9vw, 150px);
+}
+
+
+/* Compact text area */
+
+#p-home .explore-grid .exp-card-body {
+  padding: 9px 8px 3px !important;
+}
+
+#p-home .explore-grid .exp-card h3 {
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+
+#p-home .explore-grid .exp-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+
+/* Smaller, softer torn edges */
+
+#p-home .explore-grid .exp-card::after {
+  height: 7px;
+  bottom: -4px;
+}
+
+
+/* ==========================================
+   PINK RIBBON BOW
+   ========================================== */
+
+#p-home .scrapbook-bow {
+  position: absolute;
+
+  right: 12px;
+  bottom: 15px;
+
+  width: clamp(85px, 11vw, 155px);
+  height: auto;
+
+  transform: rotate(-6deg);
+  transform-origin: 50% 30%;
+
+  animation: scrapbookBowSway
+    7s ease-in-out infinite;
+
+  z-index: 6;
+  pointer-events: none;
+}
+
+@keyframes scrapbookBowSway {
+  0%, 100% {
+    transform: rotate(-6deg);
+  }
+
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+
+/* ==========================================
+   TORN PAPER BOTTOM TRANSITION
+   ========================================== */
+
+#p-home > .section:has(> .explore-grid)::after {
+  height: 22px;
+  background: #E0F5F1;
+}
+
+
+/* Coordinate beginning of Current Research */
+
+#p-home > .section:has(> .research-block) {
+  background: #E0F5F1 !important;
+  border-top: none !important;
+}
+
+#p-home > .section:has(> .research-block)
+> .eyebrow,
+
+#p-home > .section:has(> .research-block)
+> .section-title {
+  color: #591B32 !important;
+  -webkit-text-fill-color: #591B32 !important;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width:1100px) {
+
+  #p-home .scrapbook-heading {
+    min-height: 125px;
+  }
+
+  #p-home .scrapbook-heading .section-title {
+    max-width: 58%;
+  }
+
+  #p-home .scrapbook-handwriting {
+    left: 61%;
+    top: -35px;
+    font-size: 26px;
+  }
+
+  #p-home .scrapbook-memory {
+    top: 22px;
+    right: -8px;
+    width: 29%;
+  }
+
+  #p-home .scrapbook-blossom {
+    width: 38px;
+    top: 82px;
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width:900px) {
+
+  #p-home > .section:has(> .explore-grid) {
+    padding: 40px 25px 65px !important;
+  }
+
+  #p-home .scrapbook-heading {
+    min-height: 230px;
+    margin-bottom: 18px;
+  }
+
+  #p-home .scrapbook-heading .section-title {
+    max-width: 100%;
+    width: 100%;
+    font-size: 30px;
+  }
+
+  #p-home .scrapbook-handwriting {
+    top: auto;
+    bottom: 35px;
+    left: 5%;
+    margin-left: 0;
+    font-size: 29px;
+  }
+
+  #p-home .scrapbook-memory {
+    top: auto;
+    bottom: 0;
+    right: 0;
+    width: 46%;
+    height: 150px;
+  }
+
+  #p-home .scrapbook-polaroid {
+    top: 0;
+    right: 45%;
+  }
+
+  #p-home .scrapbook-ticket-image {
+    top: 40px;
+    width: 48%;
+  }
+
+  #p-home .scrapbook-sparkle {
+    top: auto;
+    bottom: 105px;
+    right: 48%;
+  }
+
+  #p-home .scrapbook-blossom {
+    width: 35px;
+    top: 90px;
+  }
+
+  #p-home .scrapbook-flowers {
+    width: 48px;
+    left: -16px;
+    top: 320px;
+  }
+
+  #p-home .explore-grid .exp-card-img {
+    height: 135px;
+  }
+
+}
+
+
+@media (max-width:500px) {
+
+  #p-home > .section:has(> .explore-grid) {
+    padding: 35px 18px 55px !important;
+  }
+
+  #p-home .scrapbook-heading .section-title {
+    font-size: 27px;
+  }
+
+  #p-home .scrapbook-heading {
+    min-height: 240px;
+  }
+
+  #p-home .scrapbook-memory {
+    width: 48%;
+    height: 130px;
+  }
+
+  #p-home .scrapbook-handwriting {
+    font-size: 25px;
+  }
+
+  #p-home .scrapbook-flowers {
+    display: none;
+  }
+
+  #p-home > .section:has(> .explore-grid)
+  .explore-grid {
+    gap: 20px 12px;
+  }
+
+  #p-home .explore-grid .exp-card-img {
+    height: 105px;
+  }
+
+  #p-home .explore-grid .exp-card h3 {
+    font-size: 16px;
+  }
+
+  #p-home .explore-grid .exp-card p {
+    font-size: 12px;
+  }
+
+  #p-home .scrapbook-bow {
+    width: 85px;
+    bottom: 8px;
+  }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #p-home .scrapbook-ticket-image,
+  #p-home .scrapbook-flowers,
+  #p-home .scrapbook-bow,
+  #p-home .scrapbook-handwriting,
+  #p-home .scrapbook-sparkle {
+    animation: none !important;
+  }
+
+}
+
+/* END FINAL SCRAPBOOK REFINEMENTS */
 </style>
 </head>
 <body>
@@ -8526,7 +9069,7 @@ nav {
   <!-- 2 · WHAT I EXPLORE -->
   <div class="section" style="background:var(--plaster)">
     <span class="eyebrow">What I explore</span>
-    <div class="scrapbook-heading">
+   <div class="scrapbook-heading">
 
   <h2 class="section-title">
     The intersections that fascinate me
@@ -8544,19 +9087,35 @@ nav {
       <span class="scrapbook-paperclip"></span>
     </div>
 
-    <div class="scrapbook-ticket">
-      <div class="ticket-plane">✈</div>
-      <span>ONE WAY TICKET</span>
-      <small>TO YOUR</small>
-      <strong>DREAM</strong>
-      <div class="ticket-heart">♡</div>
-    </div>
+    <img
+      class="scrapbook-ticket-image"
+      src="dreamland-ticket.png"
+      alt="One way ticket to your dreamland"
+    >
+
+    <img
+      class="scrapbook-blossom"
+      src="scrapbook-blossom.png"
+      alt=""
+    >
 
   </div>
 
-  <span class="scrapbook-sparkle">✧</span>
+  <span class="scrapbook-sparkle" aria-hidden="true">✧</span>
 
 </div>
+
+<img
+  class="scrapbook-flowers"
+  src="scrapbook-flowers.png"
+  alt=""
+>
+
+<img
+  class="scrapbook-bow"
+  src="scrapbook-bow.png"
+  alt=""
+>
     <div class="explore-grid">
       <div class="exp-card">
         <div class="exp-card-img img-ph" style="background:url('fashion_trend_forecasting.jpg') center/cover no-repeat">
