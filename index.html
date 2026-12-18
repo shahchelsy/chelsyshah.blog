@@ -7592,6 +7592,876 @@ nav {
 }
 
 /* END NAVBAR COLOR REFINEMENT */
+/* ==========================================
+   HOME — EDITORIAL EXPLORATION SCRAPBOOK
+   ========================================== */
+
+#p-home > .section:has(> .explore-grid) {
+  --scrap-wine: #591B32;
+  --scrap-aqua: #9DE5DF;
+  --scrap-paper: #FFF8F1;
+
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse at 20% 15%,
+      rgba(255,255,255,.035),
+      transparent 55%
+    ),
+    repeating-linear-gradient(
+      115deg,
+      transparent 0px,
+      rgba(255,255,255,.012) 1px,
+      transparent 3px
+    ),
+    #591B32 !important;
+
+  padding: 55px 5% 70px !important;
+  overflow: hidden;
+  border: none !important;
+}
+
+
+/* WHAT I EXPLORE — TORN PAPER LABEL */
+
+#p-home > .section:has(> .explore-grid)
+> .eyebrow {
+
+  display: inline-block;
+  position: relative;
+
+  background: var(--scrap-paper) !important;
+  color: var(--scrap-wine) !important;
+
+  padding: 12px 28px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .25em;
+
+  transform: rotate(-3deg);
+  margin-bottom: 16px;
+  border-radius: 3px;
+
+  box-shadow: 2px 4px 8px rgba(0,0,0,.18);
+}
+
+
+/* Pink gingham tape */
+
+#p-home > .section:has(> .explore-grid)
+> .eyebrow::before {
+
+  content: "";
+  position: absolute;
+
+  width: 82px;
+  height: 25px;
+
+  top: -12px;
+  left: -17px;
+
+  background-color: #F5DCE5;
+
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(158,75,97,.22) 0 6px,
+      transparent 6px 12px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(158,75,97,.22) 0 6px,
+      transparent 6px 12px
+    );
+
+  transform: rotate(-12deg);
+  opacity: .95;
+
+  clip-path: polygon(
+    2% 0, 98% 3%, 96% 20%, 100% 38%,
+    97% 57%, 100% 80%, 96% 100%,
+    0 97%, 3% 77%, 0 53%, 3% 25%
+  );
+}
+
+
+/* ==========================================
+   HEADING AREA
+   ========================================== */
+
+#p-home .scrapbook-heading {
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  min-height: 145px;
+  margin-bottom: 36px;
+}
+
+#p-home .scrapbook-heading .section-title {
+
+  position: relative;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+
+  color: var(--scrap-aqua) !important;
+  -webkit-text-fill-color: var(--scrap-aqua);
+
+  max-width: 66%;
+  margin: 0 !important;
+}
+
+
+/* Hand-drawn underline */
+
+#p-home .scrapbook-heading .section-title::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 120px;
+  height: 10px;
+
+  right: 12px;
+  bottom: -16px;
+
+  border-top: 2px solid #9DE5DF;
+  border-radius: 50%;
+
+  transform: rotate(-3deg);
+}
+
+
+/* ==========================================
+   HANDWRITTEN NOTE
+   ========================================== */
+
+#p-home .scrapbook-handwriting {
+
+  position: relative;
+
+  flex-shrink: 0;
+
+  font-family: 'Caveat', cursive;
+  font-size: clamp(24px, 2.7vw, 38px);
+  font-weight: 500;
+  line-height: .95;
+
+  color: #FFF8F1;
+
+  transform: rotate(-8deg);
+
+  animation: scrapbookNote 5s ease-in-out infinite;
+}
+
+#p-home .scrapbook-arrow {
+
+  position: absolute;
+  left: -36px;
+  top: 10px;
+
+  font-size: 35px;
+  color: #FFF8F1;
+}
+
+@keyframes scrapbookNote {
+
+  0%, 100% {
+    transform: rotate(-8deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-5deg) translateY(-4px);
+  }
+
+}
+
+
+/* ==========================================
+   POLAROID & DREAMLAND TICKET
+   ========================================== */
+
+#p-home .scrapbook-memory {
+
+  position: relative;
+  flex: 1;
+
+  min-width: 170px;
+  height: 150px;
+
+  margin-left: auto;
+}
+
+#p-home .scrapbook-polaroid {
+
+  position: absolute;
+
+  width: 125px;
+  right: 35px;
+  top: -30px;
+
+  background: #FFF8F1;
+
+  padding: 8px 8px 20px;
+
+  transform: rotate(11deg);
+
+  box-shadow: 3px 6px 12px rgba(0,0,0,.25);
+
+  transition: transform .4s ease;
+}
+
+#p-home .scrapbook-polaroid img {
+
+  display: block;
+  width: 100%;
+  height: 115px;
+
+  object-fit: cover;
+}
+
+#p-home .scrapbook-polaroid:hover {
+
+  transform: rotate(0deg) scale(1.08);
+  z-index: 5;
+}
+
+
+/* Gold paperclip */
+
+#p-home .scrapbook-paperclip {
+
+  position: absolute;
+
+  width: 14px;
+  height: 43px;
+
+  border: 3px solid #C9A76B;
+  border-radius: 12px;
+
+  left: 12px;
+  top: -10px;
+
+  transform: rotate(8deg);
+
+  box-shadow: 1px 2px 3px rgba(0,0,0,.18);
+}
+
+#p-home .scrapbook-paperclip::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 7px;
+  height: 31px;
+
+  left: 1px;
+  top: 1px;
+
+  border: 2px solid #E2C58D;
+  border-radius: 9px;
+  border-top-color: transparent;
+}
+
+
+/* Vintage Dreamland ticket */
+
+#p-home .scrapbook-ticket {
+
+  position: absolute;
+
+  bottom: 2px;
+  right: -8px;
+  z-index: 4;
+
+  width: 145px;
+
+  padding: 12px 10px;
+
+  text-align: center;
+
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(89,27,50,.025) 0 1px,
+      transparent 1px 4px
+    ),
+    #F3E3C9;
+
+  color: #591B32;
+
+  border: 3px double #A16F66;
+  outline: 3px solid #F3E3C9;
+
+  font-family: 'Playfair Display', serif;
+
+  transform: rotate(-9deg);
+
+  box-shadow: 2px 4px 10px rgba(0,0,0,.25);
+
+  animation: dreamlandTicket 6s ease-in-out infinite;
+}
+
+#p-home .scrapbook-ticket span {
+
+  display: block;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+#p-home .scrapbook-ticket small {
+
+  display: block;
+
+  font-size: 9px;
+  letter-spacing: .16em;
+
+  margin-top: 3px;
+}
+
+#p-home .scrapbook-ticket strong {
+
+  display: block;
+
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+#p-home .ticket-plane {
+
+  font-size: 19px;
+  margin-bottom: 2px;
+}
+
+#p-home .ticket-heart {
+
+  font-size: 16px;
+  line-height: 1;
+  margin-top: 5px;
+}
+
+@keyframes dreamlandTicket {
+
+  0%, 100% {
+    transform: rotate(-9deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-6deg) translateY(-3px);
+  }
+
+}
+
+
+/* ==========================================
+   EIGHT SCRAPBOOK CARDS
+   ========================================== */
+
+#p-home > .section:has(> .explore-grid)
+.explore-grid {
+
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 28px 22px;
+
+  padding: 10px 3px 15px;
+
+  background: transparent !important;
+}
+
+
+/* Polaroid paper effect */
+
+#p-home > .section:has(> .explore-grid)
+.exp-card {
+
+  position: relative;
+
+  background: var(--scrap-paper) !important;
+
+  padding: 9px 9px 16px;
+
+  border: none !important;
+  border-radius: 9px 12px 5px 8px !important;
+
+  overflow: visible !important;
+
+  box-shadow:
+    2px 5px 12px rgba(0,0,0,.24),
+    inset 0 0 18px rgba(139,91,47,.04);
+
+  transform: rotate(-1.1deg);
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+
+/* Slightly irregular placements */
+
+#p-home .explore-grid .exp-card:nth-child(2n) {
+  transform: rotate(1deg);
+}
+
+#p-home .explore-grid .exp-card:nth-child(3n) {
+  transform: rotate(-.5deg);
+}
+
+
+/* Hover animation */
+
+#p-home .explore-grid .exp-card:hover,
+#p-home .explore-grid .exp-card:focus-within {
+
+  transform: translateY(-7px) rotate(0deg);
+
+  box-shadow: 4px 14px 24px rgba(0,0,0,.3);
+
+  z-index: 5;
+}
+
+
+/* Torn paper bottom edge */
+
+#p-home .explore-grid .exp-card::after {
+
+  content: "";
+
+  position: absolute;
+
+  bottom: -7px;
+  left: 0;
+  right: 0;
+
+  height: 10px;
+
+  background: var(--scrap-paper);
+
+  clip-path: polygon(
+    0 0, 100% 0, 100% 45%,
+    97% 72%, 93% 49%, 89% 85%,
+    84% 63%, 80% 94%, 75% 60%,
+    70% 83%, 66% 51%, 61% 100%,
+    57% 67%, 52% 89%, 47% 55%,
+    42% 88%, 38% 64%, 33% 100%,
+    28% 60%, 23% 81%, 18% 50%,
+    13% 88%, 8% 60%, 4% 92%, 0 60%
+  );
+
+  pointer-events: none;
+}
+
+
+/* Original eight photographs */
+
+#p-home .explore-grid .exp-card-img {
+
+  height: 155px;
+
+  border-radius: 6px !important;
+
+  overflow: hidden;
+}
+
+#p-home .explore-grid .exp-card-icon {
+
+  display: none;
+}
+
+
+/* Paper card text */
+
+#p-home .explore-grid .exp-card-body {
+
+  background: transparent !important;
+
+  padding: 13px 9px 4px !important;
+}
+
+#p-home .explore-grid .exp-card h3 {
+
+  color: #591B32 !important;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+
+  margin-bottom: 7px;
+}
+
+#p-home .explore-grid .exp-card p {
+
+  color: #292323 !important;
+
+  font-family: 'DM Sans', sans-serif;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* Aqua category labels */
+
+#p-home .explore-grid .exp-card .label {
+
+  background: #9DE5DF !important;
+  color: #591B32 !important;
+
+  border: none !important;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+
+  padding: 6px 11px;
+
+  border-radius: 20px;
+
+  margin-left: auto;
+}
+
+
+/* ==========================================
+   DECORATIVE TAPE & GOLD PIN
+   ========================================== */
+
+#p-home .explore-grid .exp-card:nth-child(3)::before,
+#p-home .explore-grid .exp-card:nth-child(5)::before,
+#p-home .explore-grid .exp-card:nth-child(6)::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 78px;
+  height: 25px;
+
+  top: -11px;
+  left: 35%;
+
+  background: #E9B7C4;
+
+  opacity: .92;
+
+  transform: rotate(-7deg);
+
+  z-index: 6;
+
+  box-shadow: 0 2px 3px rgba(0,0,0,.08);
+
+  clip-path: polygon(
+    2% 0, 98% 3%, 96% 20%, 100% 38%,
+    97% 57%, 100% 80%, 96% 100%,
+    0 97%, 3% 77%, 0 53%, 3% 25%
+  );
+
+  pointer-events: none;
+}
+
+
+/* Vintage cream tape */
+
+#p-home .explore-grid .exp-card:nth-child(5)::before {
+
+  background: #E9D9A6;
+
+  transform: rotate(6deg);
+}
+
+
+/* Bottom corner tape */
+
+#p-home .explore-grid .exp-card:nth-child(6)::before {
+
+  top: auto;
+  bottom: -10px;
+  left: auto;
+  right: 0;
+
+  transform: rotate(-12deg);
+}
+
+
+/* Gold drawing pin */
+
+#p-home .explore-grid .exp-card:nth-child(2)::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 19px;
+  height: 19px;
+
+  top: -9px;
+  left: 48%;
+
+  background: radial-gradient(
+    circle at 32% 25%,
+    #F9DEA0,
+    #C99B46 60%,
+    #997333
+  );
+
+  border-radius: 50%;
+
+  box-shadow: 2px 4px 5px rgba(0,0,0,.28);
+
+  z-index: 7;
+}
+
+
+/* Paperclip on AI card */
+
+#p-home .explore-grid .exp-card:nth-child(7)::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 13px;
+  height: 39px;
+
+  border: 3px solid #D5B373;
+  border-radius: 12px;
+
+  right: 22px;
+  top: -13px;
+
+  transform: rotate(7deg);
+
+  box-shadow: 1px 2px 3px rgba(0,0,0,.16);
+
+  z-index: 7;
+
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   HAND-DRAWN SPARKLES
+   ========================================== */
+
+#p-home .scrapbook-sparkle {
+
+  position: absolute;
+
+  right: 20%;
+  top: -20px;
+
+  font-size: 28px;
+  color: #FFF8F1;
+
+  animation: scrapbookTwinkle 3s ease-in-out infinite;
+}
+
+@keyframes scrapbookTwinkle {
+
+  0%, 100% {
+    opacity: .45;
+    transform: scale(.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+}
+
+
+/* ==========================================
+   TORN PAPER SECTION TRANSITION
+   ========================================== */
+
+#p-home > .section:has(> .explore-grid)::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: -1px;
+
+  height: 18px;
+
+  background: #E0F5F1;
+
+  clip-path: polygon(
+    0 55%, 4% 25%, 8% 10%, 12% 35%,
+    17% 45%, 22% 20%, 27% 58%,
+    32% 48%, 37% 68%, 42% 32%,
+    47% 52%, 52% 38%, 57% 64%,
+    62% 38%, 67% 48%, 72% 21%,
+    77% 52%, 82% 35%, 87% 58%,
+    92% 25%, 96% 42%, 100% 10%,
+    100% 100%, 0 100%
+  );
+
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   TABLET & MOBILE
+   ========================================== */
+
+@media (max-width:1100px) {
+
+  #p-home .scrapbook-heading {
+
+    flex-wrap: wrap;
+
+    min-height: 180px;
+  }
+
+  #p-home .scrapbook-heading .section-title {
+
+    max-width: 65%;
+  }
+
+  #p-home .scrapbook-memory {
+
+    min-width: 140px;
+  }
+
+}
+
+@media (max-width:900px) {
+
+  #p-home > .section:has(> .explore-grid)
+  .explore-grid {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #p-home .scrapbook-heading .section-title {
+
+    max-width: 100%;
+    width: 100%;
+  }
+
+  #p-home .scrapbook-memory {
+
+    height: 160px;
+  }
+
+  #p-home .scrapbook-polaroid {
+
+    top: 0;
+  }
+
+  #p-home .scrapbook-handwriting {
+
+    margin-left: 25px;
+  }
+
+}
+
+@media (max-width:500px) {
+
+  #p-home > .section:has(> .explore-grid) {
+
+    padding: 35px 20px 45px !important;
+  }
+
+  #p-home > .section:has(> .explore-grid)
+  .explore-grid {
+
+    gap: 25px 12px;
+  }
+
+  #p-home .explore-grid .exp-card-img {
+
+    height: 115px;
+  }
+
+  #p-home .explore-grid .exp-card h3 {
+
+    font-size: 16px;
+  }
+
+  #p-home .explore-grid .exp-card p {
+
+    font-size: 12px;
+  }
+
+  #p-home .scrapbook-heading {
+
+    gap: 25px;
+  }
+
+  #p-home .scrapbook-handwriting {
+
+    font-size: 25px;
+  }
+
+  #p-home .scrapbook-arrow {
+
+    display: none;
+  }
+
+  #p-home .scrapbook-memory {
+
+    min-width: 130px;
+  }
+
+  #p-home .scrapbook-ticket {
+
+    width: 115px;
+
+    right: -5px;
+  }
+
+  #p-home .scrapbook-polaroid {
+
+    width: 105px;
+
+    right: 20px;
+  }
+
+}
+
+
+/* Accessibility — reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #p-home .scrapbook-handwriting,
+  #p-home .scrapbook-ticket,
+  #p-home .scrapbook-sparkle {
+
+    animation: none !important;
+  }
+
+  #p-home .explore-grid .exp-card {
+
+    transition: none !important;
+  }
+
+}
+
+/* END HOME EXPLORATION SCRAPBOOK */
 </style>
 </head>
 <body>
@@ -7656,7 +8526,37 @@ nav {
   <!-- 2 · WHAT I EXPLORE -->
   <div class="section" style="background:var(--plaster)">
     <span class="eyebrow">What I explore</span>
-    <h2 class="section-title">The intersections that fascinate me</h2>
+    <div class="scrapbook-heading">
+
+  <h2 class="section-title">
+    The intersections that fascinate me
+  </h2>
+
+  <div class="scrapbook-handwriting">
+    <span class="scrapbook-arrow">⤴</span>
+    It's never<br>too much ♡
+  </div>
+
+  <div class="scrapbook-memory">
+
+    <div class="scrapbook-polaroid">
+      <img src="dreamland.jpg" alt="A little piece of dreamland">
+      <span class="scrapbook-paperclip"></span>
+    </div>
+
+    <div class="scrapbook-ticket">
+      <div class="ticket-plane">✈</div>
+      <span>ONE WAY TICKET</span>
+      <small>TO YOUR</small>
+      <strong>DREAM</strong>
+      <div class="ticket-heart">♡</div>
+    </div>
+
+  </div>
+
+  <span class="scrapbook-sparkle">✧</span>
+
+</div>
     <div class="explore-grid">
       <div class="exp-card">
         <div class="exp-card-img img-ph" style="background:url('fashion_trend_forecasting.jpg') center/cover no-repeat">
