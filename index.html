@@ -2259,6 +2259,66 @@ nav{background: #E0F5F1 !important;border-bottom: 1px solid #9DE5DF !important;}
   #home-brand-atelier .atelier-card-inner, #home-brand-atelier .atelier-postcard{transition: none !important;}
 }
 /* END THE BUSINESS OF WANTING */
+/* ── THE BUSINESS OF WANTING: EDITORIAL REFRESH ── */
+/* Stage: plain wine backdrop, no AI props */
+#p-home #home-brand-atelier{background:radial-gradient(55% 65% at 68% 45%, rgba(255,255,255,.045), transparent 70%), #3A0D16 !important;}
+#home-brand-atelier .atelier-glove, #home-brand-atelier .atelier-envelope, #home-brand-atelier .atelier-ribbon, #home-brand-atelier .atelier-orchid{display:none !important;}
+/* Heading: magazine type instead of swooshes */
+#home-brand-atelier .atelier-eyebrow{font-family:'Space Grotesk',sans-serif;font-weight:500;letter-spacing:.24em;}
+#home-brand-atelier .atelier-eyebrow::after{display:none;}
+#home-brand-atelier .atelier-title{font-weight:400;letter-spacing:-.025em;line-height:1.02;}
+#home-brand-atelier .atelier-underline{width:48px;height:1px;border-radius:0;transform:none;margin:22px 0;background:#DFA5B9;}
+#home-brand-atelier .atelier-subtitle{font-family:'DM Sans',sans-serif;font-style:normal;font-weight:300;line-height:1.7;opacity:.85;}
+#home-brand-atelier .atelier-instruction{font-family:'Space Grotesk',sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;opacity:.65;}
+#home-brand-atelier .atelier-instruction::after{display:none;}
+/* Cards: flat ivory stock with a hairline border, real paper shadow */
+#home-brand-atelier .atelier-card-front, #home-brand-atelier .atelier-card-back{background:#F4EADB;box-shadow:0 1px 2px rgba(0,0,0,.25), 0 14px 30px rgba(0,0,0,.30);}
+#home-brand-atelier .atelier-card-front::before, #home-brand-atelier .atelier-card-back::before{content:"";position:absolute;inset:6%;border:1px solid rgba(89,27,50,.28);pointer-events:none;}
+#home-brand-atelier .atelier-card-number{font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:500;letter-spacing:.25em;}
+#home-brand-atelier .atelier-card-number::after{width:20px;margin:8px auto 0;}
+#home-brand-atelier .atelier-card-title, #home-brand-atelier .atelier-back-title{font-family:'Playfair Display',serif !important;font-style:italic;font-weight:400;letter-spacing:-.01em;line-height:1.12;}
+#home-brand-atelier .atelier-back-signature{font-family:'Playfair Display',serif;font-style:italic;opacity:.8;}
+/* Desktop: cap the size, calmer angles, smaller type */
+@media (min-width:901px){
+  #p-home #home-brand-atelier{max-width:1240px;margin:0 auto !important;box-shadow:0 0 0 100vmax #3A0D16;clip-path:inset(0 -100vmax);}
+  #home-brand-atelier .atelier-eyebrow{font-size:clamp(9px,.85cqw,12px);}
+  #home-brand-atelier .atelier-title{font-size:clamp(30px,4.3cqw,58px);}
+  #home-brand-atelier .atelier-subtitle{font-size:clamp(13px,1.15cqw,16px);max-width:30ch;}
+  #home-brand-atelier .atelier-instruction{font-size:clamp(9px,.8cqw,11px);}
+  #home-brand-atelier .atelier-card-number{font-size:clamp(9px,.8cqw,11px);margin-bottom:1.1cqw;}
+  #home-brand-atelier .atelier-card-title, #home-brand-atelier .atelier-card-1 .atelier-card-title{font-size:clamp(16px,2cqw,27px);}
+  #home-brand-atelier .atelier-back-title{font-size:clamp(14px,1.45cqw,20px);}
+  #home-brand-atelier .atelier-back-signature{font-size:clamp(11px,1cqw,14px);}
+  #home-brand-atelier .atelier-heading{top:20%;}
+  #home-brand-atelier .atelier-instruction{left:4.3%;top:auto;bottom:16%;}
+  #home-brand-atelier .atelier-postcard.is-flipped{transform:rotate(0deg) scale(1.35);z-index:30;}
+  #home-brand-atelier .atelier-card-back{padding:6% 8%;}
+  #home-brand-atelier .atelier-back-title{margin-bottom:.4cqw;}
+  #home-brand-atelier .atelier-card-back::before{inset:4%;}
+  #home-brand-atelier .atelier-back-text{font-size:clamp(9px,.78cqw,11px);line-height:1.42;max-height:none;}
+  #home-brand-atelier .atelier-card-2{--card-angle:4deg;}
+  #home-brand-atelier .atelier-card-3{--card-angle:-3deg;}
+  #home-brand-atelier .atelier-card-4{--card-angle:-2deg;}
+  #home-brand-atelier .atelier-card-5{--card-angle:3deg;}
+  #home-brand-atelier .atelier-card-6{--card-angle:4deg;}
+}
+/* Small laptops: flipped cards are scaled up 1.35x, so slightly smaller back text still reads well */
+@media (min-width:901px) and (max-width:1199px){
+  #home-brand-atelier .atelier-back-text{font-size:8.4px;line-height:1.38;}
+  #home-brand-atelier .atelier-back-signature{margin-top:2px;}
+}
+/* Mobile: keep script-free sizes readable */
+@media (max-width:900px){
+  #home-brand-atelier .atelier-card-number{font-size:11px;}
+  #home-brand-atelier .atelier-card-title, #home-brand-atelier .atelier-card-1 .atelier-card-title{font-size:clamp(22px,4.4vw,30px);}
+  #home-brand-atelier .atelier-instruction{font-size:11px;}
+  #home-brand-atelier .atelier-postcard, #home-brand-atelier .atelier-card-inner{aspect-ratio:5 / 4;}
+  #home-brand-atelier .atelier-card-back{padding:7% 8%;}
+  #home-brand-atelier .atelier-card-back::before{inset:3.5%;}
+  #home-brand-atelier .atelier-back-title{font-size:20px;}
+  #home-brand-atelier .atelier-back-text{font-size:12px;line-height:1.45;max-height:none;}
+  #home-brand-atelier .atelier-back-signature{font-size:14px;}
+}
 </style>
 </head>
 <body>
