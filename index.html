@@ -3055,7 +3055,623 @@ body.opinion-reader-open {
 /* END VINTAGE SCRAPBOOK NOTE */
 /* END BURGUNDY & AQUA EDITORIAL */
 /* END HOME EDITORIAL COVER */
-  
+/* ==========================================
+   COMPLETE EDITORIAL WEBSITE COLOR SYSTEM
+   ========================================== */
+
+
+/* 01 — HOME: WHAT I EXPLORE
+   BALLET PINK + SAGE GREEN */
+
+#p-home > .section:has(> .explore-grid) {
+  background: var(--pink) !important;
+}
+
+#p-home > .section:has(> .explore-grid) .section-title,
+#p-home > .section:has(> .explore-grid) .eyebrow,
+#p-home > .section:has(> .explore-grid) .section-sub {
+  color: var(--moss) !important;
+}
+
+#p-home .exp-card-body {
+  background: var(--sage-pale);
+}
+
+#p-home .exp-card {
+  border-color: var(--sage-light);
+}
+
+
+/* 02 — HOME: CURRENT RESEARCH
+   NAVY + BUTTER YELLOW */
+
+#p-home > .section:has(> .research-block) {
+  background: var(--navy) !important;
+}
+
+#p-home > .section:has(> .research-block) .section-title,
+#p-home > .section:has(> .research-block) .eyebrow {
+  color: var(--butter) !important;
+}
+
+#p-home .research-block p {
+  color: var(--editorial-ivory) !important;
+}
+
+#p-home .research-block .res-stat {
+  background: var(--butter) !important;
+  border-color: var(--butter) !important;
+}
+
+#p-home .research-block .res-stat-num {
+  color: var(--navy) !important;
+}
+
+#p-home .research-block .res-stat-label {
+  color: var(--navy) !important;
+}
+
+#p-home .research-block .nb-entry {
+  background: rgba(248,232,165,.08) !important;
+  border-color: var(--butter) !important;
+}
+
+#p-home .research-block .nb-h {
+  color: var(--butter) !important;
+}
+
+#p-home .research-block .nb-d,
+#p-home .research-block .nb-b {
+  color: var(--editorial-ivory) !important;
+}
+
+#p-home .research-block .btn {
+  background: var(--butter);
+  color: var(--navy);
+}
+
+
+/* 03 — HOME: PROJECTS
+   BUTTER YELLOW + NAVY */
+
+#p-home > .section:has(> .proj-grid) {
+  background: var(--butter) !important;
+}
+
+#p-home > .section:has(> .proj-grid) .section-title,
+#p-home > .section:has(> .proj-grid) .section-sub,
+#p-home > .section:has(> .proj-grid) .eyebrow {
+  color: var(--navy) !important;
+}
+
+#p-home .proj-card {
+  background: var(--butter-light);
+  border-color: rgba(28,43,58,.15);
+}
+
+#p-home .proj-title,
+#p-home .proj-summary {
+  color: var(--navy);
+}
+
+#p-home .proj-tags .label {
+  background: var(--navy);
+  color: var(--butter);
+}
+
+
+/* 04 — HOME: TREND MOODBOARD
+   SAGE GREEN + BALLET PINK */
+
+#p-home > .section:has(.moodboard) {
+  background: var(--sage-light) !important;
+}
+
+#p-home > .section:has(.moodboard) .section-title,
+#p-home > .section:has(.moodboard) .section-sub,
+#p-home > .section:has(.moodboard) .eyebrow {
+  color: var(--moss) !important;
+}
+
+#p-home > .section:has(.moodboard) .btn {
+  background: var(--pink);
+  color: var(--burgundy);
+}
+
+#p-home .mb-item {
+  border: 3px solid var(--pink);
+}
+
+
+/* 05 — HOME: OPINIONS
+   AQUA + BURGUNDY */
+
+#p-home > .section:has(> .opinions-grid) {
+  background: var(--aqua) !important;
+}
+
+#p-home > .section:has(> .opinions-grid) .section-title,
+#p-home > .section:has(> .opinions-grid) .section-sub,
+#p-home > .section:has(> .opinions-grid) .eyebrow {
+  color: var(--burgundy) !important;
+}
+
+#p-home .op-card {
+  background: var(--editorial-ivory);
+  border-color: var(--burgundy-light);
+}
+
+#p-home .op-title,
+#p-home .op-teaser {
+  color: var(--burgundy);
+}
+
+#p-home > .section:has(> .opinions-grid) .btn {
+  background: var(--burgundy);
+  color: var(--aqua);
+  border-color: var(--burgundy);
+}
+
+
+/* 06 — HOME: INTERACTION CORNER
+   BALLET PINK + BURGUNDY */
+
+#p-home > .section:has(.interact-grid) {
+  background: var(--pink) !important;
+}
+
+#p-home > .section:has(.interact-grid) .section-title,
+#p-home > .section:has(.interact-grid) .section-sub,
+#p-home > .section:has(.interact-grid) .eyebrow {
+  color: var(--burgundy) !important;
+}
+
+#p-home .int-card {
+  background: var(--pink-light);
+  border-color: var(--burgundy-light);
+}
+
+#p-home .int-title,
+#p-home .int-sub {
+  color: var(--burgundy);
+}
+
+
+/* ==========================================
+   INDIVIDUAL PAGE THEMES
+   ========================================== */
+
+
+/* 07 — ABOUT PAGE
+   SAGE GREEN + BALLET PINK */
+
+#p-about {
+  background: var(--pink-light);
+}
+
+#p-about .ab-left {
+  background: var(--moss);
+}
+
+#p-about .ab-left h1,
+#p-about .ab-left h1 em,
+#p-about .ab-left .eyebrow {
+  color: var(--pink) !important;
+}
+
+#p-about .ab-left p {
+  color: var(--pink-light) !important;
+}
+
+#p-about .ab-right {
+  background-color: var(--pink);
+}
+
+#p-about .about-content {
+  background: var(--pink-light);
+}
+
+#p-about .about-body {
+  color: #344537;
+}
+
+#p-about .about-quote {
+  color: var(--moss);
+  border-color: var(--sage);
+}
+
+#p-about .section-title,
+#p-about .eyebrow {
+  color: var(--moss);
+}
+
+
+/* 08 — RESEARCH PAGE
+   BUTTER YELLOW + NAVY */
+
+#p-research {
+  background: var(--butter-light);
+}
+
+#p-research > div:first-child {
+  background: var(--butter) !important;
+}
+
+#p-research > div:nth-child(2) {
+  background: var(--butter-light) !important;
+}
+
+#p-research .section-title,
+#p-research .section-sub,
+#p-research .eyebrow,
+#p-research .roi-eyebrow,
+#p-research .roi-section-label {
+  color: var(--navy) !important;
+}
+
+#p-research .roi-method-item,
+#p-research .roi-chart-card {
+  background: var(--editorial-ivory);
+  border-color: rgba(28,43,58,.15);
+}
+
+#p-research .roi-takeaway {
+  background: var(--butter);
+  border-color: var(--navy);
+}
+
+#p-research .roi-takeaway-label {
+  color: var(--navy);
+}
+
+#p-research .roi-text {
+  color: var(--navy);
+}
+
+
+/* 09 — WORK PAGE
+   NAVY + BUTTER YELLOW */
+
+#p-work {
+  background: var(--butter-light);
+}
+
+#p-work > div:first-child {
+  background: var(--navy) !important;
+}
+
+#p-work > div:first-child .section-title,
+#p-work > div:first-child .section-sub,
+#p-work > div:first-child .eyebrow {
+  color: var(--butter) !important;
+}
+
+#p-work > div:nth-child(2) {
+  background: var(--butter-light) !important;
+}
+
+#p-work .work-item {
+  background: var(--editorial-ivory);
+  border-color: rgba(28,43,58,.15);
+}
+
+#p-work .work-title,
+#p-work .work-org,
+#p-work .work-role,
+#p-work .work-summary,
+#p-work .work-ach {
+  color: var(--navy);
+}
+
+#p-work .work-ach {
+  border-color: var(--butter);
+}
+
+#p-work .work-content .label {
+  background: var(--butter);
+  color: var(--navy);
+}
+
+
+/* 10 — OPINIONS PAGE
+   AQUA + BURGUNDY */
+
+#p-opinions {
+  background: var(--aqua-light);
+}
+
+#p-opinions > div:first-child {
+  background: var(--aqua) !important;
+}
+
+#p-opinions > div:first-child h1,
+#p-opinions > div:first-child h1 em,
+#p-opinions > div:first-child .eyebrow,
+#p-opinions > div:first-child p {
+  color: var(--burgundy) !important;
+}
+
+#p-opinions > div:nth-child(2),
+#p-opinions > div:nth-child(3):not(.footer) {
+  background: var(--aqua-light) !important;
+}
+
+#p-opinions .op-card {
+  background: var(--editorial-ivory);
+  border-color: var(--burgundy-light);
+}
+
+#p-opinions .op-title,
+#p-opinions .op-preview,
+#p-opinions .op-read-more {
+  color: var(--burgundy);
+}
+
+.opinion-reader,
+.opinion-reader-toolbar {
+  background: var(--editorial-ivory);
+}
+
+.opinion-reader-title,
+.opinion-reader-date,
+.opinion-reader-article {
+  color: var(--burgundy);
+}
+
+.opinion-reader-close {
+  background: var(--aqua);
+  color: var(--burgundy);
+}
+
+.opinion-reader::backdrop {
+  background: rgba(61,17,36,.65);
+}
+
+
+/* 11 — AESTHETICS PAGE
+   SAGE GREEN + BALLET PINK */
+
+#p-aesthetics {
+  background: var(--sage-mist);
+}
+
+#p-aesthetics > div:first-child {
+  background: var(--sage-light) !important;
+}
+
+#p-aesthetics > div:nth-child(2) {
+  background: var(--sage-mist) !important;
+}
+
+#p-aesthetics .section-title,
+#p-aesthetics .section-sub,
+#p-aesthetics .eyebrow {
+  color: var(--moss) !important;
+}
+
+#p-aesthetics .mason-inner {
+  background: var(--pink-light);
+  border-color: var(--pink-deep);
+}
+
+#p-aesthetics .mason-cat,
+#p-aesthetics .mason-title {
+  color: var(--moss);
+}
+
+#p-aesthetics .aes-filter-bar .btn-outline {
+  border-color: var(--moss);
+  color: var(--moss);
+  background: var(--pink);
+}
+
+#p-aesthetics .aes-filter-bar .btn-navy,
+#p-aesthetics .aes-filter-bar .btn:hover {
+  background: var(--moss);
+  color: var(--pink);
+}
+
+
+/* 12 — GAMES PAGE
+   BUTTER YELLOW + BURGUNDY */
+
+#p-games {
+  background: var(--butter-light);
+}
+
+#p-games > div:not(.footer) {
+  background-color: var(--butter-light) !important;
+}
+
+#p-games h1 {
+  color: var(--burgundy) !important;
+}
+
+#p-games .strategy-game-card {
+  background: var(--editorial-ivory);
+  border-color: var(--burgundy-light);
+}
+
+#p-games .strategy-game-card h2,
+#p-games .strategy-game-card p,
+#p-games .strategy-game-number,
+#p-games .strategy-game-link,
+#p-games .strategy-game-footer {
+  color: var(--burgundy);
+}
+
+#p-games .strategy-game-card:hover {
+  border-color: var(--burgundy);
+  background: var(--pink-light);
+}
+
+
+/* 13 — INTERACT PAGE
+   BALLET PINK + BURGUNDY */
+
+#p-interact {
+  background: var(--pink-light);
+}
+
+#p-interact > div:first-child {
+  background: var(--pink) !important;
+}
+
+#p-interact > div:nth-child(2) {
+  background: var(--pink-light) !important;
+}
+
+#p-interact > div:first-child h1,
+#p-interact > div:first-child h1 em,
+#p-interact > div:first-child p,
+#p-interact > div:first-child .eyebrow {
+  color: var(--burgundy) !important;
+}
+
+#p-interact .int-card {
+  background: var(--editorial-ivory);
+  border-color: var(--burgundy-light);
+}
+
+#p-interact .int-title,
+#p-interact .int-sub,
+#p-interact .qa-q,
+#p-interact .qa-a {
+  color: var(--burgundy);
+}
+
+
+/* 14 — SHARED INTERACTION ELEMENTS */
+
+#p-home .int-input,
+#p-home .int-ta,
+#p-interact .int-input,
+#p-interact .int-ta {
+  background: var(--editorial-ivory);
+  border-color: var(--pink-deep);
+  color: var(--burgundy);
+}
+
+#p-home .int-input:focus,
+#p-home .int-ta:focus,
+#p-interact .int-input:focus,
+#p-interact .int-ta:focus {
+  border-color: var(--burgundy);
+}
+
+#p-home .int-card .btn,
+#p-interact .int-card .btn {
+  background: var(--burgundy);
+  color: var(--pink);
+}
+
+#p-home .poll-opt,
+#p-interact .poll-opt {
+  background: var(--pink-light);
+  border-color: var(--burgundy-light);
+  color: var(--burgundy);
+}
+
+#p-home .poll-opt:hover,
+#p-interact .poll-opt:hover {
+  background: var(--pink);
+  border-color: var(--burgundy);
+}
+
+#p-home .poll-opt.voted,
+#p-interact .poll-opt.voted {
+  background: var(--aqua);
+  border-color: var(--burgundy);
+}
+
+#p-home .ty-msg,
+#p-interact .ty-msg {
+  color: var(--burgundy);
+}
+
+
+/* 15 — GLOBAL FOOTER
+   BURGUNDY + AQUA */
+
+.footer {
+  background: var(--burgundy);
+}
+
+.footer-name,
+.footer-name span,
+.footer-col-title {
+  color: var(--aqua) !important;
+}
+
+.footer-tagline,
+.footer-link,
+.footer-copy {
+  color: var(--pink-light) !important;
+}
+
+.footer-link:hover {
+  color: var(--aqua) !important;
+}
+
+.footer-bottom {
+  border-color: rgba(157,229,223,.25);
+}
+
+
+/* 16 — GLOBAL EDITORIAL TYPOGRAPHY */
+
+.section-title {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+
+.eyebrow {
+  font-family: var(--font-statement);
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+
+.section-sub {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.btn {
+  font-family: var(--font-statement);
+  font-weight: 600;
+}
+
+.proj-title,
+.work-title,
+.op-title,
+.int-title {
+  font-family: var(--font-editorial);
+}
+
+
+/* 17 — GLOBAL BUTTON TRANSITIONS */
+
+.btn {
+  transition:
+    background .25s ease,
+    color .25s ease,
+    transform .25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover {
+    transform: none;
+  }
+}
+
+
+/* END COMPLETE EDITORIAL WEBSITE COLOR SYSTEM */  
 </style>
 </head>
 <body>
