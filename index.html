@@ -6684,7 +6684,146 @@ body.opinion-reader-open {
 }
 
 /* END COMPACT SKILLS & CERTIFICATIONS */
-  
+/* RESEARCH — MINIMAL EDITORIAL COLOR SYSTEM */
+
+#p-research {
+  --research-blue: #9DE5DF;
+  --research-aqua: #9DE5DF;
+  --research-sage: #FFF8F1;
+  --research-ivory: #FFF8F1;
+  --editorial-sage: #FFF8F1;
+  --editorial-reading: #FFF8F1;
+
+  background: #FFF8F1 !important;
+}
+
+
+/* MAIN HEADER */
+
+#p-research > div:first-child {
+  background: var(--burgundy) !important;
+}
+
+#p-research > div:first-child h1,
+#p-research > div:first-child h1 *,
+#p-research > div:first-child .eyebrow,
+#p-research > div:first-child .section-sub,
+#p-research > div:first-child p {
+  color: var(--aqua) !important;
+  -webkit-text-fill-color: var(--aqua) !important;
+}
+
+
+/* CONSISTENT READING BACKGROUND */
+
+#p-research > div:has(> #roi-project),
+#p-research #roi-project,
+#p-research .research-block:has(.res-stat),
+#p-research .research-block:not(:has(.res-stat)) {
+  background: #FFF8F1 !important;
+}
+
+
+/* RESEARCH HEADINGS */
+
+#p-research .roi-heading,
+#p-research .roi-subheading,
+#p-research .roi-section-label,
+#p-research .roi-eyebrow,
+#p-research .research-block h2,
+#p-research .research-block h3 {
+  color: var(--burgundy) !important;
+}
+
+
+/* METHODOLOGY AND SCREENSHOT CARDS */
+
+#p-research .roi-method-item:nth-child(n),
+#p-research .roi-chart-card:nth-child(n),
+#p-research .roi-chart-card:nth-child(n) figcaption {
+  background: #FFF8F1 !important;
+  border-color: rgba(89,27,50,.18) !important;
+}
+
+#p-research .roi-method-item,
+#p-research .roi-chart-card {
+  border: 1px solid rgba(89,27,50,.18) !important;
+}
+
+
+/* RESEARCH STATISTICS */
+
+#p-research .res-stat {
+  background: #FFF8F1 !important;
+  border: 1px solid rgba(89,27,50,.18) !important;
+}
+
+#p-research .res-stat-num,
+#p-research .res-stat-label {
+  color: var(--burgundy) !important;
+}
+
+
+/* CONSISTENT RESEARCH OBSERVATIONS */
+
+#p-research .research-block:has(.res-stat) .nb-entry,
+#p-research .research-block:not(:has(.res-stat)) .nb-entry {
+  background: #FFF8F1 !important;
+  border: 1px solid rgba(89,27,50,.15) !important;
+  border-left: 3px solid var(--burgundy) !important;
+}
+
+#p-research .research-block .nb-h,
+#p-research .research-block .nb-d {
+  color: var(--burgundy) !important;
+}
+
+#p-research .research-block .nb-b {
+  color: #222222 !important;
+}
+
+
+/* STRATEGIC TAKEAWAY */
+
+#p-research .roi-takeaway {
+  background: var(--burgundy) !important;
+}
+
+#p-research .roi-takeaway-label {
+  color: var(--aqua) !important;
+}
+
+#p-research .roi-takeaway p {
+  color: #FFF8F1 !important;
+}
+
+
+/* MINIMAL SKILL AND CATEGORY TAGS */
+
+#p-research .roi-tag-row .label,
+#p-research .research-block .label {
+  background: var(--aqua) !important;
+  color: var(--burgundy) !important;
+  border-color: transparent !important;
+}
+
+
+/* IDEAS ON THE HORIZON */
+
+#p-research > div:has(> #roi-project)
+> div:last-child:not(.research-block) {
+  background: var(--burgundy) !important;
+}
+
+#p-research > div:has(> #roi-project)
+> div:last-child:not(.research-block)
+> div:nth-child(2) > div:nth-child(n) {
+  background: #FFF8F1 !important;
+  color: var(--burgundy) !important;
+}
+
+
+/* END RESEARCH MINIMAL COLOR SYSTEM */  
 </style>
 </head>
 <body>
