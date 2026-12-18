@@ -8676,7 +8676,7 @@ nav {
   left: -12px;
   top: 245px;
 
-  width: clamp(55px, 7vw, 108px);
+  width: clamp(45px, 5.5vw, 85px);
   height: auto;
 
   transform-origin: bottom left;
@@ -8782,7 +8782,7 @@ nav {
   right: 12px;
   bottom: 15px;
 
-  width: clamp(85px, 11vw, 155px);
+  width: clamp(65px, 8vw, 115px);
   height: auto;
 
   transform: rotate(-6deg);
@@ -9005,6 +9005,96 @@ nav {
 }
 
 /* END FINAL SCRAPBOOK REFINEMENTS */
+  /* SCRAPBOOK — FINAL DECORATIVE POSITIONING */
+
+@media (min-width:1101px) {
+
+  /* Smaller Polaroid */
+
+  #p-home .scrapbook-polaroid {
+    width: 35%;
+    right: 40%;
+    top: 8px;
+  }
+
+  /* Ticket slightly overlapping the Polaroid */
+
+  #p-home .scrapbook-ticket-image {
+    width: 42%;
+    right: 3%;
+    top: 70px;
+  }
+
+  /* Smaller flower beside the Polaroid */
+
+  #p-home .scrapbook-blossom {
+    width: 42px;
+    left: 14%;
+    top: 105px;
+  }
+
+  /* Smaller handwritten note */
+
+  #p-home .scrapbook-handwriting {
+    font-size: clamp(22px, 2vw, 29px);
+    top: -48px;
+    left: 66%;
+  }
+
+  /* Replace the original arrow */
+
+  #p-home .scrapbook-arrow {
+    font-size: 0;
+    position: absolute;
+    width: 70px;
+    height: 48px;
+    left: -78px;
+    top: 36px;
+    transform: none;
+  }
+
+  /* Curved arrow pointing towards the note */
+
+  #p-home .scrapbook-arrow::before {
+    content: "";
+    position: absolute;
+    width: 64px;
+    height: 40px;
+    left: 0;
+    top: 0;
+
+    border-top: 2px solid #FFF8F1;
+    border-left: 2px solid #FFF8F1;
+    border-radius: 100% 0 0 0;
+
+    transform: rotate(-18deg);
+  }
+
+  #p-home .scrapbook-arrow::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    right: 3px;
+    top: -9px;
+
+    border-top: 2px solid #FFF8F1;
+    border-right: 2px solid #FFF8F1;
+
+    transform: rotate(30deg);
+  }
+
+  /* Move the sparkle closer to the Polaroid */
+
+  #p-home .scrapbook-sparkle {
+    right: 21%;
+    top: -65px;
+    font-size: 23px;
+  }
+
+}
+
+/* END DECORATIVE POSITIONING */
 </style>
 </head>
 <body>
