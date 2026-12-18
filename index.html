@@ -63,15 +63,83 @@ body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--cream);co
 .pg{display:none}.pg.on{display:block}
 
 /* ── NAV ── */
-.nav{position:sticky;top:0;z-index:300;background:rgba(247,244,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--sourdough);display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:56px}
-.logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;letter-spacing:-.02em;cursor:pointer;color:var(--navy)}
-.logo span{color:var(--sage)}
-.nav-links{display:flex;gap:2px}
-.nl{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;cursor:pointer;color:var(--smoke);border:none;background:none;border-radius:20px;transition:.2s;white-space:nowrap}
-.nl:hover{color:var(--navy);background:var(--sage-mist)}
-.nl.on{color:var(--white);background:var(--navy)}
-.nav-pill{font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;background:var(--sage);color:var(--white);border:none;border-radius:20px;cursor:pointer;transition:.2s}
-.nav-pill:hover{background:var(--moss)}
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: var(--pink);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--burgundy-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  height: 56px;
+}
+
+.logo {
+  font-family: var(--font-editorial);
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  cursor: pointer;
+  color: var(--burgundy);
+}
+
+.logo span {
+  color: var(--moss);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+}
+
+.nl {
+  font-family: var(--font-statement);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  cursor: pointer;
+  color: var(--burgundy);
+  border: none;
+  background: none;
+  border-radius: 20px;
+  transition: .25s;
+  white-space: nowrap;
+}
+
+.nl:hover {
+  color: var(--burgundy);
+  background: var(--aqua);
+}
+
+.nl.on {
+  color: var(--aqua);
+  background: var(--burgundy);
+}
+
+.nav-pill {
+  font-family: var(--font-statement);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  background: var(--aqua);
+  color: var(--burgundy);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.nav-pill:hover {
+  background: var(--burgundy);
+  color: var(--aqua);
+}
 
 /* ── TICKER ── */
 .ticker{background:var(--navy);color:var(--mist-pale);padding:8px 0;overflow:hidden;white-space:nowrap}
@@ -543,7 +611,17 @@ body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--cream);co
   }
   
 /* ── STRIPE ── */
-.stripe{height:6px;background:linear-gradient(90deg,var(--sage),var(--eucalyptus),var(--mist),var(--mist-deep),var(--navy))}
+.stripe {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--sage),
+    var(--pink),
+    var(--aqua),
+    var(--butter),
+    var(--burgundy)
+  );
+}
 
 /* ── STRATEGY LAB GAME CARDS ── */
 
