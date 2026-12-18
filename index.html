@@ -5964,12 +5964,17 @@ body.opinion-reader-open {
   background: var(--burgundy) !important;
 }
 
-#p-opinions > div:has(> h1) h1,
-#p-opinions > div:has(> h1) h1 em,
-#p-opinions > div:has(> h1) .eyebrow,
-#p-opinions > div:has(> h1) .section-sub,
-#p-opinions > div:has(> h1) > p {
-  color: var(--aqua) !important;
+/* Restore visible introductory typography */
+
+#p-opinions > div:first-child h1,
+#p-opinions > div:first-child h1 *,
+#p-opinions > div:first-child .eyebrow,
+#p-opinions > div:first-child .section-title,
+#p-opinions > div:first-child .section-sub,
+#p-opinions > div:first-child p {
+  color: #9DE5DF !important;
+  -webkit-text-fill-color: #9DE5DF !important;
+  opacity: 1 !important;
 }
 
 /* END OPINIONS BACKGROUND */
