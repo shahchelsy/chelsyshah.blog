@@ -2280,7 +2280,6 @@ nav{background: #E0F5F1 !important;border-bottom: 1px solid #9DE5DF !important;}
 #home-brand-atelier .atelier-subtitle{font-family:'DM Sans',sans-serif;font-style:normal;font-weight:400;line-height:1.7;color:#E0F5F1 !important;-webkit-text-fill-color:#E0F5F1 !important;}
 #home-brand-atelier .atelier-heading::after{content:"✧";position:absolute;right:6%;top:-4%;font-size:26px;color:#9DE5DF;animation:atelierTwinkle 3s ease-in-out infinite;}
 #home-brand-atelier .atelier-instruction{font-family:'Caveat',cursive;font-style:normal;font-weight:500;color:#FFF8F1;letter-spacing:0;text-transform:none;white-space:normal;line-height:1.05;animation:atelierNote 5s ease-in-out infinite;}
-#home-brand-atelier .atelier-instruction::after{display:none;}
 
 /* Card fronts: the embossed card, bottom seam cropped off */
 #home-brand-atelier .atelier-card-front{background:url('atelier-card.png') center top / 100% 105% no-repeat, #F0DFD0;box-shadow:0 2px 3px rgba(0,0,0,.25), 0 14px 28px rgba(0,0,0,.32);}
@@ -2299,17 +2298,30 @@ nav{background: #E0F5F1 !important;border-bottom: 1px solid #9DE5DF !important;}
 #home-brand-atelier .atelier-card-2::before{width:13px;height:38px;left:16%;top:-14px;border:2.5px solid #D5B373;transform:rotate(9deg);box-shadow:1px 2px 2px rgba(0,0,0,.25);}
 #home-brand-atelier .atelier-card-2::after{width:6px;height:26px;left:calc(16% + 4px);top:-11px;border:1.5px solid #E2C58D;border-top-color:transparent;transform:rotate(9deg);}
 #home-brand-atelier .atelier-card-4 .atelier-card-front::before{content:"";position:absolute;width:30%;height:13%;top:-6%;left:50%;transform:translateX(-50%) rotate(-4deg);background-color:#F5DCE5;background-image:repeating-linear-gradient(90deg, rgba(158,75,97,.22) 0 6px, transparent 6px 12px), repeating-linear-gradient(0deg, rgba(158,75,97,.22) 0 6px, transparent 6px 12px);opacity:.92;box-shadow:0 1px 2px rgba(0,0,0,.15);clip-path:polygon(2% 0, 98% 3%, 96% 20%, 100% 38%, 97% 57%, 100% 80%, 96% 100%, 0 97%, 3% 77%, 0 53%, 3% 25%);}
-#home-brand-atelier::after{content:"✦";position:absolute;z-index:4;left:53%;top:15%;font-size:18px;color:#FFF8F1;animation:atelierTwinkle 3.6s ease-in-out .8s infinite;pointer-events:none;}
+#home-brand-atelier::after{content:"✦";position:absolute;z-index:4;left:53%;top:14%;font-size:18px;color:#9DE5DF;animation:atelierTwinkle 3.6s ease-in-out .8s infinite;pointer-events:none;}
 
-/* Desktop: cap the size, calmer angles */
+/* More aqua sparkles across the section */
+#home-brand-atelier::before{content:"✧";position:absolute;z-index:4;left:46%;top:84%;font-size:24px;color:#9DE5DF;animation:atelierTwinkle 3.3s ease-in-out 1.4s infinite;pointer-events:none;}
+#home-brand-atelier .atelier-underline{position:relative;}
+#home-brand-atelier .atelier-underline::after{content:"✦";position:absolute;left:calc(100% + 8px);top:-14px;font-size:13px;color:#9DE5DF;animation:atelierTwinkle 2.8s ease-in-out .4s infinite;}
+#home-brand-atelier .atelier-instruction::after{display:inline-block !important;content:"✧";position:static;width:auto;height:auto;margin:0 0 0 6px;border:0;font-size:.8em;color:#9DE5DF;transform:none;animation:atelierTwinkle 3s ease-in-out 2s infinite;}
+
+/* Desktop: calmer angles, tidy type */
 @media (min-width:901px){
-  #p-home #home-brand-atelier{max-width:1240px;margin:0 auto !important;box-shadow:0 0 0 100vmax #3A0D16;clip-path:inset(0 -100vmax);}
   /* hide the stray card scrap that sits under the orchid in its image */
   #home-brand-atelier .atelier-orchid{clip-path:polygon(0 0, 100% 0, 100% 100%, 94.2% 100%, 94.2% 25.6%, 89.6% 25.6%, 89.6% 100%, 0 100%);}
-  #home-brand-atelier .atelier-heading{top:17%;}
+  /* let the props reach the screen edges while the cards stay centered */
+  #p-home #home-brand-atelier{overflow:visible !important;}
+  #home-brand-atelier .atelier-orchid{left:auto;right:calc(50% - 50vw);}
+  #home-brand-atelier .atelier-envelope{right:auto;left:calc(50% - 50vw);}
+  #home-brand-atelier .atelier-heading{top:17%;left:calc(50% - 50vw + 4.5vw);}
+  /* on screens wider than the stage, ease the cards toward the right so the space stays balanced */
+  #home-brand-atelier .atelier-postcard{margin-left:calc((50vw - 50%) / 2) !important;}
+  #home-brand-atelier .atelier-instruction{margin-left:calc((50vw - 50%) / 2);}
+  #home-brand-atelier::after{left:calc(53% + (50vw - 50%) / 2);}
   #home-brand-atelier .atelier-title{font-size:clamp(30px,4.3cqw,56px);}
   #home-brand-atelier .atelier-subtitle{font-size:clamp(13px,1.15cqw,16px);max-width:30ch;}
-  #home-brand-atelier .atelier-instruction{left:32%;top:56%;width:15%;font-size:clamp(16px,1.75cqw,23px);}
+  #home-brand-atelier .atelier-instruction{left:31%;top:61%;width:15%;font-size:clamp(16px,1.75cqw,23px);}
   #home-brand-atelier .atelier-card-number{font-size:clamp(8px,.75cqw,10px);margin-bottom:1cqw;}
   #home-brand-atelier .atelier-card-title{font-size:clamp(14px,1.8cqw,24px);}
   #home-brand-atelier .atelier-card-1 .atelier-card-title{font-size:clamp(16px,2.1cqw,28px);}
@@ -2318,6 +2330,7 @@ nav{background: #E0F5F1 !important;border-bottom: 1px solid #9DE5DF !important;}
   #home-brand-atelier .atelier-back-title{font-size:clamp(13px,1.35cqw,19px);margin-bottom:.5cqw;}
   #home-brand-atelier .atelier-back-text{font-size:clamp(9px,.78cqw,11px);line-height:1.42;}
   #home-brand-atelier .atelier-back-signature{font-size:clamp(13px,1.25cqw,17px);margin-top:.3cqw;}
+  #home-brand-atelier .atelier-card-1{left:33.5%;top:24.5%;width:26%;--card-angle:-2deg;}
   #home-brand-atelier .atelier-card-2{--card-angle:4deg;}
   #home-brand-atelier .atelier-card-3{--card-angle:-3deg;}
   #home-brand-atelier .atelier-card-4{--card-angle:-2deg;}
@@ -2348,6 +2361,7 @@ nav{background: #E0F5F1 !important;border-bottom: 1px solid #9DE5DF !important;}
   #home-brand-atelier .atelier-back-text{font-size:12px;line-height:1.45;}
   #home-brand-atelier .atelier-back-signature{font-size:18px;}
   #home-brand-atelier::after{left:auto;right:12%;top:30px;}
+  #home-brand-atelier::before{display:none;}
 }
 @media (max-width:420px){
   #home-brand-atelier .atelier-back-text{font-size:11px;line-height:1.4;}
@@ -2356,7 +2370,7 @@ nav{background: #E0F5F1 !important;border-bottom: 1px solid #9DE5DF !important;}
   #home-brand-atelier .atelier-card-back{padding:6% 7%;}
 }
 @media (prefers-reduced-motion:reduce){
-  #home-brand-atelier .atelier-orchid, #home-brand-atelier .atelier-envelope, #home-brand-atelier .atelier-instruction, #home-brand-atelier .atelier-heading::after, #home-brand-atelier::after{animation:none !important;}
+  #home-brand-atelier .atelier-orchid, #home-brand-atelier .atelier-envelope, #home-brand-atelier .atelier-instruction, #home-brand-atelier .atelier-heading::after, #home-brand-atelier::after, #home-brand-atelier::before, #home-brand-atelier .atelier-underline::after, #home-brand-atelier .atelier-instruction::after{animation:none !important;}
 }
 </style>
 </head>
