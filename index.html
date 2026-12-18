@@ -5175,47 +5175,210 @@ body.opinion-reader-open {
 /* END RESEARCH PAGE COLOR SYSTEM */
 
 /* 09 — WORK PAGE
-   NAVY + BUTTER YELLOW */
+  /* 09 — WORK PAGE
+   SAGE + BURGUNDY + BALLET PINK ACCENTS */
 
 #p-work {
-  background: var(--butter-light);
+  background: #D4E3D0;
 }
 
-#p-work > div:first-child {
-  background: var(--navy) !important;
+
+/* 01 — PROFESSIONAL INTRODUCTION */
+
+#p-work > div:has(> h1.section-title) {
+  background: var(--burgundy) !important;
+  padding: 36px 28px !important;
+  border-bottom: none !important;
 }
 
-#p-work > div:first-child .section-title,
-#p-work > div:first-child .section-sub,
-#p-work > div:first-child .eyebrow {
-  color: var(--butter) !important;
+#p-work > div:has(> h1.section-title) .eyebrow {
+  color: #D4E3D0 !important;
+  font-family: var(--font-statement);
+  font-size: 11px;
+  font-weight: 500;
 }
 
-#p-work > div:nth-child(2) {
-  background: var(--butter-light) !important;
+#p-work h1.section-title {
+  color: #D4E3D0 !important;
+  font-family: var(--font-editorial);
+  font-size: clamp(28px, 3vw, 36px) !important;
+  font-weight: 500 !important;
+  line-height: 1.2;
+  margin-bottom: 12px;
 }
+
+#p-work > div:has(> h1.section-title) .section-sub {
+  color: #D4E3D0 !important;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 750px;
+}
+
+
+/* 02 — MAIN EXPERIENCE BACKGROUND */
+
+#p-work > div:has(> .work-item) {
+  background: #B9CEB4 !important;
+  padding: 28px !important;
+}
+
+
+/* 03 — PROFESSIONAL EXPERIENCE CARDS */
 
 #p-work .work-item {
-  background: var(--editorial-ivory);
-  border-color: rgba(28,43,58,.15);
+  background: #E8F1E3 !important;
+  border: 1px solid #A8BFA3 !important;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  overflow: hidden;
 }
 
-#p-work .work-title,
-#p-work .work-org,
-#p-work .work-role,
-#p-work .work-summary,
-#p-work .work-ach {
-  color: var(--navy);
+#p-work .work-item:last-child {
+  margin-bottom: 0;
+}
+
+#p-work .work-content {
+  background: #E8F1E3 !important;
+  padding: 24px 26px;
+}
+
+
+/* 04 — ROLE AND COMPANY TYPOGRAPHY */
+
+#p-work .work-role {
+  color: var(--burgundy) !important;
+  font-family: var(--font-statement);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  margin-bottom: 8px;
+}
+
+#p-work .work-title {
+  color: var(--burgundy) !important;
+  font-family: var(--font-editorial);
+  font-size: clamp(21px, 2vw, 24px) !important;
+  font-weight: 500 !important;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+#p-work .work-org {
+  color: var(--burgundy) !important;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+
+/* 05 — MAIN WRITE-UP */
+
+#p-work .work-summary {
+  color: #222222 !important;
+  font-family: var(--font-body);
+  font-size: 15px !important;
+  font-weight: 400;
+  line-height: 1.8;
+  margin-bottom: 16px;
 }
 
 #p-work .work-ach {
-  border-color: var(--butter);
+  color: #222222 !important;
+  font-family: var(--font-body);
+  font-size: 15px !important;
+  font-weight: 400;
+  line-height: 1.8;
+  border-left: 2px solid var(--burgundy);
+  padding-left: 14px;
+  margin-bottom: 12px;
 }
+
+
+/* 06 — SMALL BALLET PINK ACCENTS */
 
 #p-work .work-content .label {
-  background: var(--butter);
-  color: var(--navy);
+  background: #F5DCE5 !important;
+  color: var(--burgundy) !important;
+  border: 1px solid rgba(89,27,50,.1);
+  font-family: var(--font-statement);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  padding: 6px 11px;
+  border-radius: 30px;
 }
+
+
+/* 07 — ORIGINAL PHOTOGRAPHS
+   Preserve images and unify caption overlays */
+
+#p-work .work-cover > div {
+  background: linear-gradient(
+    transparent,
+    rgba(89,27,50,.92)
+  ) !important;
+}
+
+#p-work .work-cover > div > div:first-child {
+  color: #D4E3D0 !important;
+  font-size: 10px !important;
+}
+
+#p-work .work-cover > div > div:last-child {
+  color: #D4E3D0 !important;
+  font-size: 19px !important;
+  font-weight: 500 !important;
+}
+
+
+/* 08 — WORK FOOTER */
+
+#p-work .footer {
+  background: var(--burgundy) !important;
+}
+
+#p-work .footer-copy,
+#p-work .footer-link {
+  color: #D4E3D0 !important;
+}
+
+
+/* 09 — MOBILE RESPONSIVENESS */
+
+@media (max-width:760px) {
+
+  #p-work > div:has(> h1.section-title) {
+    padding: 28px 20px !important;
+  }
+
+  #p-work > div:has(> .work-item) {
+    padding: 20px 16px !important;
+  }
+
+  #p-work .work-item {
+    grid-template-columns: 1fr !important;
+    margin-bottom: 14px;
+  }
+
+  #p-work .work-content {
+    padding: 20px;
+  }
+
+  #p-work .work-title {
+    font-size: 22px !important;
+  }
+
+  #p-work .work-summary,
+  #p-work .work-ach {
+    font-size: 15px !important;
+    line-height: 1.8;
+  }
+
+}
+
+/* END WORK PAGE COLOR SYSTEM */
 
 
 /* 10 — OPINIONS PAGE
