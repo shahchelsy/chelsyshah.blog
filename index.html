@@ -9079,6 +9079,876 @@ nav {
 }
 
 /* END DECORATIVE POSITIONING */
+/* ==========================================
+   HOME — EDITORIAL PROJECT DOSSIERS
+   ========================================== */
+
+#p-home #home-project-dossiers {
+
+  --dossier-wine: #591B32;
+  --dossier-aqua: #9DE5DF;
+  --dossier-soft: #E0F5F1;
+  --dossier-paper: #FFF8F1;
+  --dossier-pink: #F5DCE5;
+
+  position: relative;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(255,255,255,.32),
+      transparent 60%
+    ),
+    repeating-linear-gradient(
+      120deg,
+      transparent 0px,
+      rgba(89,27,50,.012) 1px,
+      transparent 3px
+    ),
+    #E0F5F1 !important;
+
+  padding: 44px 6.5% 55px !important;
+
+  border: none !important;
+}
+
+
+/* ==========================================
+   SECTION HEADING
+   ========================================== */
+
+#home-project-dossiers .dossier-header {
+
+  position: relative;
+  margin-bottom: 30px;
+}
+
+
+/* Pink scrapbook label */
+
+#home-project-dossiers .dossier-paper-label {
+
+  position: relative;
+  display: inline-block;
+
+  background: #F5DCE5;
+  color: #591B32;
+
+  padding: 11px 25px;
+
+  font-family: 'DM Sans',sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+
+  border-radius: 2px;
+
+  transform: rotate(-2deg);
+
+  box-shadow: 2px 3px 5px rgba(89,27,50,.12);
+
+  margin-bottom: 17px;
+}
+
+
+/* Gingham tape */
+
+#home-project-dossiers .dossier-paper-label::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: -10px;
+  left: -14px;
+
+  width: 65px;
+  height: 22px;
+
+  background-color: #F5DCE5;
+
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(158,75,97,.23) 0 6px,
+      transparent 6px 12px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(158,75,97,.23) 0 6px,
+      transparent 6px 12px
+    );
+
+  transform: rotate(-10deg);
+
+  clip-path: polygon(
+    0 5%, 100% 0, 96% 25%,
+    100% 50%, 96% 75%, 100% 100%,
+    0 96%, 4% 65%, 0 35%
+  );
+}
+
+
+/* Edition label */
+
+#home-project-dossiers .dossier-edition {
+
+  position: absolute;
+  right: 0;
+  top: 8px;
+
+  color: #591B32;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+
+
+/* Main title */
+
+#p-home #home-project-dossiers .section-title {
+
+  font-family: 'Playfair Display',serif;
+
+  font-size: clamp(35px, 4vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+
+  color: #591B32 !important;
+  -webkit-text-fill-color: #591B32 !important;
+
+  margin: 0 0 10px !important;
+}
+
+#home-project-dossiers .dossier-subtitle {
+
+  color: #591B32;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  margin: 0;
+}
+
+
+/* Handwritten accent */
+
+#home-project-dossiers .dossier-handwriting {
+
+  position: absolute;
+  right: 15px;
+  bottom: 6px;
+
+  font-family: 'Caveat',cursive;
+  font-size: clamp(23px, 2.4vw, 34px);
+
+  color: #591B32;
+
+  transform: rotate(-5deg);
+}
+
+
+/* ==========================================
+   SIX PROJECT COVERS
+   ========================================== */
+
+#home-project-dossiers .dossier-grid {
+
+  display: grid;
+  grid-template-columns:
+    repeat(3,minmax(0,1fr));
+
+  gap: 22px;
+}
+
+
+/* Professional burgundy project covers */
+
+#home-project-dossiers .dossier-card {
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 13px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.025),
+      transparent
+    ),
+    #591B32;
+
+  color: #9DE5DF;
+
+  text-align: left;
+  font-family: 'DM Sans',sans-serif;
+
+  border: 1px solid rgba(89,27,50,.2);
+  border-radius: 5px 10px 6px 8px;
+
+  box-shadow: 2px 5px 10px rgba(89,27,50,.15);
+
+  cursor: pointer;
+
+  transition:
+    transform .28s ease,
+    box-shadow .28s ease;
+}
+
+
+/* Subtle lifting animation */
+
+#home-project-dossiers .dossier-card:hover {
+
+  transform: translateY(-5px);
+
+  box-shadow:
+    3px 10px 20px rgba(89,27,50,.22);
+}
+
+#home-project-dossiers .dossier-card:focus-visible {
+
+  outline: 3px solid #591B32;
+  outline-offset: 5px;
+}
+
+
+/* File numbers */
+
+#home-project-dossiers .dossier-top {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 2px 5px 13px;
+
+  color: #9DE5DF;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+
+
+/* Gold paperclips */
+
+#home-project-dossiers .dossier-clip {
+
+  position: absolute;
+
+  width: 12px;
+  height: 34px;
+
+  right: 22px;
+  top: -7px;
+
+  border: 2.5px solid #D5B373;
+  border-radius: 10px;
+
+  transform: rotate(9deg);
+
+  z-index: 3;
+
+  box-shadow: 1px 2px 2px rgba(0,0,0,.2);
+}
+
+#home-project-dossiers .dossier-clip::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 5px;
+  height: 23px;
+
+  left: 1px;
+  top: 2px;
+
+  border: 1.5px solid #E2C58D;
+  border-top-color: transparent;
+  border-radius: 7px;
+}
+
+
+/* Original project photographs */
+
+#home-project-dossiers .dossier-photo {
+
+  display: block;
+
+  width: 100%;
+  height: clamp(140px, 13vw, 200px);
+
+  object-fit: cover;
+  object-position: center;
+
+  border: 4px solid #FFF8F1;
+  border-radius: 3px;
+
+  box-sizing: border-box;
+}
+
+
+/* Project title and category */
+
+#home-project-dossiers .dossier-content {
+
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  padding: 16px 5px 3px;
+}
+
+#home-project-dossiers .dossier-category {
+
+  display: block;
+
+  color: #9DE5DF;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+
+  margin-bottom: 9px;
+}
+
+#home-project-dossiers .dossier-title {
+
+  color: #E0F5F1 !important;
+
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(17px, 1.6vw, 23px);
+
+  font-weight: 600;
+  line-height: 1.3;
+
+  margin: 0 0 18px;
+}
+
+
+/* Read case study link */
+
+#home-project-dossiers .dossier-read {
+
+  display: block;
+
+  margin-top: auto;
+  padding-top: 11px;
+
+  border-top:
+    1px solid rgba(157,229,223,.25);
+
+  color: #9DE5DF;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+
+
+/* Handwritten closing line */
+
+#home-project-dossiers .dossier-closing {
+
+  text-align: center;
+
+  font-family: 'Caveat',cursive;
+  font-size: 25px;
+
+  color: #591B32;
+
+  margin-top: 30px;
+}
+
+
+/* ==========================================
+   FULL PROJECT READER
+   ========================================== */
+
+#home-project-reader {
+
+  position: fixed;
+
+  inset: 0;
+  margin: auto;
+
+  width: min(900px, 94vw);
+  max-width: 94vw;
+  max-height: 88vh;
+
+  padding: 0;
+
+  background: #FFF8F1;
+  color: #222222;
+
+  border: none;
+  border-radius: 15px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  box-shadow:
+    0 20px 80px rgba(0,0,0,.35);
+}
+
+#home-project-reader::backdrop {
+
+  background: rgba(43,14,26,.76);
+
+  backdrop-filter: blur(5px);
+}
+
+#home-project-reader[open] {
+
+  animation:
+    dossierReaderOpen .25s ease-out;
+}
+
+@keyframes dossierReaderOpen {
+
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* Sticky reader toolbar */
+
+#home-project-reader .dossier-reader-toolbar {
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #591B32;
+  color: #9DE5DF;
+
+  padding: 11px 23px;
+}
+
+#dossier-reader-number {
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .19em;
+}
+
+
+/* Close button */
+
+#home-project-reader .dossier-close {
+
+  width: 35px;
+  height: 35px;
+
+  display: grid;
+  place-items: center;
+
+  background: #9DE5DF;
+  color: #591B32;
+
+  border: none;
+  border-radius: 50%;
+
+  font-size: 25px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+
+/* Project cover photo */
+
+#home-project-reader .dossier-reader-image {
+
+  display: block;
+
+  width: 100%;
+  height: clamp(150px, 24vw, 245px);
+
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* Reading area */
+
+#home-project-reader .dossier-reader-body {
+
+  padding: 32px clamp(24px,5vw,55px) 35px;
+}
+
+#dossier-reader-category {
+
+  color: #591B32;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: .18em;
+  text-transform: uppercase;
+
+  margin-bottom: 14px;
+}
+
+#dossier-reader-title {
+
+  font-family: 'Playfair Display',serif;
+
+  color: #591B32 !important;
+
+  font-size: clamp(27px,3.2vw,40px);
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  margin: 0 0 18px;
+}
+
+
+/* Editorial introductory sentence */
+
+#home-project-reader .dossier-intro {
+
+  font-family: 'Playfair Display',serif;
+
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.55;
+
+  color: #591B32;
+
+  background: #F5DCE5;
+
+  padding: 18px 20px;
+
+  border-radius: 7px;
+
+  margin: 0 0 25px;
+}
+
+
+/* Project section headings */
+
+#home-project-reader h3 {
+
+  color: #591B32 !important;
+
+  font-family: 'Playfair Display',serif;
+  font-size: 21px;
+
+  font-weight: 600;
+  line-height: 1.3;
+
+  margin: 28px 0 11px;
+}
+
+
+/* Highly readable case study text */
+
+#home-project-reader p {
+
+  color: #252525 !important;
+
+  font-family: 'DM Sans',sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+
+  margin: 0 0 15px;
+
+  opacity: 1 !important;
+}
+
+
+/* ==========================================
+   QUANTITATIVE PROJECT OUTCOMES
+   ========================================== */
+
+#home-project-reader .dossier-metrics {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+  gap: 12px;
+
+  margin: 24px 0 12px;
+}
+
+#home-project-reader .dossier-metric {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  background: #591B32;
+
+  padding: 20px;
+
+  border-radius: 9px;
+}
+
+#home-project-reader .dossier-metric strong {
+
+  font-family: 'Playfair Display',serif;
+
+  font-size: clamp(25px,3vw,36px);
+  line-height: 1.1;
+
+  font-weight: 700;
+
+  color: #9DE5DF !important;
+}
+
+#home-project-reader .dossier-metric span {
+
+  color: #E0F5F1 !important;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#home-project-reader .dossier-metric-note {
+
+  color: #68565C !important;
+
+  font-size: 11px;
+  font-style: italic;
+
+  line-height: 1.5;
+}
+
+
+/* Project status */
+
+#home-project-reader .dossier-status {
+
+  display: inline-block;
+
+  background: #E0F5F1;
+  color: #591B32;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  padding: 8px 15px;
+
+  border-radius: 30px;
+}
+
+
+/* Final strategic takeaway */
+
+#home-project-reader .dossier-takeaway {
+
+  background: #591B32;
+
+  color: #9DE5DF !important;
+
+  font-family: 'Playfair Display',serif;
+  font-size: 21px;
+  font-style: italic;
+
+  line-height: 1.6;
+
+  padding: 24px 27px;
+
+  margin-top: 28px;
+
+  border-radius: 9px;
+}
+
+
+/* Reader footer */
+
+#home-project-reader .dossier-reader-footer {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  border-top: 1px solid rgba(89,27,50,.18);
+
+  margin-top: 30px;
+  padding-top: 20px;
+
+  color: #591B32;
+
+  font-size: 11px;
+}
+
+#home-project-reader .dossier-reader-footer button {
+
+  background: #591B32;
+  color: #9DE5DF;
+
+  padding: 10px 16px;
+
+  border: none;
+  border-radius: 30px;
+
+  font-size: 11px;
+
+  cursor: pointer;
+}
+
+
+/* ==========================================
+   TABLET & MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width:900px) {
+
+  #p-home #home-project-dossiers {
+
+    padding: 35px 25px 40px !important;
+  }
+
+  #home-project-dossiers .dossier-grid {
+
+    grid-template-columns:
+      repeat(2,minmax(0,1fr));
+
+    gap: 17px;
+  }
+
+  #home-project-dossiers .dossier-photo {
+
+    height: 160px;
+  }
+
+  #home-project-dossiers .dossier-handwriting {
+
+    font-size: 24px;
+  }
+
+}
+
+@media (max-width:550px) {
+
+  #p-home #home-project-dossiers {
+
+    padding: 30px 18px 35px !important;
+  }
+
+  #home-project-dossiers .dossier-edition {
+
+    position: static;
+    display: block;
+
+    font-size: 9px;
+
+    margin-bottom: 12px;
+  }
+
+  #home-project-dossiers .dossier-handwriting {
+
+    position: static;
+
+    text-align: right;
+
+    font-size: 24px;
+
+    margin-top: 12px;
+  }
+
+  #home-project-dossiers .dossier-grid {
+
+    gap: 15px 10px;
+  }
+
+  #home-project-dossiers .dossier-card {
+
+    padding: 8px;
+  }
+
+  #home-project-dossiers .dossier-photo {
+
+    height: 115px;
+    border-width: 3px;
+  }
+
+  #home-project-dossiers .dossier-title {
+
+    font-size: 16px;
+  }
+
+  #home-project-dossiers .dossier-category {
+
+    font-size: 8px;
+  }
+
+  #home-project-dossiers .dossier-read {
+
+    font-size: 10px;
+  }
+
+  #home-project-dossiers .dossier-clip {
+
+    right: 14px;
+  }
+
+  #home-project-reader .dossier-reader-body {
+
+    padding: 25px 20px;
+  }
+
+  #home-project-reader .dossier-metric {
+
+    padding: 14px;
+  }
+
+  #home-project-reader .dossier-reader-footer {
+
+    flex-wrap: wrap;
+  }
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion:reduce) {
+
+  #home-project-dossiers .dossier-card {
+
+    transition: none;
+  }
+
+  #home-project-reader[open] {
+
+    animation: none;
+  }
+
+}
+
+/* END HOME EDITORIAL PROJECT DOSSIERS */
 </style>
 </head>
 <body>
@@ -9297,54 +10167,863 @@ nav {
   </div>
 
   <!-- 6 · PROJECTS -->
-  <div class="section" style="background:var(--cream)">
-    <span class="eyebrow">Ideas in Action</span>
-    <h2 class="section-title">Projects</h2>
-    <p class="section-sub">Finding signals where others see noise.</p>
-    <div class="proj-grid">
-      <div class="proj-card">
-        <div class="project-img img-ph" style="background-image:url('rodeo.jpg');background-size:cover;background-position:center;background-repeat:no-repeat">
-          <span class="label sage" style="position:relative;z-index:1">Research + Strategy</span>
-        </div>
-        <div class="proj-body">
-          <div class="proj-title">Fashion Intelligence &amp; Commercialization Report</div>
-          <div class="proj-summary">I wanted to understand why some fashion trends become successful while others disappear just as quickly. Through industry research, consumer behavior, and brand case studies, I explored how trends move from cultural interest to commercial success. The project helped me connect fashion with strategy, showing how data and consumer insights can support better business decisions rather than relying on intuition alone.</div>
-          <div class="proj-tags"><span class="label sage">Fashion</span><span class="label mist">Consumer Behavior</span><span class="label cream">Strategy</span></div>
-        </div>
-      </div>
-      <div class="proj-card">
-        <div class="project-img img-ph" style="background-image:url('roiexcel.jpg');background-size:cover;background-position:center;background-repeat:no-repeat">
-          <span class="label mist" style="position:relative;z-index:1">Finance + Analytics</span>
-        </div>
-        <div class="proj-body">
-          <div class="proj-title">ROI Forecasting &amp; Capital Efficiency Model</div>
-          <div class="proj-summary">This project focused on building an Excel model to evaluate different investment decisions and compare their financial impact. I worked on forecasting returns, testing different scenarios, and understanding how capital can be allocated more efficiently. It strengthened my understanding of financial modeling while showing how numbers can support practical business decisions and identified 12% potential cost savings and improved return projections by 18%.</div>
-          <div class="proj-tags"><span class="label mist">Excel</span><span class="label cream">ROI</span><span class="label cream">Financial Modeling</span></div>
-        </div>
-      </div>
-      <div class="proj-card">
-        <div class="project-img img-ph" style="background-image:url('AIanalysis.jpg');background-size:cover;background-position:center;background-repeat:no-repeat">
-          <span class="label cream" style="position:relative;z-index:1">Policy + Research</span>
-        </div>
-        <div class="proj-body">
-          <div class="proj-title">AI Policy Analysis</div>
-          <div class="proj-summary">I explored how governments and organizations are responding to the rapid growth of artificial intelligence. By comparing different policy frameworks and research reports, I looked at the balance between encouraging innovation and managing potential risks. The project made me think beyond technology itself and consider how policy decisions shape businesses, markets, and society.</div>
-          <div class="proj-tags"><span class="label cream">AI</span><span class="label cream">Policy</span><span class="label mist">Research</span></div>
-        </div>
-      </div>
-      <div class="proj-card">
-        <div class="project-img img-ph" style="background-image:url('studycafe.jpg');background-size:cover;background-position:center;background-repeat:no-repeat">
-          <span class="label sage" style="position:relative;z-index:1">Entrepreneurship</span>
-        </div>
-        <div class="proj-body">
-          <div class="proj-title">Study Café — Business Model &amp; CVP Analysis</div>
-          <div class="proj-summary">I developed a complete business plan for a study café, beginning with market research and competitor analysis before building the financial model. I used Cost-Volume-Profit (CVP) analysis to estimate the break-even point, evaluate different pricing scenarios, and understand how changes in sales volume would affect profitability. I also prepared a three-year cash flow forecast and financial projections, bringing together strategy, operations, and finance into one business model.</div>
-          <div class="proj-tags"><span class="label sage">Business Planning</span><span class="label cream">CVP</span><span class="label cream">Strategy</span></div>
-        </div>
-      </div>
+ <!-- 6 · PROJECTS — EDITORIAL DOSSIERS -->
+
+<section class="section" id="home-project-dossiers">
+
+  <div class="dossier-header">
+
+    <span class="dossier-paper-label">
+      Ideas in Action
+    </span>
+
+    <span class="dossier-edition">
+      SELECTED WORK / 01–06
+    </span>
+
+    <h2 class="section-title">Projects.</h2>
+
+    <p class="dossier-subtitle">
+      Finding signals where others see noise.
+    </p>
+
+    <div class="dossier-handwriting">
+      Curiosity, put to work. ♡
     </div>
+
   </div>
 
+  <div class="dossier-grid">
+
+    <!-- PROJECT 01 -->
+
+    <button class="dossier-card"
+      type="button"
+      onclick="openHomeProject(this,1)">
+
+      <div class="dossier-top">
+        <span>FILE 01</span>
+        <span class="dossier-clip"></span>
+      </div>
+
+      <img src="rodeo.jpg"
+        class="dossier-photo"
+        alt="Fashion and luxury retail">
+
+      <div class="dossier-content">
+
+        <span class="dossier-category">
+          Research + Strategy
+        </span>
+
+        <h3 class="dossier-title">
+          Fashion Intelligence &amp; Commercialization Report
+        </h3>
+
+        <span class="dossier-read">
+          Read case study ↗
+        </span>
+
+      </div>
+
+    </button>
+
+
+    <!-- PROJECT 02 -->
+
+    <button class="dossier-card"
+      type="button"
+      onclick="openHomeProject(this,2)">
+
+      <div class="dossier-top">
+        <span>FILE 02</span>
+        <span class="dossier-clip"></span>
+      </div>
+
+      <img src="roiexcel.jpg"
+        class="dossier-photo"
+        alt="Finance and capital allocation">
+
+      <div class="dossier-content">
+
+        <span class="dossier-category">
+          Finance + Analytics
+        </span>
+
+        <h3 class="dossier-title">
+          ROI Forecasting &amp; Capital Efficiency Model
+        </h3>
+
+        <span class="dossier-read">
+          Read case study ↗
+        </span>
+
+      </div>
+
+    </button>
+
+
+    <!-- PROJECT 03 -->
+
+    <button class="dossier-card"
+      type="button"
+      onclick="openHomeProject(this,3)">
+
+      <div class="dossier-top">
+        <span>FILE 03</span>
+        <span class="dossier-clip"></span>
+      </div>
+
+      <img src="AIanalysis.jpg"
+        class="dossier-photo"
+        alt="Business policy and governance">
+
+      <div class="dossier-content">
+
+        <span class="dossier-category">
+          Policy + Research
+        </span>
+
+        <h3 class="dossier-title">
+          AI Policy Analysis
+        </h3>
+
+        <span class="dossier-read">
+          Read case study ↗
+        </span>
+
+      </div>
+
+    </button>
+
+
+    <!-- PROJECT 04 -->
+
+    <button class="dossier-card"
+      type="button"
+      onclick="openHomeProject(this,4)">
+
+      <div class="dossier-top">
+        <span>FILE 04</span>
+        <span class="dossier-clip"></span>
+      </div>
+
+      <img src="studycafe.jpg"
+        class="dossier-photo"
+        alt="Study café business concept">
+
+      <div class="dossier-content">
+
+        <span class="dossier-category">
+          Entrepreneurship
+        </span>
+
+        <h3 class="dossier-title">
+          Study Café — Business Model &amp; CVP Analysis
+        </h3>
+
+        <span class="dossier-read">
+          Read case study ↗
+        </span>
+
+      </div>
+
+    </button>
+
+
+    <!-- PROJECT 05 -->
+
+    <button class="dossier-card"
+      type="button"
+      onclick="openHomeProject(this,5)">
+
+      <div class="dossier-top">
+        <span>FILE 05</span>
+        <span class="dossier-clip"></span>
+      </div>
+
+      <img src="project5.jpg"
+        class="dossier-photo"
+        alt="FinLens financial analytics">
+
+      <div class="dossier-content">
+
+        <span class="dossier-category">
+          Finance + Technology
+        </span>
+
+        <h3 class="dossier-title">
+          FinLens — Financial Analytics &amp; Decision Intelligence
+        </h3>
+
+        <span class="dossier-read">
+          Read case study ↗
+        </span>
+
+      </div>
+
+    </button>
+
+
+    <!-- PROJECT 06 -->
+
+    <button class="dossier-card"
+      type="button"
+      onclick="openHomeProject(this,6)">
+
+      <div class="dossier-top">
+        <span>FILE 06</span>
+        <span class="dossier-clip"></span>
+      </div>
+
+      <img src="project6.jpg"
+        class="dossier-photo"
+        alt="Zara fashion and retail operations">
+
+      <div class="dossier-content">
+
+        <span class="dossier-category">
+          Fashion + Operations
+        </span>
+
+        <h3 class="dossier-title">
+          Zara — AI-Powered Demand Forecasting &amp; Inventory Management
+        </h3>
+
+        <span class="dossier-read">
+          Read case study ↗
+        </span>
+
+      </div>
+
+    </button>
+
+  </div>
+
+  <div class="dossier-closing">
+    Every project begins with a question.
+  </div>
+
+
+  <!-- =====================================
+       PROJECT READER
+       ===================================== -->
+
+  <dialog id="home-project-reader"
+    aria-labelledby="dossier-reader-title"
+    onclick="if(event.target===this)this.close()">
+
+    <div class="dossier-reader-inner">
+
+      <div class="dossier-reader-toolbar">
+
+        <span id="dossier-reader-number">
+          PROJECT FILE
+        </span>
+
+        <button type="button"
+          class="dossier-close"
+          aria-label="Close project"
+          onclick="document.getElementById('home-project-reader').close()">
+          ×
+        </button>
+
+      </div>
+
+      <img id="dossier-reader-image"
+        class="dossier-reader-image"
+        alt="">
+
+      <div class="dossier-reader-body">
+
+        <div id="dossier-reader-category"></div>
+
+        <h2 id="dossier-reader-title"></h2>
+
+        <div id="dossier-reader-description"></div>
+
+        <div class="dossier-reader-footer">
+          <span>Chelsy Shah · Project Archive</span>
+
+          <button type="button"
+            onclick="document.getElementById('home-project-reader').close()">
+            ← Back to Projects
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+
+  <!-- =====================================
+       COMPLETE PROJECT WRITE-UPS
+       ===================================== -->
+
+
+  <!-- PROJECT 01 — FASHION INTELLIGENCE -->
+
+  <template id="dossier-project-1">
+
+    <div class="dossier-intro">
+      Understanding what transforms cultural attention
+      into commercial opportunity.
+    </div>
+
+    <h3>01 / The Question</h3>
+
+    <p>
+      I have always been fascinated by why certain fashion
+      trends evolve into commercially successful products
+      while others disappear almost as quickly as they emerge.
+      I wanted to understand what separates temporary cultural
+      attention from sustainable consumer demand, and how brands
+      can recognize that distinction before making expensive
+      commercial decisions.
+    </p>
+
+    <h3>02 / The Approach</h3>
+
+    <p>
+      I examined fashion industry trends, consumer behavior
+      and brand case studies to understand how cultural relevance
+      translates into purchasing decisions. Rather than looking
+      at fashion exclusively through an aesthetic lens, I
+      considered the relationship between desirability, brand
+      positioning, consumer perception and commercial viability.
+    </p>
+
+    <h3>03 / The Outcome &amp; Impact</h3>
+
+    <p>
+      The project brought together three perspectives:
+      cultural relevance, consumer demand and business strategy.
+      It helped me develop a structured way of evaluating fashion
+      trends beyond their immediate popularity, considering
+      whether an idea has the potential to support a meaningful
+      commercial opportunity.
+    </p>
+
+    <h3>04 / What I Learned</h3>
+
+    <p>
+      Attention and demand are not interchangeable. A product can
+      generate substantial interest without necessarily converting
+      that interest into sales. I learned that understanding why
+      consumers want something can be more valuable than simply
+      identifying what is currently popular.
+    </p>
+
+    <h3>05 / Real-World Implications</h3>
+
+    <p>
+      Fashion businesses could apply this approach to assortment
+      planning, product positioning, marketing investments and
+      commercialization decisions. It also provides a foundation
+      for my broader research into the relationship between
+      fashion trends and financial markets.
+    </p>
+
+    <div class="dossier-takeaway">
+      Cultural relevance is valuable when it can be translated
+      into sustainable commercial demand.
+    </div>
+
+  </template>
+
+
+  <!-- PROJECT 02 — ROI FORECASTING -->
+
+  <template id="dossier-project-2">
+
+    <div class="dossier-intro">
+      Evaluating how smarter capital allocation can
+      support stronger financial performance.
+    </div>
+
+    <div class="dossier-metrics">
+
+      <div class="dossier-metric">
+        <strong>12%</strong>
+        <span>Potential cost savings</span>
+      </div>
+
+      <div class="dossier-metric">
+        <strong>18%</strong>
+        <span>Improvement in projected returns</span>
+      </div>
+
+    </div>
+
+    <p class="dossier-metric-note">
+      Model-based projections, not realized business
+      savings or returns.
+    </p>
+
+    <h3>01 / The Question</h3>
+
+    <p>
+      Businesses constantly make investment decisions under
+      uncertainty. I wanted to explore how financial modeling
+      could help decision-makers understand whether their
+      capital was being allocated efficiently and whether
+      alternative spending decisions could generate stronger
+      financial outcomes.
+    </p>
+
+    <h3>02 / The Approach</h3>
+
+    <p>
+      I developed an Excel-based financial model that examined
+      relationships between spending, sales performance and
+      expected returns. I used exploratory data analysis,
+      financial forecasting, scenario comparisons and model
+      diagnostics to evaluate alternative investment decisions
+      rather than relying on a single forecast.
+    </p>
+
+    <h3>03 / The Outcome &amp; Impact</h3>
+
+    <p>
+      The model identified potential cost savings of 12% and
+      an improvement of 18% in projected returns under the
+      modeled assumptions. More importantly, it provided a
+      framework for comparing financial alternatives and
+      understanding how changes in spending could affect
+      expected performance. These were analytical projections
+      rather than realized corporate results.
+    </p>
+
+    <h3>04 / What I Learned</h3>
+
+    <p>
+      A financial model is only as useful as the assumptions
+      behind it. I learned to question the reliability of
+      forecasts, examine alternative scenarios and distinguish
+      between an attractive projected outcome and a financially
+      defensible decision.
+    </p>
+
+    <h3>05 / Real-World Implications</h3>
+
+    <p>
+      This approach can support budgeting, investment evaluation,
+      financial planning and capital allocation. It demonstrates
+      how finance can move beyond reporting historical performance
+      to actively informing future business decisions.
+    </p>
+
+    <div class="dossier-takeaway">
+      The objective is not simply to spend less, but to understand
+      where every dollar can create greater value.
+    </div>
+
+  </template>
+
+
+  <!-- PROJECT 03 — AI POLICY -->
+
+  <template id="dossier-project-3">
+
+    <div class="dossier-intro">
+      Exploring the intersection of technological innovation,
+      responsible governance and business strategy.
+    </div>
+
+    <h3>01 / The Question</h3>
+
+    <p>
+      As artificial intelligence becomes increasingly integrated
+      into business decisions, I wanted to understand how
+      organizations can benefit from technological innovation
+      without overlooking its ethical, regulatory and societal
+      consequences.
+    </p>
+
+    <h3>02 / The Approach</h3>
+
+    <p>
+      I compared policy frameworks and research reports to
+      examine how governments and organizations respond to
+      emerging AI capabilities. My analysis considered three
+      competing priorities: innovation, accountability and
+      risk management. I explored how regulatory decisions
+      influence not only technology adoption but also business
+      strategy and public trust.
+    </p>
+
+    <h3>03 / The Outcome &amp; Impact</h3>
+
+    <p>
+      The project developed a broader understanding of the
+      relationship between technological progress and responsible
+      governance. Rather than evaluating AI purely through its
+      efficiency or commercial potential, I examined the
+      consequences of deploying it without adequate oversight
+      and accountability.
+    </p>
+
+    <h3>04 / What I Learned</h3>
+
+    <p>
+      Technological capability does not automatically justify
+      technological implementation. I learned that responsible
+      business decisions require an understanding of regulatory
+      exposure, stakeholder interests and the longer-term
+      consequences of innovation.
+    </p>
+
+    <h3>05 / Real-World Implications</h3>
+
+    <p>
+      This perspective is relevant to organizations evaluating
+      AI adoption, developing governance frameworks and managing
+      emerging technology risks. It reinforces the importance of
+      integrating responsible decision-making into business
+      strategy rather than treating compliance as an afterthought.
+    </p>
+
+    <div class="dossier-takeaway">
+      Responsible innovation requires businesses to consider
+      not only what technology can do, but what it should do.
+    </div>
+
+  </template>
+
+
+  <!-- PROJECT 04 — STUDY CAFE -->
+
+  <template id="dossier-project-4">
+
+    <div class="dossier-intro">
+      Turning an entrepreneurial concept into a
+      financially defensible business model.
+    </div>
+
+    <div class="dossier-metrics">
+
+      <div class="dossier-metric">
+        <strong>3 years</strong>
+        <span>Cash flow forecasting horizon</span>
+      </div>
+
+      <div class="dossier-metric">
+        <strong>CVP</strong>
+        <span>Break-even and profitability analysis</span>
+      </div>
+
+    </div>
+
+    <h3>01 / The Question</h3>
+
+    <p>
+      I wanted to explore whether a café designed around the
+      needs of students could become a financially sustainable
+      business. The idea was to create an environment that
+      combined productivity, community and hospitality while
+      remaining commercially viable.
+    </p>
+
+    <h3>02 / The Approach</h3>
+
+    <p>
+      I developed a business plan beginning with market research
+      and competitor analysis. I then translated the concept into
+      a financial model, using Cost-Volume-Profit analysis to
+      evaluate break-even requirements, alternative pricing
+      scenarios and the relationship between sales volume and
+      profitability. I also prepared a three-year cash flow
+      forecast and financial projections.
+    </p>
+
+    <h3>03 / The Outcome &amp; Impact</h3>
+
+    <p>
+      The project transformed an entrepreneurial idea into a
+      structured business feasibility assessment. It connected
+      customer needs, operating expenses, pricing decisions
+      and expected revenue within a single model, allowing
+      the concept to be evaluated financially before committing
+      resources to implementation.
+    </p>
+
+    <h3>04 / What I Learned</h3>
+
+    <p>
+      An appealing business concept and a sustainable business
+      model are two different things. I learned how fixed costs,
+      pricing, demand assumptions and operational decisions can
+      fundamentally change the viability of an otherwise
+      attractive idea.
+    </p>
+
+    <h3>05 / Real-World Implications</h3>
+
+    <p>
+      The same approach can be applied to early-stage business
+      ventures, product launches and expansion decisions.
+      It demonstrates the importance of validating the economics
+      of an idea before investing in its execution.
+    </p>
+
+    <div class="dossier-takeaway">
+      A good idea becomes a business opportunity when its
+      economics can support its ambition.
+    </div>
+
+  </template>
+
+
+  <!-- PROJECT 05 — FINLENS -->
+
+  <template id="dossier-project-5">
+
+    <div class="dossier-intro">
+      Making complex financial information more structured,
+      accessible and useful for decision-making.
+    </div>
+
+    <span class="dossier-status">
+      Ongoing independent project
+    </span>
+
+    <h3>01 / The Question</h3>
+
+    <p>
+      Financial information is widely available, but accessibility
+      does not necessarily make it easy to analyze. I started
+      FinLens because I wanted to explore how fragmented financial
+      information could be transformed into structured intelligence
+      that supports more efficient research and decision-making.
+    </p>
+
+    <h3>02 / The Approach</h3>
+
+    <p>
+      I began developing a financial analytics workflow centered
+      on publicly available SEC financial data. The project
+      combines Python-based data processing with SQL-based
+      organization, with an emphasis on standardizing financial
+      information and building reusable analytical workflows
+      rather than repeatedly processing information manually.
+    </p>
+
+    <h3>03 / The Outcome &amp; Impact</h3>
+
+    <p>
+      FinLens is an ongoing project focused on establishing
+      the foundations of a financial data analysis system.
+      Its intended value is to improve the consistency,
+      accessibility and comparability of financial information,
+      supporting future company analysis and financial research.
+    </p>
+
+    <h3>04 / What I Learned</h3>
+
+    <p>
+      Financial intelligence begins long before the final
+      visualization or investment conclusion. Data quality,
+      consistent definitions and reliable information structures
+      determine whether an analysis can be trusted. Building
+      FinLens has encouraged me to think about the infrastructure
+      behind financial decision-making rather than only its
+      outputs.
+    </p>
+
+    <h3>05 / Real-World Implications</h3>
+
+    <p>
+      The project explores applications in company benchmarking,
+      financial research, investment analysis and business
+      intelligence. My longer-term objective is to develop
+      a practical tool that bridges financial understanding
+      with scalable analytical technology.
+    </p>
+
+    <div class="dossier-takeaway">
+      Better financial decisions begin with better
+      financial information.
+    </div>
+
+  </template>
+
+
+  <!-- PROJECT 06 — ZARA -->
+
+  <template id="dossier-project-6">
+
+    <div class="dossier-intro">
+      Connecting fashion demand, intelligent forecasting
+      and coordinated enterprise decisions.
+    </div>
+
+    <span class="dossier-status">
+      Academic team research · December 2026
+    </span>
+
+    <div class="dossier-metrics">
+
+      <div class="dossier-metric">
+        <strong>€28.05B</strong>
+        <span>Zara-segment annual sales examined</span>
+      </div>
+
+      <div class="dossier-metric">
+        <strong>40%</strong>
+        <span>Reduction in incremental production in a hypothetical scenario</span>
+      </div>
+
+      <div class="dossier-metric">
+        <strong>$16,500</strong>
+        <span>Illustrative modeled contribution</span>
+      </div>
+
+      <div class="dossier-metric">
+        <strong>15 pages</strong>
+        <span>Research paper + 13-slide presentation</span>
+      </div>
+
+    </div>
+
+    <p class="dossier-metric-note">
+      Reported sales include Zara Home and Lefties.
+      Production and contribution figures are hypothetical
+      case-study results, not realized Zara outcomes.
+    </p>
+
+    <h3>01 / The Question</h3>
+
+    <p>
+      Fashion retailers face a fundamental challenge: production
+      and inventory decisions must often be made before actual
+      consumer demand is known. As part of a six-person academic
+      research team, I explored how Zara could integrate
+      artificial intelligence with enterprise resource planning
+      to improve inventory decisions while balancing operational
+      efficiency and financial performance.
+    </p>
+
+    <h3>02 / The Approach</h3>
+
+    <p>
+      Our research combined company financial reports, academic
+      publications, industry research and ERP concepts. We
+      examined Zara's RFID infrastructure, integrated stock
+      management, demand forecasting, inventory allocation,
+      procurement, production and financial processes.
+      We developed a proposed framework connecting predictive
+      demand signals with operational decisions across the
+      business.
+    </p>
+
+    <h3>03 / The Outcome &amp; Impact</h3>
+
+    <p>
+      Our team produced a 15-page research paper and a 13-slide
+      presentation. We examined the financial significance
+      of forecasting decisions within a business segment
+      generating approximately €28.05 billion in annual sales.
+    </p>
+
+    <p>
+      In one hypothetical scenario, demand increased from
+      1,000 to 1,500 jackets. By reallocating 200 existing
+      units, additional production requirements were reduced
+      from 500 to 300 units, representing a 40% reduction in
+      incremental production requirements. The scenario
+      generated an illustrative contribution of $16,500 after
+      transportation costs, assuming all additional units
+      were sold.
+    </p>
+
+    <h3>04 / What I Learned</h3>
+
+    <p>
+      Forecasting accuracy alone does not create business value.
+      Organizations must be capable of translating predictions
+      into coordinated inventory, procurement, production and
+      financial decisions. I also developed a stronger appreciation
+      for how data quality, operational flexibility and human
+      judgment influence the effectiveness of AI applications.
+    </p>
+
+    <h3>05 / Real-World Implications</h3>
+
+    <p>
+      Our research proposes a controlled implementation of
+      AI-powered forecasting for selected seasonal products,
+      with performance measured through forecasting accuracy,
+      stockout rates, inventory costs and full-price sell-through.
+      The framework demonstrates how fashion retailers could
+      connect technology with working capital management,
+      profitability and operational sustainability.
+    </p>
+
+    <p>
+      The proposed framework applies academic ERP concepts
+      to Zara's business model and does not represent an
+      implemented system at Zara.
+    </p>
+
+    <div class="dossier-takeaway">
+      Predicting demand creates value only when the entire
+      business is prepared to respond to it.
+    </div>
+
+  </template>
+
+</section>
+
+
+<!-- PROJECT READER FUNCTIONALITY -->
+
+<script>
+
+function openHomeProject(card, number) {
+
+  const reader =
+    document.getElementById('home-project-reader');
+
+  const template =
+    document.getElementById('dossier-project-' + number);
+
+  const photo =
+    card.querySelector('.dossier-photo');
+
+  document.getElementById('dossier-reader-number')
+    .textContent =
+    'PROJECT FILE / ' + String(number).padStart(2,'0');
+
+  document.getElementById('dossier-reader-title')
+    .textContent =
+    card.querySelector('.dossier-title').textContent.trim();
+
+  document.getElementById('dossier-reader-category')
+    .textContent =
+    card.querySelector('.dossier-category').textContent.trim();
+
+  const readerImage =
+    document.getElementById('dossier-reader-image');
+
+  readerImage.src = photo.src;
+  readerImage.alt = photo.alt;
+
+  document.getElementById('dossier-reader-description')
+    .replaceChildren(template.content.cloneNode(true));
+
+  if (!reader.open) {
+    reader.showModal();
+  }
+
+  reader.scrollTop = 0;
+
+}
+
+</script>
+
+<!-- END EDITORIAL PROJECT DOSSIERS -->
 <!-- 3 · FEATURED MOODBOARD -->
   <div class="section" style="background:var(--cream)">
     <span class="eyebrow">Visual Archive</span>
