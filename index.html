@@ -9947,7 +9947,231 @@ nav {
   }
 
 }
+/* PROJECTS — COMPACT EDITORIAL REFINEMENT */
 
+/* Reduce overall section spacing */
+
+#p-home #home-project-dossiers {
+  padding: 30px 6.5% 35px !important;
+}
+
+/* Compact header */
+
+#home-project-dossiers .dossier-header {
+  margin-bottom: 22px;
+}
+
+#home-project-dossiers .dossier-paper-label {
+  padding: 8px 20px;
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+
+#p-home #home-project-dossiers .section-title {
+  font-size: clamp(30px, 3vw, 44px);
+  margin-bottom: 6px !important;
+}
+
+#home-project-dossiers .dossier-subtitle {
+  font-size: 13px;
+}
+
+/* Smaller handwritten note */
+
+#home-project-dossiers .dossier-handwriting {
+  font-size: clamp(20px, 1.8vw, 27px);
+  bottom: 5px;
+}
+
+/* Compact project covers */
+
+#home-project-dossiers .dossier-grid {
+  gap: 18px;
+}
+
+#home-project-dossiers .dossier-card {
+  padding: 10px;
+}
+
+#home-project-dossiers .dossier-top {
+  padding: 2px 4px 9px;
+  font-size: 9px;
+}
+
+#home-project-dossiers .dossier-photo {
+  height: clamp(115px, 10.5vw, 165px);
+  border-width: 3px;
+}
+
+#home-project-dossiers .dossier-content {
+  padding: 11px 5px 2px;
+}
+
+#home-project-dossiers .dossier-category {
+  font-size: 9px;
+  margin-bottom: 6px;
+}
+
+#home-project-dossiers .dossier-title {
+  font-size: clamp(16px, 1.4vw, 21px);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+#home-project-dossiers .dossier-read {
+  padding-top: 8px;
+  font-size: 11px;
+}
+
+/* Smaller decorative paperclips */
+
+#home-project-dossiers .dossier-clip {
+  width: 10px;
+  height: 28px;
+}
+
+#home-project-dossiers .dossier-clip::after {
+  height: 19px;
+  width: 4px;
+}
+
+/* Compact closing note */
+
+#home-project-dossiers .dossier-closing {
+  font-size: 21px;
+  margin-top: 20px;
+}
+
+
+/* CASE STUDY — COMPACT READING EXPERIENCE */
+
+/* Smaller reader toolbar */
+
+#home-project-reader .dossier-reader-toolbar {
+  padding: 8px 20px;
+}
+
+#home-project-reader .dossier-close {
+  width: 30px;
+  height: 30px;
+  font-size: 21px;
+}
+
+/* Reduce cover photograph height */
+
+#home-project-reader .dossier-reader-image {
+  height: clamp(110px, 15vw, 180px);
+}
+
+/* Reduce surrounding whitespace */
+
+#home-project-reader .dossier-reader-body {
+  padding: 24px clamp(20px, 4vw, 45px) 28px;
+}
+
+/* Smaller case study titles */
+
+#dossier-reader-title {
+  font-size: clamp(25px, 2.6vw, 34px);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+#dossier-reader-category {
+  margin-bottom: 10px;
+}
+
+/* Compact pink introductory box */
+
+#home-project-reader .dossier-intro {
+  font-size: 17px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+/* Compact burgundy statistics boxes */
+
+#home-project-reader .dossier-metrics {
+  gap: 10px;
+  margin: 16px 0 8px;
+}
+
+#home-project-reader .dossier-metric {
+  padding: 12px 16px;
+  gap: 5px;
+  border-radius: 7px;
+}
+
+#home-project-reader .dossier-metric strong {
+  font-size: clamp(22px, 2.2vw, 28px);
+}
+
+#home-project-reader .dossier-metric span {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Compact section headings */
+
+#home-project-reader h3 {
+  font-size: 19px;
+  margin: 20px 0 8px;
+}
+
+/* Keep the actual reading text comfortable */
+
+#home-project-reader p {
+  font-size: 15px;
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+/* Compact burgundy takeaway box */
+
+#home-project-reader .dossier-takeaway {
+  font-size: 17px;
+  line-height: 1.5;
+  padding: 14px 18px;
+  margin-top: 20px;
+}
+
+#home-project-reader .dossier-reader-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+}
+
+
+/* Mobile refinements */
+
+@media (max-width:550px) {
+
+  #p-home #home-project-dossiers {
+    padding: 28px 18px 30px !important;
+  }
+
+  #home-project-dossiers .dossier-grid {
+    gap: 14px 10px;
+  }
+
+  #home-project-dossiers .dossier-photo {
+    height: 105px;
+  }
+
+  #home-project-dossiers .dossier-title {
+    font-size: 16px;
+  }
+
+  #home-project-dossiers .dossier-handwriting {
+    font-size: 22px;
+  }
+
+  #home-project-reader .dossier-reader-body {
+    padding: 20px;
+  }
+
+}
+
+/* END COMPACT EDITORIAL REFINEMENT */
 /* END HOME EDITORIAL PROJECT DOSSIERS */
 </style>
 </head>
@@ -10401,7 +10625,7 @@ nav {
   </div>
 
   <div class="dossier-closing">
-    Every project begins with a question.
+    from my mind to yours ♡.
   </div>
 
 
