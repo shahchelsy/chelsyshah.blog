@@ -4944,7 +4944,15 @@ body.opinion-reader-open {
 #p-home .projects-grid p {
   color: #1C2B3A !important;   /* navy */
 }
-  
+/* FINAL ABOUT PROFILE TEXT COLOR FIX */
+
+#p-about .ab-left .chelsy-profile-details {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+  font-size: 12px;
+  line-height: 2;
+}  
 </style>
 </head>
 <body>
@@ -5277,7 +5285,13 @@ body.opinion-reader-open {
   <!-- FOOTER -->
   <div class="footer">
     <div class="footer-grid">
-      <div><div style="font-size:13px;color:#222222 !important;line-height:2;opacity:1 !important;">Business Analytics with Information Technology &amp; Finance<br>Rutgers University · Class of 2027<br> New Brunswick, NJ</div></div>
+      <div><div class="chelsy-profile-details">
+  Business Analytics with Information Technology &amp; Finance
+  <br>
+  Rutgers University · Class of 2027
+  <br>
+  New Brunswick, NJ
+</div></div>
       <div><div class="footer-col-title">Navigate</div><button class="footer-link" onclick="go('about')">About</button><button class="footer-link" onclick="go('opinions')">Opinions</button><button class="footer-link" onclick="go('research')">Research</button><button class="footer-link" onclick="go('aesthetics')">Aesthetics</button></div>
       <div><div class="footer-col-title">Connect</div><button class="footer-link" onclick="go('work')">Work</button><button class="footer-link" onclick="go('interact')">Reader Mail</button><button class="footer-link">shahchelsy@gmail.com</button><button class="footer-link">LinkedIn ↗</button></div>
     </div>
