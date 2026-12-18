@@ -10173,6 +10173,905 @@ nav {
 
 /* END COMPACT EDITORIAL REFINEMENT */
 /* END HOME EDITORIAL PROJECT DOSSIERS */
+  /* ==========================================
+   HOME — THE BUSINESS OF WANTING
+   ========================================== */
+
+#p-home #home-brand-atelier {
+
+  --atelier-wine: #430C15;
+  --atelier-ink: #591B32;
+  --atelier-cream: #F3E2CC;
+  --atelier-pink: #DFA5B9;
+
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1523 / 937;
+
+  container-type: inline-size;
+
+  background:
+    url('atelier-background.jpg')
+    center / 100% 100% no-repeat,
+    #430C15;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  border: none !important;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+
+/* ==========================================
+   DECORATIVE IMAGE LAYERS
+   ========================================== */
+
+/* Preserve the original transparent canvas */
+
+#home-brand-atelier .atelier-decoration {
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: fill;
+
+  display: block;
+
+  pointer-events: none;
+  user-select: none;
+
+  margin: 0;
+  padding: 0;
+
+}
+
+
+/* Ribbon behind the postcards */
+
+#home-brand-atelier .atelier-ribbon {
+  z-index: 1;
+}
+
+
+/* Upper-right orchid */
+
+#home-brand-atelier .atelier-orchid {
+  z-index: 2;
+}
+
+
+/* Lower-left envelope */
+
+#home-brand-atelier .atelier-envelope {
+  z-index: 2;
+}
+
+
+/* Glove in front of the first postcard */
+
+#home-brand-atelier .atelier-glove {
+  z-index: 8;
+}
+
+
+/* ==========================================
+   LEFT EDITORIAL HEADING
+   ========================================== */
+
+#home-brand-atelier .atelier-heading {
+
+  position: absolute;
+
+  left: 4.3%;
+  top: 12.5%;
+
+  width: 25%;
+
+  z-index: 3;
+
+  color: #F3E2CC;
+}
+
+
+/* Notes from behind the brand */
+
+#home-brand-atelier .atelier-eyebrow {
+
+  position: relative;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(10px, 1.15cqw, 19px);
+
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+
+  color: #F3E2CC;
+
+  margin-bottom: 2.3cqw;
+}
+
+
+/* Small editorial line */
+
+#home-brand-atelier .atelier-eyebrow::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 60%;
+  bottom: .5cqw;
+
+  width: 30%;
+  height: 1px;
+
+  background: #F3E2CC;
+  opacity: .75;
+}
+
+
+/* Main heading */
+
+#home-brand-atelier .atelier-title {
+
+  font-family: 'Playfair Display', serif !important;
+
+  font-size: clamp(28px, 5.3cqw, 100px);
+  font-style: italic;
+  font-weight: 500;
+
+  line-height: .99;
+  letter-spacing: -.065em;
+
+  color: #F3E2CC !important;
+  -webkit-text-fill-color: #F3E2CC !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  white-space: nowrap;
+}
+
+
+/* Pink handwritten underline */
+
+#home-brand-atelier .atelier-underline {
+
+  width: 63%;
+  height: .48cqw;
+
+  margin: 2cqw auto 2.1cqw;
+
+  background: #DFA5B9;
+
+  border-radius: 55% 40% 40% 45%;
+
+  transform: rotate(-3deg);
+}
+
+
+/* Main subtitle */
+
+#home-brand-atelier .atelier-subtitle {
+
+  color: #F3E2CC !important;
+  -webkit-text-fill-color: #F3E2CC !important;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(13px, 1.95cqw, 34px);
+  font-style: italic;
+
+  line-height: 1.45;
+
+  margin: 0;
+  padding: 0;
+
+  max-width: 100%;
+}
+
+
+/* ==========================================
+   CLICK INSTRUCTION
+   ========================================== */
+
+#home-brand-atelier .atelier-instruction {
+
+  position: absolute;
+
+  top: 6.5%;
+  left: 20%;
+
+  z-index: 4;
+
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+
+  font-size: clamp(11px, 1.22cqw, 23px);
+
+  color: #F3E2CC;
+
+  white-space: nowrap;
+}
+
+
+/* Delicate underline */
+
+#home-brand-atelier .atelier-instruction::after {
+
+  content: "";
+
+  display: block;
+
+  width: 37%;
+  height: .45cqw;
+
+  margin: .4cqw auto 0;
+
+  border-top: 1px solid #F3E2CC;
+  border-radius: 50%;
+
+  transform: rotate(-3deg);
+}
+
+
+/* ==========================================
+   EMBOSSED POSTCARDS
+   ========================================== */
+
+#home-brand-atelier .atelier-postcard {
+
+  position: absolute;
+
+  display: block;
+
+  aspect-ratio: 800 / 504;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+
+  box-shadow: none !important;
+
+  color: #591B32;
+
+  cursor: pointer;
+
+  perspective: 1400px;
+
+  transform: rotate(var(--card-angle));
+
+  transition: transform .35s ease;
+
+  z-index: 5;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ==========================================
+   ORIGINAL ASYMMETRIC PLACEMENT
+   ========================================== */
+
+/* Card held by the glove */
+
+#home-brand-atelier .atelier-card-1 {
+
+  left: 30.1%;
+  top: 22.4%;
+
+  width: 26.5%;
+
+  --card-angle: 0deg;
+
+  z-index: 6;
+}
+
+
+/* Upper postcard */
+
+#home-brand-atelier .atelier-card-2 {
+
+  left: 57.8%;
+  top: 8.1%;
+
+  width: 22.8%;
+
+  --card-angle: 9deg;
+}
+
+
+/* Upper-right postcard */
+
+#home-brand-atelier .atelier-card-3 {
+
+  left: 71.2%;
+  top: 27.5%;
+
+  width: 23.5%;
+
+  --card-angle: -7deg;
+
+  z-index: 6;
+}
+
+
+/* Middle postcard */
+
+#home-brand-atelier .atelier-card-4 {
+
+  left: 54.2%;
+  top: 49%;
+
+  width: 22.5%;
+
+  --card-angle: -4deg;
+
+  z-index: 7;
+}
+
+
+/* Lower-right postcard */
+
+#home-brand-atelier .atelier-card-5 {
+
+  left: 75.6%;
+  top: 55%;
+
+  width: 22.5%;
+
+  --card-angle: 7deg;
+}
+
+
+/* Bottom postcard */
+
+#home-brand-atelier .atelier-card-6 {
+
+  left: 60.7%;
+  top: 71.5%;
+
+  width: 23.2%;
+
+  --card-angle: 10deg;
+
+  z-index: 7;
+}
+
+
+/* ==========================================
+   3D CARD FLIP
+   ========================================== */
+
+#home-brand-atelier .atelier-card-inner {
+
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  aspect-ratio: 800 / 504;
+
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+
+  transition: transform .75s cubic-bezier(.2,.7,.25,1);
+}
+
+
+#home-brand-atelier .atelier-card-front,
+#home-brand-atelier .atelier-card-back {
+
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    url('atelier-card.png')
+    center / 100% 100% no-repeat,
+    #F3E2CC;
+
+  color: #591B32;
+
+  text-align: center;
+
+  box-sizing: border-box;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  box-shadow:
+    .45cqw .75cqw 1.2cqw rgba(0,0,0,.36);
+}
+
+
+/* Front-facing side */
+
+#home-brand-atelier .atelier-card-front {
+
+  padding: 12% 13%;
+
+  transform: rotateY(0deg);
+}
+
+
+/* Reverse side */
+
+#home-brand-atelier .atelier-card-back {
+
+  padding: 10% 12%;
+
+  transform: rotateY(180deg);
+}
+
+
+/* Reveal the reverse side */
+
+#home-brand-atelier
+.atelier-postcard.is-flipped
+.atelier-card-inner {
+
+  transform: rotateY(180deg);
+}
+
+
+/* Bring the selected card forward */
+
+#home-brand-atelier .atelier-postcard.is-flipped {
+
+  z-index: 20;
+
+  transform:
+    rotate(0deg)
+    scale(1.12);
+}
+
+
+/* Subtle hover effect */
+
+@media (hover: hover) {
+
+  #home-brand-atelier
+  .atelier-postcard:not(.is-flipped):hover {
+
+    transform:
+      translateY(-.35cqw)
+      rotate(var(--card-angle));
+
+    z-index: 10;
+  }
+
+}
+
+
+/* Accessible keyboard focus */
+
+#home-brand-atelier .atelier-postcard:focus-visible {
+
+  outline: 2px solid #9DE5DF;
+  outline-offset: 5px;
+
+}
+
+
+/* ==========================================
+   FRONT POSTCARD TYPOGRAPHY
+   ========================================== */
+
+#home-brand-atelier .atelier-card-number {
+
+  display: block;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(15px, 1.85cqw, 34px);
+  font-weight: 500;
+  font-style: italic;
+
+  color: #591B32 !important;
+  -webkit-text-fill-color: #591B32 !important;
+
+  line-height: 1;
+
+  margin-bottom: .9cqw;
+}
+
+
+/* Tiny underline under each number */
+
+#home-brand-atelier .atelier-card-number::after {
+
+  content: "";
+
+  display: block;
+
+  width: 100%;
+  height: 1px;
+
+  margin-top: .45cqw;
+
+  background: #591B32;
+  opacity: .6;
+}
+
+
+/* Elegant handwritten card titles */
+
+#home-brand-atelier .atelier-card-title {
+
+  display: block;
+
+  font-family: 'Great Vibes', cursive !important;
+
+  font-size: clamp(16px, 2.3cqw, 43px);
+  font-weight: 400;
+
+  line-height: 1.02;
+
+  color: #591B32 !important;
+  -webkit-text-fill-color: #591B32 !important;
+
+  text-transform: none;
+
+  letter-spacing: 0;
+
+  margin: 0;
+}
+
+
+/* Slightly larger first postcard lettering */
+
+#home-brand-atelier
+.atelier-card-1 .atelier-card-title {
+
+  font-size: clamp(20px, 2.9cqw, 50px);
+}
+
+
+/* ==========================================
+   REVERSE POSTCARD TYPOGRAPHY
+   ========================================== */
+
+/* Handwritten heading */
+
+#home-brand-atelier .atelier-back-title {
+
+  display: block;
+
+  font-family: 'Great Vibes', cursive;
+
+  font-size: clamp(16px, 1.85cqw, 32px);
+
+  font-weight: 400;
+  line-height: 1.1;
+
+  color: #591B32 !important;
+
+  margin-bottom: .55cqw;
+}
+
+
+/* Readable strategic perspective */
+
+#home-brand-atelier .atelier-back-text {
+
+  display: block;
+
+  font-family: 'DM Sans', sans-serif;
+
+  font-size: clamp(10px, .92cqw, 17px);
+  font-weight: 400;
+
+  line-height: 1.45;
+
+  color: #3D1124 !important;
+  -webkit-text-fill-color: #3D1124 !important;
+
+  text-transform: none;
+  letter-spacing: 0;
+
+  overflow-y: auto;
+
+  max-height: 65%;
+}
+
+
+/* Personal signature */
+
+#home-brand-atelier .atelier-back-signature {
+
+  display: block;
+
+  font-family: 'Great Vibes', cursive;
+
+  font-size: clamp(13px, 1.35cqw, 24px);
+
+  color: #591B32;
+
+  margin-top: .55cqw;
+}
+
+
+/* ==========================================
+   TABLET & MOBILE ADAPTATION
+   ========================================== */
+
+@media (max-width:900px) {
+
+  #p-home #home-brand-atelier {
+
+    aspect-ratio: auto;
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(2,minmax(0,1fr));
+
+    gap: 18px;
+
+    padding: 35px 25px 45px !important;
+
+    background:
+      url('atelier-background.jpg')
+      center / cover no-repeat,
+      #430C15;
+  }
+
+
+  /* Compact editorial heading */
+
+  #home-brand-atelier .atelier-heading {
+
+    position: relative;
+
+    grid-column: 1 / -1;
+
+    top: auto;
+    left: auto;
+
+    width: 100%;
+
+    padding-right: 14%;
+  }
+
+
+  #home-brand-atelier .atelier-eyebrow {
+
+    font-size: 11px;
+
+    margin-bottom: 17px;
+  }
+
+
+  #home-brand-atelier .atelier-eyebrow::after {
+    display: none;
+  }
+
+
+  #home-brand-atelier .atelier-title {
+
+    font-size: clamp(38px,7vw,58px);
+
+    white-space: normal;
+  }
+
+
+  #home-brand-atelier .atelier-underline {
+
+    width: 130px;
+    height: 4px;
+
+    margin: 16px 0;
+  }
+
+
+  #home-brand-atelier .atelier-subtitle {
+
+    font-size: 18px;
+
+    max-width: 470px;
+  }
+
+
+  #home-brand-atelier .atelier-instruction {
+
+    position: relative;
+
+    grid-column: 1 / -1;
+
+    top: auto;
+    left: auto;
+
+    font-size: 14px;
+
+    white-space: normal;
+
+    margin-bottom: 8px;
+  }
+
+
+  #home-brand-atelier .atelier-instruction::after {
+    display: none;
+  }
+
+
+  /* Keep postcard text readable on smaller screens */
+
+  #home-brand-atelier .atelier-postcard {
+
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: 100%;
+
+    --card-angle: -1.5deg;
+  }
+
+
+  #home-brand-atelier
+  .atelier-postcard:nth-of-type(even) {
+
+    --card-angle: 1.5deg;
+  }
+
+
+  #home-brand-atelier .atelier-card-number {
+
+    font-size: 20px;
+
+    margin-bottom: 9px;
+  }
+
+
+  #home-brand-atelier .atelier-card-title,
+
+  #home-brand-atelier
+  .atelier-card-1 .atelier-card-title {
+
+    font-size: clamp(23px,4vw,37px);
+  }
+
+
+  #home-brand-atelier .atelier-back-title {
+
+    font-size: 24px;
+
+    margin-bottom: 5px;
+  }
+
+
+  #home-brand-atelier .atelier-back-text {
+
+    font-size: 13px;
+  }
+
+
+  #home-brand-atelier .atelier-back-signature {
+
+    font-size: 17px;
+  }
+
+
+  #home-brand-atelier .atelier-postcard.is-flipped {
+
+    transform: rotate(0deg) scale(1.03);
+  }
+
+
+  /* Simplify decorative layers on smaller screens */
+
+  #home-brand-atelier .atelier-glove,
+  #home-brand-atelier .atelier-ribbon,
+  #home-brand-atelier .atelier-envelope {
+
+    display: none;
+  }
+
+
+  #home-brand-atelier .atelier-orchid {
+
+    opacity: .85;
+
+    height: 360px;
+
+    object-fit: contain;
+    object-position: top right;
+  }
+
+}
+
+
+/* Small mobile screens */
+
+@media (max-width:550px) {
+
+  #p-home #home-brand-atelier {
+
+    grid-template-columns: 1fr;
+
+    padding: 30px 24px 35px !important;
+
+    gap: 23px;
+  }
+
+
+  #home-brand-atelier .atelier-postcard {
+
+    width: 90%;
+
+    margin: 0 auto !important;
+  }
+
+
+  #home-brand-atelier .atelier-card-title,
+
+  #home-brand-atelier
+  .atelier-card-1 .atelier-card-title {
+
+    font-size: 34px;
+  }
+
+
+  #home-brand-atelier .atelier-back-text {
+
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+
+  #home-brand-atelier .atelier-back-title {
+
+    font-size: 25px;
+  }
+
+
+  #home-brand-atelier .atelier-orchid {
+
+    height: 220px;
+
+    opacity: .65;
+  }
+
+}
+
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion:reduce) {
+
+  #home-brand-atelier .atelier-card-inner,
+  #home-brand-atelier .atelier-postcard {
+
+    transition: none !important;
+  }
+
+}
+
+/* END THE BUSINESS OF WANTING */
 </style>
 </head>
 <body>
@@ -11217,38 +12116,381 @@ function openHomeProject(card, number) {
 </script>
 
 <!-- END EDITORIAL PROJECT DOSSIERS -->
-<!-- 3 · FEATURED MOODBOARD -->
-  <div class="section" style="background:var(--cream)">
-    <span class="eyebrow">Visual Archive</span>
-    <h2 class="section-title">Trend Moodboard</h2>
-    <p class="section-sub">A monthly visual collection of fashion, travel, architecture, texture, and the images</p>
-    <p class="section-sub"> Summer 2026 </p>
-    <div class="moodboard">
-      <div class="mb-item tall" style="grid-row:span 2">
-       <div class="mb-img tall img-ph" style="background-image:url('fashionmonthly.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;height:100%">          
-          <span class="mb-cap" style="position:absolute;bottom:14px;left:14px;color:var(--moss)">Fashion</span>
-        </div>
-      </div>
-      <div class="mb-item">
-        <div class="mb-img img-ph" style="background-image:url('moodboard.jpg');background-size:cover;background-position:center;min-height:180px">
-          <span class="mb-cap" style="color:var(--mist-deep)">Moodboard</span>
-        </div>
-      </div>
-      <div class="mb-item">
-        <div class="mb-img img-ph" style="background-image:url('travel.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;min-height:180px">
-          <span class="mb-cap" style="color:var(--smoke)">Travel</span>
-        </div>
-      </div>
-      <div class="mb-item wide" style="grid-column:span 2">
-        <div class="mb-img img-ph" style="background-image:url('inspire.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;min-height:160px">
-          <span class="mb-cap" style="color:rgba(255,255,255,.5)">Inspiration</span>
-        </div>
-      </div>
+<!-- 3 · THE BUSINESS OF WANTING -->
+
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
+
+<section id="home-brand-atelier">
+
+  <!-- Decorative artwork -->
+
+  <img class="atelier-decoration atelier-ribbon"
+    src="atelier-ribbon.png" alt="">
+
+  <img class="atelier-decoration atelier-orchid"
+    src="atelier-orchid.png" alt="">
+
+  <img class="atelier-decoration atelier-envelope"
+    src="atelier-envelope.png" alt="">
+
+  <img class="atelier-decoration atelier-glove"
+    src="atelier-glove.png" alt="">
+
+
+  <!-- Editorial heading -->
+
+  <div class="atelier-heading">
+
+    <div class="atelier-eyebrow">
+      Notes from<br>behind the brand
     </div>
-    <div style="text-align:center;margin-top:28px">
-      <button class="btn btn-sage" onclick="go('aesthetics')">View full archive →</button>
-    </div>
+
+    <h2 class="atelier-title">
+      The<br>
+      Business of<br>
+      Wanting.
+    </h2>
+
+    <div class="atelier-underline"></div>
+
+    <p class="atelier-subtitle">
+      What people desire, what brands overlook,
+      and what I would do differently.
+    </p>
+
   </div>
+
+
+  <!-- Small handwritten instruction -->
+
+  <div class="atelier-instruction">
+    Click the cards to discover the vision behind them.
+  </div>
+
+
+  <!-- =====================================
+       POSTCARD 01
+       ===================================== -->
+
+  <button type="button"
+    class="atelier-postcard atelier-card-1"
+    aria-pressed="false"
+    onclick="flipAtelierCard(this)">
+
+    <span class="atelier-card-inner">
+
+      <span class="atelier-card-front"
+        aria-hidden="false">
+
+        <span class="atelier-card-number">01</span>
+
+        <span class="atelier-card-title">
+          The Economy<br>of Wanting.
+        </span>
+
+      </span>
+
+      <span class="atelier-card-back"
+        aria-hidden="true">
+
+        <span class="atelier-back-title">
+          Desire before demand.
+        </span>
+
+        <span class="atelier-back-text">
+          I would look beyond what consumers are buying
+          today and explore what they are beginning to
+          aspire towards. The opportunity lies in recognizing
+          emerging emotional needs and behavioral shifts
+          before they become established demand.
+        </span>
+
+        <span class="atelier-back-signature">
+          With curiosity, Chelsy ♡
+        </span>
+
+      </span>
+
+    </span>
+
+  </button>
+
+
+  <!-- =====================================
+       POSTCARD 02
+       ===================================== -->
+
+  <button type="button"
+    class="atelier-postcard atelier-card-2"
+    aria-pressed="false"
+    onclick="flipAtelierCard(this)">
+
+    <span class="atelier-card-inner">
+
+      <span class="atelier-card-front"
+        aria-hidden="false">
+
+        <span class="atelier-card-number">02</span>
+
+        <span class="atelier-card-title">
+          Marketing Without<br>Marketing.
+        </span>
+
+      </span>
+
+      <span class="atelier-card-back"
+        aria-hidden="true">
+
+        <span class="atelier-back-title">
+          Earn the attention.
+        </span>
+
+        <span class="atelier-back-text">
+          Rather than interrupting communities with
+          advertising, I would explore how a brand could
+          contribute to experiences people already value.
+          Thoughtful participation can turn consumers into
+          advocates, making the brand part of a conversation
+          rather than simply an advertisement.
+        </span>
+
+        <span class="atelier-back-signature">
+          With curiosity, Chelsy ♡
+        </span>
+
+      </span>
+
+    </span>
+
+  </button>
+
+
+  <!-- =====================================
+       POSTCARD 03
+       ===================================== -->
+
+  <button type="button"
+    class="atelier-postcard atelier-card-3"
+    aria-pressed="false"
+    onclick="flipAtelierCard(this)">
+
+    <span class="atelier-card-inner">
+
+      <span class="atelier-card-front"
+        aria-hidden="false">
+
+        <span class="atelier-card-number">03</span>
+
+        <span class="atelier-card-title">
+          The Afterlife<br>of a Purchase.
+        </span>
+
+      </span>
+
+      <span class="atelier-card-back"
+        aria-hidden="true">
+
+        <span class="atelier-back-title">
+          Beyond the transaction.
+        </span>
+
+        <span class="atelier-back-text">
+          A purchase should not mark the end of a brand's
+          relationship with its consumer. I would design
+          experiences, packaging and ownership rituals that
+          continue creating emotional value long after the
+          transaction, strengthening attachment and giving
+          people a reason to return.
+        </span>
+
+        <span class="atelier-back-signature">
+          With curiosity, Chelsy ♡
+        </span>
+
+      </span>
+
+    </span>
+
+  </button>
+
+
+  <!-- =====================================
+       POSTCARD 04
+       ===================================== -->
+
+  <button type="button"
+    class="atelier-postcard atelier-card-4"
+    aria-pressed="false"
+    onclick="flipAtelierCard(this)">
+
+    <span class="atelier-card-inner">
+
+      <span class="atelier-card-front"
+        aria-hidden="false">
+
+        <span class="atelier-card-number">04</span>
+
+        <span class="atelier-card-title">
+          The Invisible<br>Consumer.
+        </span>
+
+      </span>
+
+      <span class="atelier-card-back"
+        aria-hidden="true">
+
+        <span class="atelier-back-title">
+          Look beyond the buyer.
+        </span>
+
+        <span class="atelier-back-text">
+          I am interested in the people who admire a brand
+          but never purchase from it. Understanding whether
+          the barrier is price, relevance, accessibility or
+          identity could reveal overlooked opportunities
+          for growth without compromising the brand's
+          original positioning.
+        </span>
+
+        <span class="atelier-back-signature">
+          With curiosity, Chelsy ♡
+        </span>
+
+      </span>
+
+    </span>
+
+  </button>
+
+
+  <!-- =====================================
+       POSTCARD 05
+       ===================================== -->
+
+  <button type="button"
+    class="atelier-postcard atelier-card-5"
+    aria-pressed="false"
+    onclick="flipAtelierCard(this)">
+
+    <span class="atelier-card-inner">
+
+      <span class="atelier-card-front"
+        aria-hidden="false">
+
+        <span class="atelier-card-number">05</span>
+
+        <span class="atelier-card-title">
+          The Cultural<br>Blind Spot.
+        </span>
+
+      </span>
+
+      <span class="atelier-card-back"
+        aria-hidden="true">
+
+        <span class="atelier-back-title">
+          Notice the unnoticed.
+        </span>
+
+        <span class="atelier-back-text">
+          The way people personalize objects, form communities
+          and develop everyday rituals can reveal emerging
+          consumer needs. I would combine these observations
+          with market research and behavioral data to
+          investigate opportunities that conventional
+          forecasting might overlook.
+        </span>
+
+        <span class="atelier-back-signature">
+          With curiosity, Chelsy ♡
+        </span>
+
+      </span>
+
+    </span>
+
+  </button>
+
+
+  <!-- =====================================
+       POSTCARD 06
+       ===================================== -->
+
+  <button type="button"
+    class="atelier-postcard atelier-card-6"
+    aria-pressed="false"
+    onclick="flipAtelierCard(this)">
+
+    <span class="atelier-card-inner">
+
+      <span class="atelier-card-front"
+        aria-hidden="false">
+
+        <span class="atelier-card-number">06</span>
+
+        <span class="atelier-card-title">
+          The Business of<br>Being Desired.
+        </span>
+
+      </span>
+
+      <span class="atelier-card-back"
+        aria-hidden="true">
+
+        <span class="atelier-back-title">
+          Growth with intention.
+        </span>
+
+        <span class="atelier-back-text">
+          Luxury is not simply a price point. It is an
+          expression of identity, craftsmanship and meaning.
+          I would balance accessibility with differentiation,
+          evaluating growth opportunities against their
+          potential to strengthen or weaken the brand's
+          long-term desirability.
+        </span>
+
+        <span class="atelier-back-signature">
+          With curiosity, Chelsy ♡
+        </span>
+
+      </span>
+
+    </span>
+
+  </button>
+
+</section>
+
+
+<!-- POSTCARD FLIP FUNCTIONALITY -->
+
+<script>
+
+function flipAtelierCard(card) {
+
+  const isFlipped =
+    card.classList.contains('is-flipped');
+
+  card.classList.toggle('is-flipped', !isFlipped);
+
+  card.setAttribute(
+    'aria-pressed',
+    String(!isFlipped)
+  );
+
+  card.querySelector('.atelier-card-front')
+    .setAttribute('aria-hidden', String(!isFlipped));
+
+  card.querySelector('.atelier-card-back')
+    .setAttribute('aria-hidden', String(isFlipped));
+
+}
+
+</script>
+
+<!-- END THE BUSINESS OF WANTING -->
 
   
   <!-- 4 · LATEST OPINIONS -->
