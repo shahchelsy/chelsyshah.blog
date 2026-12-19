@@ -2258,6 +2258,81 @@ nav{background: #E0F5F1 !important;border-bottom: 1px solid #9DE5DF !important;}
 @media (prefers-reduced-motion:reduce){
   #home-brand-atelier .atelier-card-inner, #home-brand-atelier .atelier-postcard{transition: none !important;}
 }
+/* ATELIER — VINTAGE FILM MEMORIES */
+
+#home-brand-atelier .atelier-film-memory {position: absolute;left: 24%;bottom: 3%;width: 22%;height: 31%;z-index: 9;isolation: isolate;}
+
+/* Shared film strip styling */
+
+#home-brand-atelier .atelier-film-strip {position: absolute;width: 42%;aspect-ratio: 1 / 2;transform-origin: top center;transition: transform .6s ease;filter: drop-shadow(4px 6px 5px rgba(0,0,0,.3));}
+
+/* First strip */
+#home-brand-atelier .film-left {left: 12%;top: 0;transform: rotate(-13deg);z-index: 1;}
+/* Second strip — slightly overlapping */
+#home-brand-atelier .film-right {left: 43%;top: 3%;transform: rotate(12deg);z-index: 2;}
+/* Original vintage PNG frame */
+#home-brand-atelier .film-frame {position: absolute;inset: 0;width: 100%;height: 100%;object-fit: fill; z-index: 3;pointer-events: none;}
+/* Personal photographs inside the frame */
+#home-brand-atelier .film-photo {position: absolute;left: 27%;width: 46%;height: 30%;object-fit: cover;object-position: center;border-radius: 5%; z-index: 1;}
+#home-brand-atelier .film-top {
+  top: 3.5%;
+}
+
+#home-brand-atelier .film-middle {
+  top: 36%;
+}
+
+#home-brand-atelier .film-bottom {
+  top: 67%;
+}
+
+/* Small antique gold thumbtack */
+
+#home-brand-atelier .atelier-film-pin {
+  position: absolute;
+  left: 49%;
+  top: 0;
+  width: 1.2cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 25%,
+    #F6DDA0,
+    #C5A05B 45%,
+    #94703B 85%
+  );
+  box-shadow: 2px 3px 4px rgba(0,0,0,.4);
+  z-index: 5;
+}
+
+/* Gentle hanging animation */
+
+@media (hover: hover) {
+  #home-brand-atelier .atelier-film-memory:hover .film-left {
+    animation: atelierFilmLeft 2.8s ease-in-out infinite;
+  }
+
+  #home-brand-atelier .atelier-film-memory:hover .film-right {
+    animation: atelierFilmRight 3.2s ease-in-out infinite;
+  }
+}
+
+@keyframes atelierFilmLeft {
+  0%, 100% { transform: rotate(-13deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+@keyframes atelierFilmRight {
+  0%, 100% { transform: rotate(12deg); }
+  50% { transform: rotate(7deg); }
+}
+
+/* Mobile placement */
+@media (max-width: 900px) {
+  #home-brand-atelier .atelier-film-memory {position: relative;grid-column: 1 / -1;left: auto;bottom: auto;width: 230px;height: 230px;margin: 10px auto 20px;}
+#home-brand-atelier .atelier-film-pin {width: 12px; }}
+@media (prefers-reduced-motion: reduce) {#home-brand-atelier .atelier-film-strip {animation: none !important;transition: none !important;}}
+/* END VINTAGE FILM MEMORIES */
 /* END THE BUSINESS OF WANTING */
 /* ── THE BUSINESS OF WANTING: SCRAPBOOK EDITORIAL REFRESH ── */
 /* Stage */
@@ -2755,7 +2830,24 @@ function openHomeProject(card, number) {
     <h2 class="atelier-title">The<br> Business of<br> Wanting.</h2>
     <div class="atelier-tag" aria-hidden="true"><span class="atelier-tag-card"><span class="atelier-tag-text">made to be wanted ♡</span><span class="atelier-tag-sub">No. 01 · not for sale</span></span></div>
   </div>
-    
+  <!-- VINTAGE PERSONAL FILM STRIPS -->
+<div class="atelier-film-memory">
+  <div class="atelier-film-strip film-left">
+    <img class="film-photo film-top" src="film1.jpg" alt="Personal memory 1">
+    <img class="film-photo film-middle" src="film2.jpg" alt="Personal memory 2">
+    <img class="film-photo film-bottom" src="film3.jpg" alt="Personal memory 3">
+    <img class="film-frame" src="filmstrip.png" alt="">
+  </div>
+  <div class="atelier-film-strip film-right">
+    <img class="film-photo film-top" src="film4.jpg" alt="Personal memory 4">
+    <img class="film-photo film-middle" src="film5.jpg" alt="Personal memory 5">
+    <img class="film-photo film-bottom" src="film6.jpg" alt="Personal memory 6">
+    <img class="film-frame" src="filmstrip.png" alt="">
+  </div>
+  <span class="atelier-film-pin" aria-hidden="true"></span>
+</div>
+<!-- END VINTAGE PERSONAL FILM STRIPS -->  
+  
   <!-- Small handwritten instruction -->
   <div class="atelier-instruction">Click the cards to discover the vision behind them.</div>
   <!-- =====================================
