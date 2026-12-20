@@ -2822,7 +2822,7 @@ function openHomeProject(card, number) {
   const photo = card.querySelector('.dossier-photo');
   document.getElementById('dossier-reader-number').textContent = 'PROJECT FILE / ' + String(number).padStart(2,'0');
   document.getElementById('dossier-reader-title').textContent = card.querySelector('.dossier-title').textContent.trim();
-  document.getElementById('dossier-reader-category').textContent = card.querySelector('.dossier-category').textContent.trim();
+  document.getElementById('dossier-reader-category').textContent = card.querySelector('.dossier-category')?.textContent.trim() || '';
   const readerImage = document.getElementById('dossier-reader-image');
   readerImage.src = photo.src;
   readerImage.alt = photo.alt;
